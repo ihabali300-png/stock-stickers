@@ -122,6 +122,8 @@ body.hideqb .qb{display:none}
 .tb.chk{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--mut);cursor:pointer}
 .tb.chk input{width:16px;height:16px;accent-color:var(--acc)}
 .gh{margin:14px 0 6px;font-size:14px}
+.mbox.wide{max-width:min(1040px,94vw);width:min(1040px,94vw);height:min(760px,86vh);max-height:86vh}
+.mbox.wide .pgal{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 .mt.misc{border-style:solid;background:linear-gradient(135deg,#fff7ed,#fff)}
 .mt.misc.on{background:var(--ink)}
@@ -552,7 +554,7 @@ async function copyText(txt, label) {
   else { const m = modal(`<div class="sb"><b>انسخ من هنا</b><textarea class="ltr" rows="8" style="width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px" readonly>${esc(txt)}</textarea><div class="row" style="margin-top:8px"><button class="btn" id="cpX">إغلاق</button></div></div>`); const ta = m.querySelector('textarea'); ta.focus(); ta.select(); m.querySelector('#cpX').onclick = closeModal; }
 }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600); }
-function modal(html) { $('#mbox').innerHTML = html; $('#modal').classList.add('open'); return $('#mbox'); }
+function modal(html) { $('#mbox').className = 'mbox'; $('#mbox').innerHTML = html; $('#modal').classList.add('open'); return $('#mbox'); }
 function closeModal() { $('#modal').classList.remove('open'); }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 function ask(msg, yes = 'تمام', danger) {
@@ -987,6 +989,7 @@ function openGallery(tab, b) {
     m.querySelectorAll('.pcard').forEach(c => c.onclick = () => { applyPreset(tab, b, PRESETS[+c.dataset.p]); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓'); });
   };
   const m = modal(`<div class="sb"><b>قوالب جاهزة 🎨 <span class="small">(${PRESETS.length} قالب)</span></b><div class="small">اختار قالب ويتحط في المربع ده، وبعدين عدّل النص والخط زي ما تحب</div><div class="kchips" style="margin-top:10px;position:sticky;top:0;background:#fff;padding:6px 0;z-index:2"><button class="kchip" data-gc="all">الكل</button>${PCATS.map(([c, n]) => `<button class="kchip" data-gc="${c}">${n}</button>`).join('')}</div><div id="gBody"></div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
+  m.classList.add('wide');
   m.querySelector('#gX').onclick = closeModal;
   m.querySelectorAll('[data-gc]').forEach(x => x.onclick = () => { galCat = x.dataset.gc; draw(); });
   draw();
