@@ -136,7 +136,7 @@ input,select,textarea{font-family:inherit;font-size:15px}
 @media (min-width:900px){
  .bulk{inset:0 0 0 auto;width:350px;max-height:none;border-radius:0;box-shadow:-6px 0 30px rgba(0,0,0,.12);transform:translateX(105%)}
  body.bkopen .stage{margin-right:350px}
- body.bkopen .top,body.bkopen .bar{margin-right:350px}
+ body.bkopen .top{margin-right:350px}
 }
 body.bkopen .stage{padding-bottom:80vh}
 @media (min-width:900px){body.bkopen .stage{padding-bottom:140px}}
@@ -146,7 +146,7 @@ body.shopen .stage{padding-bottom:62vh}
 @media (min-width:900px){
  .sheet{inset:0 auto 0 0;width:380px;max-height:none;border-radius:0;box-shadow:6px 0 30px rgba(0,0,0,.12);transform:translateX(-105%)}
  body.shopen .stage{padding-bottom:140px;margin-left:380px}
- body.shopen .top,body.shopen .bar{margin-left:380px}
+ body.shopen .top{margin-left:380px}
 }
 .sheet.open{transform:none}
 .sheet .hdr{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);z-index:2}
@@ -189,153 +189,30 @@ table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-s
   .blk.sel{outline:none}
   .blk tr.rsel td{background:none}
 }
-
-/* ===== v2 shell ===== */
-:root{--bg:#f1f3f5;--panel:#fff;--ink:#14171c;--mut:#5b6472;--line:#e1e5ea;--line2:#d3d8de;--acc:#0e7468;--acc-ink:#fff;--acc2:#e3f2ef;--acc3:#bfe3dc;--warn:#9a5a00;--danger:#b42318;--r:12px;--sh1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.06);--sh2:0 8px 24px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.06)}
-::selection{background:var(--acc3)}
-body{font-feature-settings:"tnum" 1;accent-color:var(--acc);caret-color:var(--acc)}
-*:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.top{background:var(--panel);border-bottom:1px solid var(--line);box-shadow:none}
-.tin{max-width:1180px;padding:0 16px}
-.hero{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 90px 6px;text-align:start}
-.hero .logo{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
-.hero .logo svg{width:30px;height:16px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
-.hero h1{font-size:26px;font-weight:800;letter-spacing:0;line-height:1.2}
-.hero p{margin:2px 0 0;font-size:13px;color:var(--mut);font-weight:600}
-.hero .status{position:absolute;left:0;top:50%;transform:translateY(-30%)}
-.status{font-size:12px;font-weight:700;border:1px solid transparent;padding:3px 10px 3px 10px;display:inline-flex;align-items:center;gap:6px}
-.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.8}
-.status.ok{border-color:var(--acc3)}
-.status.warn{color:var(--warn);background:#fff6e5;border-color:#f6d9a6}
-.nav{padding:10px 0 14px;gap:10px}
-.brands{display:flex;gap:4px;background:#eceff2;border-radius:14px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.brands::-webkit-scrollbar{display:none}
-.mt{flex:0 0 auto;min-width:118px;max-width:none;border:0;background:transparent;border-radius:11px;padding:7px 16px 6px;transition:background .15s,box-shadow .15s,color .15s;color:var(--mut)}
-.mt b{font-size:18px;letter-spacing:.3px;color:var(--ink)}
-.mt small{font-size:11px;color:var(--mut);white-space:nowrap}
-.mt:hover{background:rgba(255,255,255,.6)}
-.mt.on{background:var(--panel);color:var(--ink);box-shadow:var(--sh1)}
-.mt.on b{color:var(--acc)}
-.mt.on small{color:var(--mut)}
-.mt.misc{background:transparent}
-.mt.misc.on{background:var(--panel)}
-.mt.misc b{font-family:Cairo,sans-serif;font-size:16px}
-.mt.madd{min-width:70px;border:1px dashed var(--line2);color:var(--acc);margin-inline-start:4px}
-.mt.madd b{color:var(--acc);font-size:18px}
-.subrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
-.seg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.srow{margin:0}
-.st{height:34px;padding:0 14px;border-radius:99px;background:var(--panel);border:1px solid var(--line2);font-size:13.5px;display:inline-flex;align-items:center;gap:2px;color:var(--ink);transition:background .15s,border-color .15s}
-.st:hover{border-color:#9aa3ad}
-.st .cnt{background:#eef1f4;color:var(--mut);border-radius:99px;padding:0 7px;font-size:11px;line-height:18px;margin:0 0 0 0;margin-inline-start:6px;font-family:Cairo,sans-serif}
-.st.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.st.on .cnt{background:rgba(255,255,255,.2);color:#fff}
-.st.sadd{width:34px;padding:0;justify-content:center;border-style:dashed;color:var(--acc);font-size:16px}
-.prow{margin:0;gap:4px;padding-inline-start:14px;border-inline-start:1px solid var(--line)}
-.prow .lbl{font-size:12px;color:var(--mut);margin-inline-end:4px}
-.pg{min-width:32px;height:32px;padding:0 8px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);font-weight:700;font-size:13px;color:var(--ink)}
-.pg:hover{border-color:#9aa3ad}
-.pg.on{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
-.pg.add{border-style:dashed;color:var(--acc);font-size:16px}
-.bar{display:block;position:sticky;top:0;z-index:25;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);padding:0;margin:0;border-top:0}
-.barin{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
-.bar .srch{flex:1 1 220px;max-width:360px;min-width:0}
-.bar .tools{flex:0 1 auto;min-width:0}
-.srch .sic{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mut);opacity:1;pointer-events:none}
-.srch input{height:40px;border:1px solid var(--line2);border-radius:10px;background:#f7f8fa;padding:0 36px 0 12px;font-size:14.5px;transition:border-color .15s,background .15s,box-shadow .15s}
-.srch input:focus{background:#fff;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
-.sres{border-radius:12px;box-shadow:var(--sh2);border-color:var(--line)}
-.tools{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.bar .tools{margin-inline-start:auto}
-.tb,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-weight:700;font-size:13.5px;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s,transform .1s}
-.btn{height:38px;font-size:13.5px}
-.tb:hover,.btn:hover{background:#f6f7f9;border-color:#a8b0b9}
-.tb:active,.btn:active{transform:translateY(1px)}
-.tb.icon{width:40px;padding:0}
-.tb.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 1px 2px rgba(14,116,104,.35)}
-.tb.pri:hover,.btn.pri:hover{background:#0b6157;border-color:#0b6157}
-.btn.dan{color:var(--danger);border-color:#f3c7c2;background:#fff}
-.btn.dan:hover{background:#fff4f2}
-.btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.stage{padding:18px 12px 140px}
-.cap{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 12px;font-size:13px;color:var(--mut)}
-.cap b{color:var(--ink);font-size:14px;font-family:Arial,Helvetica,sans-serif;direction:ltr}
-.cap span{display:inline-flex;align-items:center;gap:10px}
-.cap span::before{content:"";width:4px;height:4px;border-radius:50%;background:#b8c0c8}
-.page{box-shadow:0 1px 2px rgba(16,24,40,.08),0 12px 32px rgba(16,24,40,.10);border-radius:2px}
-.hint{margin-top:14px;font-size:12.5px}
-.warnbar{background:#fff6e5;color:#7a4500;border:1px solid #f6d9a6}
-.sheet,.bulk{background:var(--panel)}
-.sheet .hdr,.bulk .hdr{padding:12px 16px;min-height:56px}
-.sheet .hdr b,.bulk .hdr b{font-size:15.5px}
-.x{width:34px;height:34px;border-radius:9px;background:#f1f3f5;color:var(--mut);font-size:15px;display:grid;place-items:center;transition:background .15s}
-.x:hover{background:#e6e9ed;color:var(--ink)}
-.sb{padding:14px 16px 20px}
-.fld label{font-size:12.5px;color:var(--mut);font-weight:700;margin-bottom:5px}
-.fld input[type=text],.fld input[type=number],.fld select,.fld textarea,.colrow select,.colrow input,.fsel{border:1px solid var(--line2);border-radius:10px;background:#fff;min-height:40px;transition:border-color .15s,box-shadow .15s}
-.fld input:focus,.fld select:focus,.fld textarea:focus,.colrow input:focus,.fsel:focus,.bulk textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
-.grp{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
-.grp h4{font-size:12.5px;color:var(--ink);font-weight:800;margin-bottom:10px}
-.kchip,.chip,.tog{height:34px;display:inline-flex;align-items:center;border-radius:9px;border:1px solid var(--line2);background:#fff;color:var(--ink);font-weight:700;font-size:12.5px;padding:0 11px;transition:background .15s,border-color .15s}
-.kchip:hover,.chip:hover,.tog:hover{border-color:#9aa3ad}
-.kchip.on,.tog.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.modal{background:rgba(16,24,40,.45);backdrop-filter:blur(2px)}
-.mbox{border-radius:16px;box-shadow:var(--sh2)}
-.mbox .sb{padding:20px}
-.mbox .sb>b:first-child{display:block;font-size:17px;margin-bottom:4px}
-.toast{border-radius:10px;box-shadow:var(--sh2);font-weight:700}
-.todo{border-color:var(--line)}
-@media (max-width:760px){
- .tin{padding:0 12px}
- .hero{padding:14px 0 4px;justify-content:flex-start;gap:10px}
- .hero .logo{width:38px;height:38px}
- .hero h1{font-size:20px}
- .hero p{font-size:12px}
- .hero .status{position:static;transform:none;margin-inline-start:auto;align-self:center}
- .nav{align-items:stretch;padding:8px 0 12px}
- .brands{justify-content:flex-start}
- .mt{min-width:96px;padding:6px 12px}
- .subrow{justify-content:space-between;gap:10px}
- .prow{border:0;padding:0}
- .bar{position:static;backdrop-filter:none;background:#fff}
- .barin{flex-wrap:wrap;gap:8px}
- .bar .srch{flex:1 1 100%;max-width:none}
- .bar .tools{margin-inline-start:0;flex:1 1 100%;width:0}
- .tools{flex-wrap:wrap;overflow:visible}
- .tb{height:38px;padding:0 10px;flex:1 1 auto}
- .tb.pri{order:-1;flex-basis:100%}
- .tb.icon{flex:0 0 38px;width:38px}
-}
-@media (max-width:420px){.hero p{display:none}}
-@media print{.bar{display:none!important}}
-.bulk textarea{min-height:150px}
 </style>
 </head>
 <body>
 <div class="top"><div class="tin">
-  <header class="hero"><div class="logo"><svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="37" cy="13" r="8"/><path d="M19 12c2-2.2 8-2.2 10 0M3 9 1 6M45 9l2-3"/></svg></div><div><h1>استيكرات ترتيب الستوك</h1><p>تصميم وطباعة استيكرات رفوف النظارات</p></div><span id="status" class="status">جاري التحميل…</span></header>
+  <header class="hero"><h1>استيكرات ترتيب الستوك 🕶️</h1><p>تصميم وطباعة استيكرات رفوف النظارات</p><span id="status" class="status">جاري التحميل…</span></header>
   <div class="nav" id="tabs"></div>
-</div></div>
-<div class="bar"><div class="tin barin">
-  <div class="srch"><svg class="ic sic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="ابحث برقم الموديل أو الكود" autocomplete="off" inputmode="search"><div class="sres" id="qres"></div></div>
-  <div class="tools">
-    <button class="tb" id="bSort"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M21 16l-4 4-4-4"/></svg><span>ترتيب وفلترة</span></button>
-    <button class="tb" id="bNew"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>موديل وصل جديد</span></button>
-    <button class="tb" id="bBulk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>إدخال بالجملة</span></button>
-    <button class="tb" id="bSet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>إعدادات الصفحة</span></button>
-    <button class="tb icon" id="bMore" aria-label="المزيد" title="المزيد"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
-    <button class="tb pri" id="bPdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>طباعة</span></button>
+  <div class="bar">
+    <div class="srch"><span class="sic">🔍</span><input type="search" id="q" placeholder="ابحث برقم الموديل أو الكود…" autocomplete="off" inputmode="search"><div class="sres" id="qres"></div></div>
+    <div class="tools">
+      <button class="tb pri" id="bPdf">طباعة 🖨️</button>
+      <button class="tb" id="bSort">ترتيب وفلترة ↕️</button>
+      <button class="tb" id="bNew">موديل وصل جديد ➕</button>
+      <button class="tb" id="bSet">إعدادات الصفحة ⚙️</button>
+      <button class="tb" id="bBulk">إدخال موديلات بالجملة 📝</button>
+      <button class="tb" id="bMore">المزيد ⋯</button>
+    </div>
   </div>
 </div></div>
 <div class="stage" id="stage">
   <div class="warnbar" id="warn"></div>
-  <div class="cap" id="cap"></div>
   <div class="pagewrap" id="wrap"></div>
-  <div class="hint">اضغط على أي استيكر أو صف عشان تعدّله</div>
+  <div class="hint">اضغط على أي مربع أو صف عشان تعدّله</div>
 </div>
-<aside class="bulk" id="bulk"><div class="hdr"><b>إدخال موديلات بالجملة</b><button class="x" id="bkClose">✕</button></div><div class="sb" id="bulkB"></div></aside>
+<aside class="bulk" id="bulk"><div class="hdr"><b>إدخال موديلات بالجملة 📝</b><button class="x" id="bkClose">✕</button></div><div class="sb" id="bulkB"></div></aside>
 <div class="sheet" id="sheet"><div class="hdr"><b id="shT"></b><button class="x" id="shX">✕</button></div><div class="sb" id="shB"></div></div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
@@ -559,13 +436,10 @@ function tabLabel(t) { const i = S.tabs.indexOf(t), n = pagesOf(t.col, t.gen).le
 function countModels(idxs) { let n = 0; idxs.forEach(i => { const t = S.tabs[i]; t.blocks.forEach(b => { if (!b.hidden) b.items.forEach(it => { if (rowModel(t, it)) n++; }); }); }); return n; }
 function renderTabs() {
   const t = T(), pages = pagesOf(t.col, t.gen);
-  let h = '<div class="brands">' + colList().map(c => `<button class="mt ${c === MISC ? 'misc' : ''} ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${esc(c)}</b><small>${esc(colName(c))}</small></button>`).join('') + '<button class="mt madd" data-newbrand="1" title="ماركة جديدة"><b>＋</b><small>ماركة</small></button></div>';
-  h += '<div class="subrow">';
-  if (t.col !== MISC) h += '<div class="seg">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + '<button class="st sadd" data-newgen="1" title="نوع جديد">＋</button></div>';
-  h += '<div class="prow"><span class="lbl">الصفحة</span>' + pages.map((i, k) => `<button class="pg ${i === cur ? 'on' : ''}" data-i="${i}" title="${i === cur ? 'اضغط تاني لإدارة الصفحة' : ''}">${k + 1}</button>`).join('') + '<button class="pg add" data-add="1" title="صفحة جديدة">＋</button></div></div>';
+  let h = '<div class="mrow">' + colList().map(c => `<button class="mt ${c === MISC ? 'misc' : ''} ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${esc(c)}</b><small>${esc(colName(c))}</small></button>`).join('') + '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>';
+  if (t.col !== MISC) h += '<div class="srow">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + (t.col === MISC ? '' : '<button class="st sadd" data-newgen="1">＋ نوع</button>') + '</div>';
+  h += '<div class="prow"><span class="lbl">الصفحات:</span>' + pages.map((i, k) => `<button class="pg ${i === cur ? 'on' : ''}" data-i="${i}">${k + 1}</button>`).join('') + '<button class="pg add" data-add="1">＋ صفحة</button></div>';
   $('#tabs').innerHTML = h;
-  const ps = pagesOf(t.col, t.gen), k = ps.indexOf(cur) + 1, n = countModels([cur]);
-  const cap = $('#cap'); if (cap) cap.innerHTML = `<b>${esc(t.col === MISC ? MISC : t.col + ' · ' + t.gen)}</b><span>صفحة ${k} من ${ps.length}</span>${t.col === MISC ? '' : `<span>${n} موديل</span>`}<span class="mut">A4 ${t.orient === 'l' ? 'عرضي' : 'طولي'}</span>`;
 }
 function renderPage() {
   const tab = T(), L = layout(tab), wrap = $('#wrap');
@@ -574,7 +448,7 @@ function renderPage() {
   wrap.style.width = (L.W * K * sc) + 'px'; wrap.style.height = (L.H * K * sc) + 'px';
   wrap.innerHTML = pageHTML(tab, true);
   wrap.firstChild.style.transform = `scale(${sc})`;
-  const se = wrap.querySelector('.blk.sel'); if (se && document.body.classList.contains('shopen') && window.innerWidth < 900) { const r = se.getBoundingClientRect(), top = Math.max(8, $('.bar').getBoundingClientRect().bottom); if (r.top < top || r.bottom > window.innerHeight * 0.42) window.scrollBy({top: r.top - top - 10, behavior: 'smooth'}); }
+  const se = wrap.querySelector('.blk.sel'); if (se && document.body.classList.contains('shopen') && window.innerWidth < 900) { const r = se.getBoundingClientRect(), top = $('.top').getBoundingClientRect().bottom; if (r.top < top || r.bottom > window.innerHeight * 0.42) window.scrollBy({top: r.top - top - 10, behavior: 'smooth'}); }
   const w = $('#warn');
   if (L.over) { w.style.display = 'block'; w.textContent = `تنبيه: المربعات أكبر من مساحة الورقة (${L.totW.toFixed(0)}×${L.totH.toFixed(0)} مم) — صغّر المقاسات أو قلّل الصفوف`; } else w.style.display = 'none';
 }
@@ -654,12 +528,12 @@ $('#tabs').addEventListener('click', e => {
 function closeSheetQuiet() { $('#sheet').classList.remove('open'); document.body.classList.remove('shopen'); }
 $('#bMore').onclick = () => {
   const m = modal(`<div class="sb"><b>المزيد</b><div class="row" style="flex-direction:column;align-items:stretch;margin-top:10px">
-  <button class="btn" data-a="page">إدارة الصفحة دي (${esc(tabLabel(T()))})</button>
-  <button class="btn" data-a="sec">إضافة ماركة جديدة</button>
-  <button class="btn" data-a="cp">نسخ أرقام الموديلات والأكواد</button>
-  <button class="btn" data-a="imp">استيراد من الشيت</button>
-  <button class="btn" data-a="imgs">رفع صور بالجملة</button>
-  <button class="btn" data-a="bak">نسخة احتياطية</button>
+  <button class="btn" data-a="page">إدارة الصفحة دي (${esc(tabLabel(T()))}) 📄</button>
+  <button class="btn" data-a="sec">إضافة ماركة جديدة ➕</button>
+  <button class="btn" data-a="cp">نسخ أرقام الموديلات والأكواد 📋</button>
+  <button class="btn" data-a="imp">استيراد من الشيت 📥</button>
+  <button class="btn" data-a="imgs">رفع صور بالجملة 🖼️</button>
+  <button class="btn" data-a="bak">نسخة احتياطية 💾</button>
   <button class="btn" data-a="x">إغلاق</button></div></div>`);
   m.onclick = e => { const a = e.target.dataset.a; if (!a) return; closeModal();
     if (a === 'page') tabMenu(); if (a === 'cp') openCopy(); if (a === 'sec') newSection(); if (a === 'imp') openImport(); if (a === 'imgs') openBulkImgs(); if (a === 'bak') openBackup(); };
@@ -671,7 +545,7 @@ function blankTab(col, gen) {
 }
 const GEN_LABEL = {UNISEX: 'يونيسكس', MEN: 'رجالي', WOMEN: 'حريمي'};
 function newBrand() {
-  const m = modal(`<div class="sb"><b>ماركة جديدة</b>
+  const m = modal(`<div class="sb"><b>ماركة جديدة ➕</b>
    <div class="row" style="margin-top:10px"><div class="fld"><label>اختصار الماركة (بيتكتب على الاستيكر)</label><input type="text" id="bC" class="ltr" placeholder="مثلاً CLV" maxlength="12" autocomplete="off"></div><div class="fld"><label>اسمها الكامل (يظهر تحت الزرار)</label><input type="text" id="bN" placeholder="مثلاً كلاريفو"></div></div>
    <div class="grp" style="border:none;padding-top:0;margin-top:2px"><h4>الأنواع اللي فيها</h4><div class="row">${GEN_ORDER.map(g => `<label style="padding:4px 8px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" value="${g}" checked> <span class="ltr" style="display:inline-block">${g}</span> <span class="small">${GEN_LABEL[g]}</span></label>`).join('')}</div></div>
    <p class="small">هتتعمل صفحة فاضية لكل نوع بنفس مقاسات الصفحة اللي فاتحها، وتقدر تضيف أنواع تانية بعدين من زرار «＋ نوع».</p>
@@ -704,12 +578,12 @@ function newSection() { newBrand(); }
 function tabMenu() {
   const m = modal(`<div class="sb"><b style="margin-bottom:10px;display:block">صفحة <span style="direction:ltr;display:inline-block">${esc(tabLabel(T()))}</span></b>
   <div class="row" style="flex-direction:column;align-items:stretch">
-  <button class="btn" data-a="ren">نقلها لكولكشن أو نوع تاني</button>
-  <button class="btn" data-a="dup">نسخ الصفحة دي</button>
-  <button class="btn" data-a="sortall">ترتيب وفلترة</button>
-  <button class="btn" data-a="left">تقديم الصفحة خطوة</button>
-  <button class="btn" data-a="right">تأخير الصفحة خطوة</button>
-  <button class="btn dan" data-a="del">حذف الصفحة</button>
+  <button class="btn" data-a="ren">نقلها لكولكشن أو نوع تاني ✏️</button>
+  <button class="btn" data-a="dup">نسخ الصفحة دي 📄</button>
+  <button class="btn" data-a="sortall">ترتيب وفلترة ↕️</button>
+  <button class="btn" data-a="left">تقديم الصفحة خطوة ➡️</button>
+  <button class="btn" data-a="right">تأخير الصفحة خطوة ⬅️</button>
+  <button class="btn dan" data-a="del">حذف الصفحة 🗑️</button>
   <button class="btn" data-a="x">إغلاق</button></div></div>`);
   m.onclick = async e => {
     const a = e.target.dataset.a; if (!a) return; closeModal();
@@ -765,7 +639,7 @@ function copyList(tabs, what, onlyBlock) {
 }
 function openCopy() {
   const t = T();
-  const m = modal(`<div class="sb"><b>نسخ أرقام الموديلات والأكواد</b>
+  const m = modal(`<div class="sb"><b>نسخ أرقام الموديلات والأكواد 📋</b>
    <div class="grp" style="border:none;margin-top:6px;padding-top:0"><h4>انسخ إيه</h4>
    <label style="display:block;padding:4px 0"><input type="radio" name="cw" value="models" checked> أرقام الموديلات بس</label>
    <label style="display:block;padding:4px 0"><input type="radio" name="cw" value="codes"> أكواد الـSKU بس</label>
@@ -775,7 +649,7 @@ function openCopy() {
    <label style="display:block;padding:4px 0"><input type="radio" name="cs" value="gen"> القسم ده كله (<span style="direction:ltr;display:inline-block">${esc(t.col + ' ' + t.gen)}</span>)</label>
    <label style="display:block;padding:4px 0"><input type="radio" name="cs" value="col"> الكولكشن ${esc(t.col)} كله</label>
    <label style="display:block;padding:4px 0"><input type="radio" name="cs" value="all"> كل الأقسام</label></div>
-   <div class="row"><button class="btn pri" id="cGo">نسخ</button><button class="btn" id="cX">إغلاق</button></div></div>`);
+   <div class="row"><button class="btn pri" id="cGo">نسخ 📋</button><button class="btn" id="cX">إغلاق</button></div></div>`);
   m.querySelector('#cX').onclick = closeModal;
   m.querySelector('#cGo').onclick = () => {
     const w = m.querySelector('input[name=cw]:checked').value, sc = m.querySelector('input[name=cs]:checked').value;
@@ -798,7 +672,7 @@ let lastSort = {mode: 'asc', scope: 'gen', clearR: true, renum: true, custom: ''
 function openSort() {
   const t = T(), o = lastSort;
   const sc = [['page', `الصفحة دي بس (${tabLabel(t)})`], ['gen', `القسم ده كله: ${t.col} ${t.gen} (${pagesOf(t.col, t.gen).length} صفحة)`], ['col', `الكولكشن ${t.col} كله (كل أنواعه)`], ['all', 'كل الأقسام (30S + BLC + OC)']];
-  const m = modal(`<div class="sb"><b>ترتيب وفلترة</b>
+  const m = modal(`<div class="sb"><b>ترتيب وفلترة ↕️</b>
    <div class="grp" style="border:none;margin-top:6px;padding-top:0"><h4>رتّب حسب</h4>${Object.entries(SORTS).map(([k, v]) => `<label style="display:block;padding:4px 0"><input type="radio" name="sm" value="${k}" ${o.mode === k ? 'checked' : ''}> ${v.n}</label>`).join('')}
    <div id="cBox" style="display:${o.mode === 'custom' ? 'block' : 'none'}"><textarea id="cTxt" rows="4" class="ltr" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px" placeholder="207&#10;303&#10;234 ...">${esc(o.custom)}</textarea><div class="small">اكتب أرقام الموديلات بالترتيب اللي عاوزه (كل رقم في سطر أو بينهم مسافة/فاصلة). الموديلات اللي مش مكتوبة هتيجي بعدهم تصاعدي.</div></div></div>
    <div class="grp"><h4>طبّق على</h4>${sc.map(([k, v]) => `<label style="display:block;padding:4px 0"><input type="radio" name="ss" value="${k}" ${o.scope === k ? 'checked' : ''}> <span style="unicode-bidi:plaintext">${esc(v)}</span></label>`).join('')}</div>
@@ -806,7 +680,7 @@ function openSort() {
    <label style="display:block;padding:3px 0"><input type="checkbox" id="oR" ${o.clearR ? 'checked' : ''}> شيل علامات R بعد الترتيب</label>
    <label style="display:block;padding:3px 0"><input type="checkbox" id="oN" ${o.renum ? 'checked' : ''}> أعد ترقيم المربعات 1، 2، 3… في كل قسم</label>
    <p class="small">كل قسم (كولكشن + نوع) بيترتّب لوحده — مفيش خلط بين MEN وWOMEN. الصور والـQR بتتنقل مع الموديل.</p></div>
-   <div class="row"><button class="btn pri" id="sGo">رتّب دلوقتي</button><button class="btn" id="sX">إلغاء</button></div></div>`);
+   <div class="row"><button class="btn pri" id="sGo">رتّب دلوقتي ✨</button><button class="btn" id="sX">إلغاء</button></div></div>`);
   m.querySelectorAll('input[name=sm]').forEach(r => r.onchange = () => { m.querySelector('#cBox').style.display = r.value === 'custom' && r.checked ? 'block' : 'none'; });
   m.querySelector('#sX').onclick = closeModal;
   m.querySelector('#sGo').onclick = async () => {
@@ -865,7 +739,7 @@ function openBulk() {
   const t = T(); if (!BK.gen || !genList(t.col).includes(BK.gen)) BK.gen = t.gen;
   const draft = $('#bkT') ? $('#bkT').value : '';
   const gens = genList(t.col);
-  const SO = [['asc', 'تصاعدي'], ['desc', 'تنازلي'], ['typed', 'زي ما كتبتهم']];
+  const SO = [['asc', 'تصاعدي ⬆️'], ['desc', 'تنازلي ⬇️'], ['typed', 'زي ما كتبتهم']];
   const MO = [['merge', 'دمج مع الموجود وترتيب الكل'], ['replace', 'استبدال الموجود بالقائمة دي'], ['mark', 'في الآخر بعلامة']];
   $('#bulkB').innerHTML = `
    <div class="fld"><label>الماركة: <b class="ltr" style="display:inline-block">${esc(t.col)}</b> — اختار النوع</label><div class="chips">${gens.map(g => `<button class="chip ${g === BK.gen ? 'on' : ''}" data-bg="${esc(g)}">${esc(g)}</button>`).join('')}</div></div>
@@ -874,7 +748,7 @@ function openBulk() {
    <div class="fld"><label>الترتيب</label><div class="chips">${SO.map(([k, n]) => `<button class="chip ${BK.sort === k ? 'on' : ''}" data-bo="${k}">${n}</button>`).join('')}</div></div>
    <div class="fld"><label>طريقة الإضافة</label><div class="chips">${MO.map(([k, n]) => `<button class="chip ${BK.mode === k ? 'on' : ''}" data-bm="${k}">${n}</button>`).join('')}</div>
    ${BK.mode === 'mark' ? `<div class="chips" style="margin-top:6px"><span class="small" style="align-self:center">العلامة:</span><button class="chip ${BK.mk === 'R' ? 'on' : ''}" data-bk="R">R</button><button class="chip ${BK.mk === 'N' ? 'on' : ''}" data-bk="N">N</button></div>` : ''}</div>
-   <button class="btn pri" id="bkGo" style="width:100%;padding:10px">رتّب وضيف للمربعات</button>
+   <button class="btn pri" id="bkGo" style="width:100%;padding:10px">رتّب وضيف للمربعات ✨</button>
    <div class="grp"><h4>كمّل عليهم: موديلات ناقصها كود QR أو صورة</h4><div id="bkTodo"></div></div>`;
   $('#bulk').classList.add('open'); document.body.classList.add('bkopen');
   bulkStat(); bulkTodo(); setTimeout(() => render(true), 210);
@@ -990,7 +864,7 @@ function applyPreset(tab, b, pr) {
 }
 function openGallery(tab, b) {
   const W = tab.colW.reduce((a, c) => a + c, 0), Hh = tab.headH + 3 * tab.rowH, sc = 130 / (Hh * K);
-  const m = modal(`<div class="sb"><b>قوالب جاهزة</b> <span class="small">اختار قالب ويتحط في المربع ده — وبعدين عدّل النص زي ما تحب</span><div class="pgal">${PRESETS.map((pr, k) => { const fake = {head: [pr.head], hidden: false, late: false, items: []}; applyPreset(tab, fake, pr); return `<div class="pcard" data-p="${k}"><div class="pv" style="width:${W * K * sc}px;height:${Hh * K * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${blk2HTML(tab, fake, {x: 0, y: 0, w: W, h: Hh}, -1, false, false)}</div></div><b>${esc(pr.n)}</b></div>`; }).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
+  const m = modal(`<div class="sb"><b>قوالب جاهزة 🎨</b> <span class="small">اختار قالب ويتحط في المربع ده — وبعدين عدّل النص زي ما تحب</span><div class="pgal">${PRESETS.map((pr, k) => { const fake = {head: [pr.head], hidden: false, late: false, items: []}; applyPreset(tab, fake, pr); return `<div class="pcard" data-p="${k}"><div class="pv" style="width:${W * K * sc}px;height:${Hh * K * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${blk2HTML(tab, fake, {x: 0, y: 0, w: W, h: Hh}, -1, false, false)}</div></div><b>${esc(pr.n)}</b></div>`; }).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
   m.querySelector('#gX').onclick = closeModal;
   m.querySelectorAll('.pcard').forEach(c => c.onclick = () => { applyPreset(tab, b, PRESETS[+c.dataset.p]); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓'); });
 }
@@ -1001,14 +875,14 @@ function openEditor2(tab, b) {
   if (hd !== 'none') h += `<div class="fld"><label>العنوان (الشريط اللي فوق)</label><input type="text" data-k="head" value="${esc(b.head[0] || '')}" dir="auto"></div>`;
   if (['label', 'side', 'foot', 'list', 'cols2'].includes(kind)) h += `<div class="fld"><label>${kind === 'list' || kind === 'cols2' ? 'الموديلات (كل واحد في سطر)' : 'النص الكبير (كل سطر لوحده)'}</label><textarea dir="auto" rows="${kind === 'list' || kind === 'cols2' ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
   if (kind === 'foot') h += `<div class="row"><div class="fld"><label>خانة تحت يمين</label><input type="text" dir="auto" data-k="f1" value="${esc(b.f1 ?? 'Date:')}"></div><div class="fld"><label>خانة تحت شمال</label><input type="text" dir="auto" data-k="f2" value="${esc(b.f2 ?? 'By:')}"></div></div>`;
-  if (kind === 'two') b.items.forEach((it, r) => { const im = imgTwo(tab, it); h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="opc-170034"><div class="thumb" style="width:64px;height:40px">${im ? `<img src="${im.d}">` : ''}</div><button class="btn" data-a="img2" data-r="${r}">صورة</button></div></div>`; });
+  if (kind === 'two') b.items.forEach((it, r) => { const im = imgTwo(tab, it); h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="opc-170034"><div class="thumb" style="width:64px;height:40px">${im ? `<img src="${im.d}">` : ''}</div><button class="btn" data-a="img2" data-r="${r}">صورة 📷</button></div></div>`; });
   if (kind === 'qrlist') b.items.forEach((it, r) => { h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="رقم الموديل"><input type="text" class="ltr" style="flex:1.4" data-tq="${r}" value="${esc(it.q || '')}" placeholder="${esc(qrTwo({t: it.t}) || 'كود الـQR')}"></div></div>`; });
-  if (['two', 'side', 'qrlist'].includes(kind)) h += `<div class="row"><button class="btn" data-a="addRow2">صف زيادة</button><button class="btn" data-a="delRow2">صف أقل</button></div>`;
-  h += `<div class="grp"><h4>الخط والستايل</h4><div class="fld"><select class="fsel" data-k="font">${FONTS.map(f => `<option value="${f[0]}" ${(b.font || 'arial') === f[0] ? 'selected' : ''} style="font-family:${f[2].replace(/"/g, "'")}">${f[1]}</option>`).join('')}</select></div>
+  if (['two', 'side', 'qrlist'].includes(kind)) h += `<div class="row"><button class="btn" data-a="addRow2">صف زيادة ➕</button><button class="btn" data-a="delRow2">صف أقل ➖</button></div>`;
+  h += `<div class="grp"><h4>الخط والستايل ✍️</h4><div class="fld"><select class="fsel" data-k="font">${FONTS.map(f => `<option value="${f[0]}" ${(b.font || 'arial') === f[0] ? 'selected' : ''} style="font-family:${f[2].replace(/"/g, "'")}">${f[1]}</option>`).join('')}</select></div>
    <div class="fld"><label>التخانة</label><div class="kchips">${[[400, 'عادي'], [700, 'عريض'], [900, 'تقيل جدًا']].map(([v, n]) => `<button class="kchip ${(b.fw || 700) === v ? 'on' : ''}" data-fw="${v}">${n}</button>`).join('')}</div></div>
    <div class="row" style="margin-bottom:10px"><button class="tog ${b.it ? 'on' : ''}" data-tg="it" style="font-style:italic">I مايل</button><button class="tog ${b.ul ? 'on' : ''}" data-tg="ul" style="text-decoration:underline">U تحته خط</button><button class="tog ${b.up ? 'on' : ''}" data-tg="up">AA حروف كبيرة</button><button class="tog ${b.hf ? 'on' : ''}" data-tg="hf">نفس الخط للعنوان</button></div>
    <div class="fld"><label>أقصى حجم للخط (بيصغر لوحده لو النص طويل)</label><input type="number" step="1" min="6" data-k="fs" value="${b.fs || (kind === 'list' || kind === 'cols2' ? 14 : kind === 'two' || kind === 'qrlist' ? 15 : 26)}"></div></div>`;
-  h += `<div class="grp"><h4>استخدمه كقالب</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية</button><button class="btn" data-a="hide">إخفاء المربع</button><button class="btn dan" data-a="clear2">تفريغ</button></div></div>`;
+  h += `<div class="grp"><h4>استخدمه كقالب</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn" data-a="hide">إخفاء المربع 👁️</button><button class="btn dan" data-a="clear2">تفريغ 🧹</button></div></div>`;
   const body = openSheet(`استيكر مربع ${sel.b + 1}`, h);
   body.oninput = e => {
     const el = e.target, k = el.dataset.k;
@@ -1047,20 +921,20 @@ function openEditor() {
   } else {
     const it = b.items[sel.r], m = rowModel(tab, it);
     tab.colT.forEach((t, c) => {
-      if (t === 'text') h += `<div class="fld"><label>${c === textCol(tab) ? 'رقم الموديل' : 'نص خانة ' + (c + 1)}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-t="${c}" value="${esc(it.t[c])}" ${c === textCol(tab) ? 'inputmode="text" autocomplete="off"' : ''}><button class="btn" data-cp="t${c}">نسخ</button></div></div>`;
-      if (t === 'qr') h += `<div class="fld"><label>محتوى QR (فاضي = تلقائي من كود الـSKU المحفوظ للموديل)</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" data-t="${c}" value="${esc(it.t[c])}" placeholder="${esc(qrValue(tab, {t: it.t.map((x, i) => i === c ? '' : x)}, c) || 'مفيش كود محفوظ — اكتبه هنا')}" style="flex:1"><button class="btn" data-cp="q${c}">نسخ</button></div></div>`;
-      if (t === 'image') { const im = imgFor(tab, it, c); h += `<div class="fld"><label>صورة الموديل</label><div class="row"><div class="thumb">${im ? `<img src="${im.d}">` : '<span class="small">مفيش صورة</span>'}</div><button class="btn" data-a="img" data-c="${c}">رفع صورة</button>${im ? `<button class="btn dan" data-a="rmimg" data-c="${c}">حذف الصورة</button>` : ''}</div><div class="small" style="margin-top:4px">الصورة بتتربط برقم الموديل، فلو الموديل اتكرر هتظهر تلقائي</div></div>`; }
+      if (t === 'text') h += `<div class="fld"><label>${c === textCol(tab) ? 'رقم الموديل' : 'نص خانة ' + (c + 1)}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-t="${c}" value="${esc(it.t[c])}" ${c === textCol(tab) ? 'inputmode="text" autocomplete="off"' : ''}><button class="btn" data-cp="t${c}">نسخ 📋</button></div></div>`;
+      if (t === 'qr') h += `<div class="fld"><label>محتوى QR (فاضي = تلقائي من كود الـSKU المحفوظ للموديل)</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" data-t="${c}" value="${esc(it.t[c])}" placeholder="${esc(qrValue(tab, {t: it.t.map((x, i) => i === c ? '' : x)}, c) || 'مفيش كود محفوظ — اكتبه هنا')}" style="flex:1"><button class="btn" data-cp="q${c}">نسخ 📋</button></div></div>`;
+      if (t === 'image') { const im = imgFor(tab, it, c); h += `<div class="fld"><label>صورة الموديل</label><div class="row"><div class="thumb">${im ? `<img src="${im.d}">` : '<span class="small">مفيش صورة</span>'}</div><button class="btn" data-a="img" data-c="${c}">رفع صورة 📷</button>${im ? `<button class="btn dan" data-a="rmimg" data-c="${c}">حذف الصورة</button>` : ''}</div><div class="small" style="margin-top:4px">الصورة بتتربط برقم الموديل، فلو الموديل اتكرر هتظهر تلقائي</div></div>`; }
     });
-    h += `<div class="row"><button class="btn" data-a="prev">الصف اللي فوق</button><button class="btn pri" data-a="next">الصف اللي بعده</button></div>`;
-    h += `<div class="grp"><h4>الصف ده</h4><div class="row"><button class="btn" data-a="up">تحريك لفوق</button><button class="btn" data-a="down">تحريك لتحت</button><button class="btn" data-a="insBelow">إضافة صف تحته</button><button class="btn dan" data-a="delRow">حذف الصف</button></div></div>`;
+    h += `<div class="row"><button class="btn" data-a="prev">⬆️ الصف اللي فوق</button><button class="btn pri" data-a="next">الصف اللي بعده ⬇️</button></div>`;
+    h += `<div class="grp"><h4>الصف ده</h4><div class="row"><button class="btn" data-a="up">تحريك لفوق</button><button class="btn" data-a="down">تحريك لتحت</button><button class="btn" data-a="insBelow">إضافة صف تحته ➕</button><button class="btn dan" data-a="delRow">حذف الصف 🗑️</button></div></div>`;
   }
   h += `<div class="grp"><h4>المربع كله</h4><div class="row">
-    <button class="btn" data-a="addRow">إضافة صف</button>
-    <button class="btn" data-a="sort">ترتيب تصاعدي</button>
+    <button class="btn" data-a="addRow">إضافة صف ➕</button>
+    <button class="btn" data-a="sort">ترتيب تصاعدي ↕️</button>
     ${isHead ? '' : `<button class="btn ${b.late && (b.mk || 'R') === 'R' ? 'on' : ''}" data-a="late" data-mk="R">علامة R</button><button class="btn ${b.late && b.mk === 'N' ? 'on' : ''}" data-a="late" data-mk="N">علامة N</button>`}
-    <button class="btn" data-a="cpBlock">نسخ موديلات المربع</button>
-    <button class="btn" data-a="hide">إخفاء المربع</button>
-    <button class="btn dan" data-a="clear">تفريغ المربع</button></div></div>`;
+    <button class="btn" data-a="cpBlock">نسخ موديلات المربع 📋</button>
+    <button class="btn" data-a="hide">إخفاء المربع 👁️</button>
+    <button class="btn dan" data-a="clear">تفريغ المربع 🧹</button></div></div>`;
   const body = openSheet(isHead ? `هيدر المربع رقم ${sel.b + 1}` : `مربع ${sel.b + 1} — صف ${sel.r + 1}`, h);
   body.oninput = e => {
     const el = e.target;
@@ -1129,7 +1003,7 @@ $('#fImg').onchange = async e => {
   } catch (er) { toast('مقدرتش أقرا الصورة دي'); }
 };
 function openBulkImgs() {
-  const m = modal(`<div class="sb"><b>رفع صور بالجملة</b><p class="small" style="font-size:13.5px">سمّي كل صورة برقم الموديل (مثلًا <span class="ltr" style="display:inline-block">207.jpg</span>) واختارهم كلهم مرة واحدة — كل صورة هتتحط جنب الموديل بتاعها في ماركة <b class="ltr" style="display:inline-block">${esc(T().col)}</b> المفتوحة دلوقتي، والفراغ الأبيض حواليها هيتقص.</p><div class="row"><button class="btn pri" id="iGo">اختيار الصور</button><button class="btn" id="iX">إلغاء</button></div><div id="iP" class="small" style="margin-top:10px"></div></div>`);
+  const m = modal(`<div class="sb"><b>رفع صور بالجملة</b><p class="small" style="font-size:13.5px">سمّي كل صورة برقم الموديل (مثلًا <span class="ltr" style="display:inline-block">207.jpg</span>) واختارهم كلهم مرة واحدة — كل صورة هتتحط جنب الموديل بتاعها في ماركة <b class="ltr" style="display:inline-block">${esc(T().col)}</b> المفتوحة دلوقتي، والفراغ الأبيض حواليها هيتقص.</p><div class="row"><button class="btn pri" id="iGo">اختيار الصور 🖼️</button><button class="btn" id="iX">إلغاء</button></div><div id="iP" class="small" style="margin-top:10px"></div></div>`);
   m.querySelector('#iX').onclick = closeModal;
   m.querySelector('#iGo').onclick = () => { $('#fImgs').value = ''; $('#fImgs').click(); };
 }
@@ -1155,7 +1029,7 @@ function openSettings() {
   h += `<div class="row">${num('headFs', 'حجم خط الهيدر', 0.5, 5)}${num('textFs', 'حجم خط الموديل', 0.5, 5)}</div>`;
   h += `<div class="fld"><label><input type="checkbox" data-c="cut" ${t.cut ? 'checked' : ''}> خطوط القص الخفيفة بين المربعات</label></div>`;
   h += `<div class="grp"><h4>أعمدة المربع (بالترتيب من الشمال لليمين في الورقة)</h4>` + t.colT.map((ty, c) => `<div class="colrow"><b style="width:22px">${c + 1}</b><select data-ct="${c}"><option value="text" ${ty === 'text' ? 'selected' : ''}>نص / رقم الموديل</option><option value="qr" ${ty === 'qr' ? 'selected' : ''}>كود QR</option><option value="image" ${ty === 'image' ? 'selected' : ''}>صورة</option></select><span class="small">عرض</span><input type="number" step="0.5" min="5" data-cw="${c}" value="${t.colW[c]}"><span class="small">مم</span><button class="btn dan" data-dc="${c}" style="padding:4px 9px">✕</button></div>`).join('') +
-    `<div class="row"><button class="btn" data-a="addcol">إضافة عمود</button><button class="btn" data-a="allrows">إضافة صف لكل المربعات</button><button class="btn" data-a="delrows">حذف آخر صف من كل المربعات</button></div></div>`;
+    `<div class="row"><button class="btn" data-a="addcol">إضافة عمود ➕</button><button class="btn" data-a="allrows">إضافة صف لكل المربعات ➕</button><button class="btn" data-a="delrows">حذف آخر صف من كل المربعات ➖</button></div></div>`;
   h += `<div class="grp"><h4>كود QR (لكل الصفحات)</h4><div class="fld"><label>للموديلات اللي ملهاش كود محفوظ: شكل الـQR (اكتب {model} مكان رقم الموديل)</label><input type="text" class="ltr" data-q="1" value="${esc(S.qrTpl)}"></div></div>`;
   const body = openSheet('إعدادات الصفحة — ' + tabLabel(t), h);
   body.onchange = async e => {
@@ -1200,7 +1074,7 @@ function openSettings() {
 let lastNew = {mode: 'order', mk: 'R'};
 $('#bNew').onclick = () => {
   const t = T(), o = lastNew;
-  const m = modal(`<div class="sb"><b>موديل وصل جديد</b> <span class="small" style="direction:ltr;display:inline-block">${esc(t.col + ' ' + t.gen)}</span>
+  const m = modal(`<div class="sb"><b>موديل وصل جديد ➕</b> <span class="small" style="direction:ltr;display:inline-block">${esc(t.col + ' ' + t.gen)}</span>
    <div class="fld" style="margin-top:10px"><label>رقم الموديل (تقدر تكتب أكتر من رقم بينهم مسافة)</label><input type="text" id="nM" class="ltr" inputmode="numeric" autocomplete="off"></div>
    <div class="grp" style="border:none;padding-top:0;margin-top:4px"><h4>يتضاف إزاي</h4>
    <label style="display:block;padding:5px 0"><input type="radio" name="nm" value="order" ${o.mode === 'order' ? 'checked' : ''}> عادي في مكانه بالترتيب التصاعدي <span class="small">(الموديلات اللي بعده بتتزحزح والمربعات بتتعاد ترقيمها)</span></label>
@@ -1275,7 +1149,7 @@ function openImport() {
   const m = modal(`<div class="sb"><b>استيراد من جوجل شيت</b>
    <p class="small" style="font-size:13.5px">انسخ الجدول من الشيت (مع صف العناوين) والصقه هنا، أو ارفع ملف CSV / Excel (من جوجل شيت: ملف ← تنزيل).</p>
    <div class="fld"><textarea id="impT" rows="5" class="ltr" placeholder="Collection	Gender	Model	..."></textarea></div>
-   <div class="row"><button class="btn" id="impF">رفع ملف</button><button class="btn pri" id="impGo">التالي</button><button class="btn" id="impX">إلغاء</button></div></div>`);
+   <div class="row"><button class="btn" id="impF">رفع ملف 📄</button><button class="btn pri" id="impGo">التالي</button><button class="btn" id="impX">إلغاء</button></div></div>`);
   m.querySelector('#impX').onclick = closeModal;
   m.querySelector('#impF').onclick = () => { $('#fSheet').value = ''; $('#fSheet').click(); };
   m.querySelector('#impGo').onclick = () => { const r = parseDelim(m.querySelector('#impT').value); if (r.length < 2) return toast('محتاج صف عناوين + بيانات'); mapStep(r); };
@@ -1315,7 +1189,7 @@ function mapStep(rows) {
    <div class="row"><div class="fld"><label>عدد الموديلات في المربع</label><input type="number" id="mN" min="1" value="${t.blocks[0] ? t.blocks[0].items.length : 3}"></div><div class="fld"><label>شكل الصفحة</label><input type="text" disabled value="نفس إعدادات التاب الحالي (${t.cols}×${t.rows})"></div></div>
    <div class="fld"><label><input type="checkbox" id="mR" checked> استبدال كل التابات الحالية (لو شلتها هتتضاف تابات جديدة)</label></div>
    <p class="small">هيتعمل تاب لكل كولكشن + نوع، مترتّب تصاعدي، ولو الموديلات أكتر من صفحة هيتعمل أكتر من تاب.</p>
-   <div class="row"><button class="btn pri" id="mGo">إنشاء الصفحات</button><button class="btn" id="mX">إلغاء</button></div></div>`);
+   <div class="row"><button class="btn pri" id="mGo">إنشاء الصفحات ✨</button><button class="btn" id="mX">إلغاء</button></div></div>`);
   m.querySelector('#mX').onclick = closeModal;
   m.querySelector('#mGo').onclick = async () => {
     const ci = +m.querySelector('#mC').value, gi = +m.querySelector('#mG').value, mi = +m.querySelector('#mM').value, qi = +m.querySelector('#mQ').value;
@@ -1363,7 +1237,7 @@ function buildFromRows(data, ci, gi, mi, qi, per, tpl) {
 
 /* ---------- backup ---------- */
 function openBackup() {
-  const m = modal(`<div class="sb"><b>نسخة احتياطية</b><p class="small" style="font-size:13.5px">نزّل ملف فيه كل التابات والصور، وتقدر ترجّعه في أي وقت.</p><div class="row"><button class="btn pri" id="bkD">تنزيل النسخة</button><button class="btn" id="bkU">استرجاع من ملف</button><button class="btn" id="bkX">إغلاق</button></div></div>`);
+  const m = modal(`<div class="sb"><b>نسخة احتياطية</b><p class="small" style="font-size:13.5px">نزّل ملف فيه كل التابات والصور، وتقدر ترجّعه في أي وقت.</p><div class="row"><button class="btn pri" id="bkD">تنزيل النسخة 💾</button><button class="btn" id="bkU">استرجاع من ملف 📂</button><button class="btn" id="bkX">إغلاق</button></div></div>`);
   m.querySelector('#bkX').onclick = closeModal;
   m.querySelector('#bkD').onclick = async () => { closeModal(); await saveFile(`stickers-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(S)); };
   m.querySelector('#bkU').onclick = () => { closeModal(); $('#fJson').value = ''; $('#fJson').click(); };
@@ -1385,9 +1259,9 @@ const IN_CLAUDE = !!(window.claude && claude.use);
 function openPrint() {
   const t = T();
   const sc = [['cur', `الصفحة دي بس (${tabLabel(t)})`], ['gen', `كل صفحات ${t.col} ${t.gen} (${pagesOf(t.col, t.gen).length})`], ['col', `كل صفحات ${t.col} (${S.tabs.filter(x => x.col === t.col).length})`], ['all', `كل الصفحات (${S.tabs.length})`], ['pick', 'اختيار صفحات معيّنة']];
-  const m = modal(`<div class="sb"><b>طباعة</b>
+  const m = modal(`<div class="sb"><b>طباعة 🖨️</b>
    <div class="grp" style="border:none;margin-top:6px;padding-top:0"><h4>اطبع إيه</h4>${sc.map(([k, v], i) => `<label style="display:block;padding:4px 0"><input type="radio" name="ps" value="${k}" ${i === 0 ? 'checked' : ''}> <span style="unicode-bidi:plaintext">${esc(v)}</span></label>`).join('')}<div id="pk"></div></div>
-   <div class="row" style="margin-top:6px">${IN_CLAUDE ? '' : '<button class="btn pri" id="pPr">طباعة على الطابعة</button>'}<button class="btn ${IN_CLAUDE ? 'pri' : ''}" id="pPdf">حفظ PDF</button><button class="btn" id="pX">إلغاء</button></div>
+   <div class="row" style="margin-top:6px">${IN_CLAUDE ? '' : '<button class="btn pri" id="pPr">طباعة على الطابعة 🖨️</button>'}<button class="btn ${IN_CLAUDE ? 'pri' : ''}" id="pPdf">حفظ PDF 📄</button><button class="btn" id="pX">إلغاء</button></div>
    <p class="small" style="margin-top:10px">${IN_CLAUDE ? 'الطباعة المباشرة بتشتغل من رابط GitHub — هنا متاح حفظ PDF بس.' : 'في شاشة الطباعة اختار طابعة HP LaserJet مرة واحدة والمتصفح هيفتكرها بعد كده. خلّي الـScale على Default أو 100% مش Fit to paper عشان المقاسات تطلع مظبوطة.'}</p></div>`);
   const pick = () => { const v = m.querySelector('input[name=ps]:checked').value; m.querySelector('#pk').innerHTML = v === 'pick' ? `<div style="margin:6px 18px 0">${S.tabs.map((x, i) => `<label style="display:block;padding:3px 0"><input type="checkbox" value="${i}" ${i === cur ? 'checked' : ''}> <span style="direction:ltr;display:inline-block">${esc(tabLabel(x))}</span></label>`).join('')}</div>` : ''; };
   m.querySelectorAll('input[name=ps]').forEach(r => r.onchange = pick);
