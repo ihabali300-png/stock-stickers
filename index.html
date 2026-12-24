@@ -83,6 +83,30 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .blk svg{display:block;margin:auto}
 .ghost{position:absolute;border:2px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-family:Cairo;font-size:14px;cursor:pointer}
 .hint{max-width:900px;margin:10px auto 0;text-align:center;color:var(--mut);font-size:13px}
+/* bulk panel */
+.bulk{position:fixed;inset:auto 0 0 0;z-index:42;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.18);max-height:78vh;overflow:auto;transform:translateY(105%);transition:transform .2s}
+.bulk.open{transform:none}
+.bulk .hdr{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);z-index:2}
+.bulk textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-family:Arial,Helvetica,sans-serif;direction:ltr;text-align:left;min-height:130px;resize:vertical}
+.bulk textarea:focus{outline:none;border-color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#f8fafc;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bstat{font-size:12.5px;color:var(--mut);margin-top:4px}
+.bstat b{color:var(--ink)}
+.todo{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.todo .tr{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px}
+.todo .tr:last-child{border-bottom:none}
+.todo .tr:hover{background:var(--acc2)}
+.todo .m{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:14px;direction:ltr;min-width:64px}
+.todo .ok{color:#0f766e}.todo .no{color:#dc2626}
+@media (min-width:900px){
+ .bulk{inset:0 0 0 auto;width:350px;max-height:none;border-radius:0;box-shadow:-6px 0 30px rgba(0,0,0,.12);transform:translateX(105%)}
+ body.bkopen .stage{margin-right:350px}
+ body.bkopen .top{margin-right:350px}
+}
+body.bkopen .stage{padding-bottom:80vh}
+@media (min-width:900px){body.bkopen .stage{padding-bottom:140px}}
 /* sheet */
 .sheet{position:fixed;inset:auto 0 0 0;z-index:40;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.18);max-height:58vh;overflow:auto;transform:translateY(105%);transition:transform .2s}
 body.shopen .stage{padding-bottom:62vh}
@@ -145,6 +169,7 @@ table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-s
       <button class="tb" id="bSort">ترتيب وفلترة ↕️</button>
       <button class="tb" id="bNew">موديل وصل جديد ➕</button>
       <button class="tb" id="bSet">إعدادات الصفحة ⚙️</button>
+      <button class="tb" id="bBulk">إدخال موديلات بالجملة 📝</button>
       <button class="tb" id="bMore">المزيد ⋯</button>
     </div>
   </div>
@@ -154,6 +179,7 @@ table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-s
   <div class="pagewrap" id="wrap"></div>
   <div class="hint">اضغط على أي مربع أو صف عشان تعدّله</div>
 </div>
+<aside class="bulk" id="bulk"><div class="hdr"><b>إدخال موديلات بالجملة 📝</b><button class="x" id="bkClose">✕</button></div><div class="sb" id="bulkB"></div></aside>
 <div class="sheet" id="sheet"><div class="hdr"><b id="shT"></b><button class="x" id="shX">✕</button></div><div class="sb" id="shB"></div></div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
@@ -196,11 +222,18 @@ const textCol = tab => tab.colT.indexOf('text');
 const rowModel = (tab, it) => { const i = textCol(tab); return i < 0 ? '' : String(it.t[i] || '').trim(); };
 const lateIdx = tab => Math.min(1, tab.colT.length - 1);
 function headText(tab, b, c) { let s = b.head[c] || ''; if (b.late && c === lateIdx(tab)) s = (s + ' ' + (b.mk || 'R')).trim(); return s; }
-function skuFor(m) { if (!m || !S.skus) return ''; if (S.skus[m]) return S.skus[m]; const n = String(parseInt(m, 10)); return /^\d/.test(m) && S.skus[n] ? S.skus[n] : ''; }
+const LEGACY = ['30S', 'BLC', 'OC'];
+const nsKey = (col, m) => (!col || LEGACY.includes(col)) ? String(m) : col + ':' + m;
+function skuFor(m, col) {
+  if (!m || !S.skus) return ''; col = col || (window._sortCol) || (S.tabs[cur] && S.tabs[cur].col);
+  const k = nsKey(col, m); if (S.skus[k]) return S.skus[k];
+  if (!LEGACY.includes(col)) return '';
+  const n = String(parseInt(m, 10)); return /^\d/.test(m) && S.skus[n] ? S.skus[n] : '';
+}
 function qrFromSku(k) { return k; }
-function qrValue(tab, it, c) { if (it.t[c]) return it.t[c]; const m = rowModel(tab, it); if (!m) return ''; const k = skuFor(m); if (k) return qrFromSku(k); return S.qrTpl === '{model}' && S.skus && Object.keys(S.skus).length ? '' : S.qrTpl.replace(/\{model\}/g, m); }
+function qrValue(tab, it, c) { if (it.t[c]) return it.t[c]; const m = rowModel(tab, it); if (!m) return ''; const k = skuFor(m, tab.col); if (k) return qrFromSku(k); return S.qrTpl === '{model}' && S.skus && Object.keys(S.skus).length ? '' : S.qrTpl.replace(/\{model\}/g, m); }
 function findImg(key) { if (!key) return null; if (S.images[key]) return S.images[key]; const k = String(key).toLowerCase(); for (const n in S.images) if (n.toLowerCase() === k) return S.images[n]; return null; }
-function imgFor(tab, it, c) { return findImg(it.t[c]) || findImg(rowModel(tab, it)); }
+function imgFor(tab, it, c) { const m = rowModel(tab, it); return findImg(it.t[c]) || (m ? findImg(nsKey(tab.col, m)) : null); }
 function blockEmpty(b) { return !b.head.some(x => String(x).trim()) && !b.items.some(it => it.t.some(x => String(x).trim())); }
 
 function layout(tab) {
@@ -315,6 +348,7 @@ window.addEventListener('resize', () => render());
 let sT = 0;
 function setStatus(txt, cls) { const s = $('#status'); s.textContent = txt; s.className = 'status ' + (cls || ''); }
 function changed(rerender = true) {
+  if ($('#bulk') && $('#bulk').classList.contains('open')) setTimeout(() => { bulkStat(); bulkTodo(); }, 0);
   S.updated = Date.now();
   try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
   if (rerender) render();
@@ -377,6 +411,7 @@ $('#tabs').addEventListener('click', e => {
   else if (b.dataset.i != null) { const i = +b.dataset.i; if (i === cur) { tabMenu(); return; } ni = i; }
   if (ni == null) return;
   cur = ni; sel = null; closeSheetQuiet(); render(true);
+  if ($('#bulk').classList.contains('open')) { BK.gen = T().gen; openBulk(); }
 });
 function closeSheetQuiet() { $('#sheet').classList.remove('open'); document.body.classList.remove('shopen'); }
 $('#bMore').onclick = () => {
@@ -453,7 +488,7 @@ function searchModels(q) {
   q = q.trim().toLowerCase(); if (!q) return [];
   const out = [];
   S.tabs.forEach((t, ti) => t.blocks.forEach((b, bi) => { if (b.hidden) return; b.items.forEach((it, r) => {
-    const m = rowModel(t, it); if (!m) return; const k = skuFor(m);
+    const m = rowModel(t, it); if (!m) return; const k = skuFor(m, t.col);
     const ml = m.toLowerCase(), score = ml === q ? 0 : ml.startsWith(q) ? 1 : ml.includes(q) ? 2 : (k && k.toLowerCase().includes(q)) ? 3 : -1;
     if (score >= 0) out.push({ti, bi, r, m, k, score, late: b.late, mk: b.mk});
   }); }));
@@ -463,7 +498,7 @@ function renderQ() {
   const q = $('#q').value, box = $('#qres');
   if (!q.trim()) { box.classList.remove('on'); return; }
   qList = searchModels(q); qSel = 0;
-  box.innerHTML = qList.length ? qList.map((x, i) => { const t = S.tabs[x.ti], im = findImg(x.m); return `<div class="sr ${i === 0 ? 'act' : ''}" data-i="${i}">${im ? `<img src="${im.d}">` : '<span style="width:46px;text-align:center">🕶️</span>'}<div><div class="m">${esc(x.m)}</div>${x.k ? `<div class="k">${esc(x.k)}</div>` : ''}</div><div class="w">${esc(tabLabel(t))}<br><span dir="rtl">مربع ${x.bi + 1} — صف ${x.r + 1}</span>${x.late ? ' <b style="color:#b45309">' + esc(x.mk || 'R') + '</b>' : ''}</div></div>`; }).join('') : '<div class="sr" style="cursor:default;color:var(--mut)">مفيش موديل بالرقم ده</div>';
+  box.innerHTML = qList.length ? qList.map((x, i) => { const t = S.tabs[x.ti], im = findImg(nsKey(t.col, x.m)); return `<div class="sr ${i === 0 ? 'act' : ''}" data-i="${i}">${im ? `<img src="${im.d}">` : '<span style="width:46px;text-align:center">🕶️</span>'}<div><div class="m">${esc(x.m)}</div>${x.k ? `<div class="k">${esc(x.k)}</div>` : ''}</div><div class="w">${esc(tabLabel(t))}<br><span dir="rtl">مربع ${x.bi + 1} — صف ${x.r + 1}</span>${x.late ? ' <b style="color:#b45309">' + esc(x.mk || 'R') + '</b>' : ''}</div></div>`; }).join('') : '<div class="sr" style="cursor:default;color:var(--mut)">مفيش موديل بالرقم ده</div>';
   box.classList.add('on');
 }
 function goHit(x) {
@@ -487,7 +522,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.srch')) $('#qr
 /* ---------- copy lists ---------- */
 function copyList(tabs, what, onlyBlock) {
   const lines = [];
-  tabs.forEach(t => t.blocks.forEach(b => { if (b.hidden || (onlyBlock && b !== onlyBlock)) return; const qc = t.colT.indexOf('qr'); b.items.forEach(it => { const m = rowModel(t, it); if (!m) return; const q = qc >= 0 ? qrValue(t, it, qc) : skuFor(m); lines.push(what === 'models' ? m : what === 'codes' ? q : m + '\t' + q); }); }));
+  tabs.forEach(t => t.blocks.forEach(b => { if (b.hidden || (onlyBlock && b !== onlyBlock)) return; const qc = t.colT.indexOf('qr'); b.items.forEach(it => { const m = rowModel(t, it); if (!m) return; const q = qc >= 0 ? qrValue(t, it, qc) : skuFor(m, t.col); lines.push(what === 'models' ? m : what === 'codes' ? q : m + '\t' + q); }); }));
   copyText(lines.filter(Boolean).join('\n'), `${lines.length} موديل`);
 }
 function openCopy() {
@@ -557,10 +592,10 @@ function openSort() {
   };
 }
 function sortGroup(tabs, cmp, L) {
-  const t0 = tabs[0], tc = textCol(t0); if (tc < 0) return 0;
+  const t0 = tabs[0], tc = textCol(t0); if (tc < 0) return 0; window._sortCol = t0.col;
   const items = [];
   tabs.forEach(t => t.blocks.forEach(b => { if (!b.hidden) b.items.forEach(it => { if (rowModel(t, it)) items.push(it); }); }));
-  items.sort((a, b) => cmp(rowModel(t0, a), rowModel(t0, b)));
+  items.sort((a, b) => cmp(rowModel(t0, a), rowModel(t0, b))); window._sortCol = null;
   return fillGroup(tabs, items, L);
 }
 function groupItems(tabs) { const items = []; tabs.forEach(t => t.blocks.forEach(b => { if (!b.hidden) b.items.forEach(it => { if (rowModel(t, it)) items.push(it); }); })); return items; }
@@ -583,6 +618,94 @@ function fillGroup(tabs, items, L) {
   return added;
 }
 $('#bSort').onclick = openSort;
+
+/* ---------- bulk add panel ---------- */
+let BK = {gen: null, scope: 'gen', sort: 'asc', mode: 'merge', mk: 'R'};
+function bulkParse(txt) { return txt.split(/[\s,،;|\/]+/).map(x => x.replace(/[^\w.\-]/g, '').trim()).filter(Boolean); }
+function bulkTabs() { const t = T(), g = BK.gen || t.gen; if (BK.scope === 'page' && t.gen === g) return [t]; const ps = pagesOf(t.col, g).map(i => S.tabs[i]); return BK.scope === 'page' ? ps.slice(0, 1) : ps; }
+function openBulk() {
+  const t = T(); if (!BK.gen || !genList(t.col).includes(BK.gen)) BK.gen = t.gen;
+  const draft = $('#bkT') ? $('#bkT').value : '';
+  const gens = genList(t.col);
+  const SO = [['asc', 'تصاعدي ⬆️'], ['desc', 'تنازلي ⬇️'], ['typed', 'زي ما كتبتهم']];
+  const MO = [['merge', 'دمج مع الموجود وترتيب الكل'], ['replace', 'استبدال الموجود بالقائمة دي'], ['mark', 'في الآخر بعلامة']];
+  $('#bulkB').innerHTML = `
+   <div class="fld"><label>الماركة: <b class="ltr" style="display:inline-block">${esc(t.col)}</b> — اختار النوع</label><div class="chips">${gens.map(g => `<button class="chip ${g === BK.gen ? 'on' : ''}" data-bg="${esc(g)}">${esc(g)}</button>`).join('')}</div></div>
+   <div class="fld"><label>طبّق على</label><div class="chips"><button class="chip ${BK.scope === 'gen' ? 'on' : ''}" data-bs="gen">كل صفحات النوع</button><button class="chip ${BK.scope === 'page' ? 'on' : ''}" data-bs="page">الصفحة دي بس</button></div></div>
+   <div class="fld"><label>أرقام الموديلات (سطر لكل رقم، أو بينهم مسافة أو فاصلة — وتقدر تلصقهم من الشيت)</label><textarea id="bkT" placeholder="207\n234\n241">${esc(draft)}</textarea><div class="bstat" id="bkS"></div></div>
+   <div class="fld"><label>الترتيب</label><div class="chips">${SO.map(([k, n]) => `<button class="chip ${BK.sort === k ? 'on' : ''}" data-bo="${k}">${n}</button>`).join('')}</div></div>
+   <div class="fld"><label>طريقة الإضافة</label><div class="chips">${MO.map(([k, n]) => `<button class="chip ${BK.mode === k ? 'on' : ''}" data-bm="${k}">${n}</button>`).join('')}</div>
+   ${BK.mode === 'mark' ? `<div class="chips" style="margin-top:6px"><span class="small" style="align-self:center">العلامة:</span><button class="chip ${BK.mk === 'R' ? 'on' : ''}" data-bk="R">R</button><button class="chip ${BK.mk === 'N' ? 'on' : ''}" data-bk="N">N</button></div>` : ''}</div>
+   <button class="btn pri" id="bkGo" style="width:100%;padding:10px">رتّب وضيف للمربعات ✨</button>
+   <div class="grp"><h4>كمّل عليهم: موديلات ناقصها كود QR أو صورة</h4><div id="bkTodo"></div></div>`;
+  $('#bulk').classList.add('open'); document.body.classList.add('bkopen');
+  bulkStat(); bulkTodo(); setTimeout(() => render(true), 210);
+}
+function bulkStat() {
+  const el = $('#bkS'); if (!el) return;
+  const t = T(), list = bulkParse($('#bkT').value), tabs = bulkTabs();
+  const have = new Set(groupItems(tabs).map(it => rowModel(t, it).toLowerCase()));
+  const uniq = [...new Set(list.map(x => x.toLowerCase()))];
+  const dupIn = list.length - uniq.length, exist = uniq.filter(x => have.has(x)).length;
+  el.innerHTML = list.length ? `<b>${uniq.length}</b> موديل${dupIn ? ` · ${dupIn} متكرر في القائمة` : ''}${exist ? ` · ${exist} موجود قبل كده في القسم` : ''}` : 'لسه مكتبتش أرقام';
+}
+function bulkTodo() {
+  const box = $('#bkTodo'); if (!box) return;
+  const t0 = T(), g = BK.gen || t0.gen, rows = [];
+  pagesOf(t0.col, g).forEach(ti => S.tabs[ti].blocks.forEach((b, bi) => { if (!b.hidden) b.items.forEach((it, r) => {
+    const t = S.tabs[ti], m = rowModel(t, it); if (!m) return;
+    const qc = t.colT.indexOf('qr'), ic = t.colT.indexOf('image');
+    const hasQ = qc < 0 || !!(it.t[qc] || skuFor(m, t.col)), hasI = ic < 0 || !!imgFor(t, it, ic);
+    if (!hasQ || !hasI) rows.push({ti, bi, r, m, hasQ, hasI});
+  }); }));
+  box.innerHTML = rows.length ? `<div class="small">${rows.length} موديل — دوس على أي واحد يفتحلك مكانه</div><div class="todo">${rows.map((x, i) => `<div class="tr" data-i="${i}"><span class="m">${esc(x.m)}</span><span class="${x.hasQ ? 'ok' : 'no'}">QR ${x.hasQ ? '✓' : '✗'}</span><span class="${x.hasI ? 'ok' : 'no'}">صورة ${x.hasI ? '✓' : '✗'}</span><span class="small" style="margin-inline-start:auto">مربع ${x.bi + 1}</span></div>`).join('')}</div>` : '<div class="small">كله كامل ✓</div>';
+  box.querySelectorAll('.tr').forEach(el => el.onclick = () => { const x = rows[+el.dataset.i]; if (window.innerWidth < 900) closeBulk(); goHit(x); });
+}
+function bulkApply() {
+  const t0 = T(), tc = textCol(t0); if (tc < 0) return toast('مفيش عمود لرقم الموديل');
+  const seen = new Set(), list = bulkParse($('#bkT').value).filter(x => { const k = x.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  if (!list.length) return toast('اكتب أرقام الموديلات الأول');
+  const tabs = bulkTabs(); if (!tabs.length) return toast('مفيش صفحة للنوع ده');
+  const cmp = BK.sort === 'desc' ? (a, b) => ncmp(b, a) : (a, b) => ncmp(a, b);
+  const mk = x => { const it = {t: tabs[0].colT.map(() => '')}; it.t[textCol(tabs[0])] = x; return it; };
+  const existing = groupItems(tabs), have = new Set(existing.map(it => rowModel(t0, it).toLowerCase()));
+  let added = 0, n = list.length, skipped = 0;
+  if (BK.mode === 'replace') {
+    let items = list.map(mk); if (BK.sort !== 'typed') items.sort((a, b) => cmp(rowModel(t0, a), rowModel(t0, b)));
+    added = fillGroup(tabs, items, {clearR: true, renum: true});
+  } else if (BK.mode === 'merge') {
+    const fresh = list.filter(x => !have.has(x.toLowerCase())); skipped = n - fresh.length; n = fresh.length;
+    let items = existing.concat(fresh.map(mk)); if (BK.sort !== 'typed') items.sort((a, b) => cmp(rowModel(t0, a), rowModel(t0, b)));
+    added = fillGroup(tabs, items, {clearR: true, renum: true});
+  } else {
+    const fresh = list.filter(x => !have.has(x.toLowerCase())); skipped = n - fresh.length; n = fresh.length;
+    if (BK.sort !== 'typed') fresh.sort(cmp);
+    if (!fresh.length) return toast('كل الأرقام دي موجودة بالفعل');
+    const keep = cur; cur = S.tabs.indexOf(tabs[0]);
+    addNewModels(fresh, {mode: 'mark', mk: BK.mk}); cur = keep;
+    $('#bkT').value = ''; bulkStat(); bulkTodo(); return;
+  }
+  cur = S.tabs.indexOf(tabs[0]); sel = null; closeSheetQuiet(); changed(); render(true);
+  $('#bkT').value = ''; bulkStat(); bulkTodo();
+  toast(`اتضاف ${n} موديل ✓` + (skipped ? ` · ${skipped} كان موجود` : '') + (added ? ` · واتعملت ${added} صفحة` : ''));
+}
+function confirmBulk() {
+  if (BK.mode === 'replace') return ask('هيتشال كل الموديلات اللي في ' + (BK.scope === 'page' ? 'الصفحة دي' : 'النوع ده') + ' ويتحط مكانها القائمة دي. الصور والأكواد المحفوظة مش هتضيع. تمام؟', 'استبدال', true).then(ok => ok && bulkApply());
+  bulkApply();
+}
+$('#bBulk').onclick = () => { if ($('#bulk').classList.contains('open')) closeBulk(); else openBulk(); };
+function closeBulk() { $('#bulk').classList.remove('open'); document.body.classList.remove('bkopen'); setTimeout(() => render(true), 210); }
+$('#bkClose').onclick = closeBulk;
+$('#bulk').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.bg) { BK.gen = b.dataset.bg; const ps = pagesOf(T().col, BK.gen); if (ps.length) { cur = ps[0]; sel = null; render(true); } openBulk(); }
+  else if (b.dataset.bs) { BK.scope = b.dataset.bs; openBulk(); }
+  else if (b.dataset.bo) { BK.sort = b.dataset.bo; openBulk(); }
+  else if (b.dataset.bm) { BK.mode = b.dataset.bm; openBulk(); }
+  else if (b.dataset.bk) { BK.mk = b.dataset.bk; openBulk(); }
+  else if (b.id === 'bkGo') confirmBulk();
+});
+$('#bulk').addEventListener('input', e => { if (e.target.id === 'bkT') bulkStat(); });
 
 /* ---------- block / row editor ---------- */
 $('#wrap').addEventListener('click', e => {
@@ -621,7 +744,7 @@ function openEditor() {
   body.oninput = e => {
     const el = e.target;
     if (el.dataset.h != null) { b.head[+el.dataset.h] = el.value; changed(); }
-    if (el.dataset.t != null) { const c = +el.dataset.t, it = b.items[sel.r]; it.t[c] = el.value; if (tab.colT[c] === 'qr' && el.value.trim() && rowModel(tab, it)) { S.skus[rowModel(tab, it)] = el.value.trim(); it.t[c] = ''; } changed(); }
+    if (el.dataset.t != null) { const c = +el.dataset.t, it = b.items[sel.r]; it.t[c] = el.value; if (tab.colT[c] === 'qr' && el.value.trim() && rowModel(tab, it)) { S.skus[nsKey(tab.col, rowModel(tab, it))] = el.value.trim(); it.t[c] = ''; } changed(); }
   };
   body.onclick = async e => {
     const cp = e.target.closest('[data-cp]');
@@ -639,7 +762,7 @@ function openEditor() {
     if (a === 'cpBlock') copyList([tab], 'both', b);
     if (a === 'clear') { if (await ask('تفريغ كل محتوى المربع ده؟', 'تفريغ', true)) { const n = b.items.length; Object.assign(b, emptyBlock(tab, n)); changed(); openEditor(); } }
     if (a === 'img') { pickImg(+btn.dataset.c); }
-    if (a === 'rmimg') { const it = b.items[sel.r], c = +btn.dataset.c; if (it.t[c]) it.t[c] = ''; else delete S.images[findKey(rowModel(tab, it))]; changed(); openEditor(); }
+    if (a === 'rmimg') { const it = b.items[sel.r], c = +btn.dataset.c; if (it.t[c]) it.t[c] = ''; else delete S.images[findKey(nsKey(tab.col, rowModel(tab, it)))]; changed(); openEditor(); }
   };
   if (!isHead) { const f = body.querySelector(`[data-t="${textCol(tab)}"]`); if (f && !f.value) setTimeout(() => f.focus(), 120); }
 }
@@ -678,12 +801,12 @@ $('#fImg').onchange = async e => {
   const f = e.target.files[0]; if (!f || !sel) return;
   try {
     const tab = T(), it = tab.blocks[sel.b].items[sel.r], m = rowModel(tab, it), img = await fileToImg(f);
-    if (m) { S.images[m] = img; it.t[imgCol] = ''; } else { const k = 'img_' + uid(); S.images[k] = img; it.t[imgCol] = k; }
+    if (m) { S.images[nsKey(tab.col, m)] = img; it.t[imgCol] = ''; } else { const k = 'img_' + uid(); S.images[k] = img; it.t[imgCol] = k; }
     changed(); openEditor(); toast('الصورة اتضافت ✓');
   } catch (er) { toast('مقدرتش أقرا الصورة دي'); }
 };
 function openBulkImgs() {
-  const m = modal(`<div class="sb"><b>رفع صور بالجملة</b><p class="small" style="font-size:13.5px">سمّي كل صورة برقم الموديل (مثلًا <span class="ltr" style="display:inline-block">207.jpg</span>) واختارهم كلهم مرة واحدة — كل صورة هتتحط جنب الموديل بتاعها في كل التابات تلقائي، والفراغ الأبيض حواليها هيتقص.</p><div class="row"><button class="btn pri" id="iGo">اختيار الصور 🖼️</button><button class="btn" id="iX">إلغاء</button></div><div id="iP" class="small" style="margin-top:10px"></div></div>`);
+  const m = modal(`<div class="sb"><b>رفع صور بالجملة</b><p class="small" style="font-size:13.5px">سمّي كل صورة برقم الموديل (مثلًا <span class="ltr" style="display:inline-block">207.jpg</span>) واختارهم كلهم مرة واحدة — كل صورة هتتحط جنب الموديل بتاعها في ماركة <b class="ltr" style="display:inline-block">${esc(T().col)}</b> المفتوحة دلوقتي، والفراغ الأبيض حواليها هيتقص.</p><div class="row"><button class="btn pri" id="iGo">اختيار الصور 🖼️</button><button class="btn" id="iX">إلغاء</button></div><div id="iP" class="small" style="margin-top:10px"></div></div>`);
   m.querySelector('#iX').onclick = closeModal;
   m.querySelector('#iGo').onclick = () => { $('#fImgs').value = ''; $('#fImgs').click(); };
 }
@@ -693,7 +816,7 @@ $('#fImgs').onchange = async e => {
   for (let i = 0; i < files.length; i++) {
     const f = files[i], key = f.name.replace(/\.[^.]+$/, '').trim();
     if (p) p.textContent = `جاري التجهيز ${i + 1} من ${files.length}…`;
-    try { S.images[key] = await fileToImg(f); ok++; } catch (er) {}
+    try { S.images[nsKey(T().col, key)] = await fileToImg(f); ok++; } catch (er) {}
   }
   closeModal(); changed(); toast(`اتضاف ${ok} صورة ✓`);
 };
