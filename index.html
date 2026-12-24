@@ -46,6 +46,9 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .mrow{display:flex;gap:10px;justify-content:center;width:100%}
 .mt{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:9px 8px 7px;display:flex;flex-direction:column;align-items:center;line-height:1.2;max-width:230px;transition:all .15s}
 .mt:hover{border-color:#94a3b8}
+.mt.madd{flex:0 0 auto;min-width:92px;border-style:dashed;color:var(--acc)}
+.mt.madd b{font-size:20px}
+.st.sadd{border-style:dashed;color:var(--acc);background:#fff;font-family:Cairo,sans-serif}
 .mt b{font-size:22px;font-family:Arial,Helvetica,sans-serif;letter-spacing:.5px}
 .mt small{font-size:11px;color:var(--mut);font-weight:600}
 .mt.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -273,6 +276,7 @@ function pageHTML(tab, live) {
 }
 const COL_ORDER = ['30S', 'BLC', 'OC'], GEN_ORDER = ['UNISEX', 'MEN', 'WOMEN'];
 const COL_NAME = {'30S': 'ثرتي سن ديز', 'BLC': 'بلاك أوت', 'OC': 'أوبتيكال كلوب'};
+const colName = c => (S.colNames && S.colNames[c]) || COL_NAME[c] || '';
 const rank = (arr, x) => { const i = arr.indexOf(x); return i < 0 ? 99 : i; };
 function normGen(g) { g = String(g || '').toUpperCase().trim(); if (/^UN/.test(g)) return 'UNISEX'; if (/^WOM/.test(g)) return 'WOMEN'; if (/^MEN/.test(g)) return 'MEN'; return g; }
 function migrate(t) {
@@ -287,8 +291,8 @@ function tabLabel(t) { const i = S.tabs.indexOf(t), n = pagesOf(t.col, t.gen).le
 function countModels(idxs) { let n = 0; idxs.forEach(i => { const t = S.tabs[i]; t.blocks.forEach(b => { if (!b.hidden) b.items.forEach(it => { if (rowModel(t, it)) n++; }); }); }); return n; }
 function renderTabs() {
   const t = T(), pages = pagesOf(t.col, t.gen);
-  let h = '<div class="mrow">' + colList().map(c => `<button class="mt ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${esc(c)}</b><small>${esc(COL_NAME[c] || '')}</small></button>`).join('') + '</div>';
-  h += '<div class="srow">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + '</div>';
+  let h = '<div class="mrow">' + colList().map(c => `<button class="mt ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${esc(c)}</b><small>${esc(colName(c))}</small></button>`).join('') + '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>';
+  h += '<div class="srow">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + '<button class="st sadd" data-newgen="1">＋ نوع</button></div>';
   h += '<div class="prow"><span class="lbl">الصفحات:</span>' + pages.map((i, k) => `<button class="pg ${i === cur ? 'on' : ''}" data-i="${i}">${k + 1}</button>`).join('') + '<button class="pg add" data-add="1">＋ صفحة</button></div>';
   $('#tabs').innerHTML = h;
 }
@@ -365,6 +369,8 @@ $('#shX').onclick = closeSheet;
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   let ni = null;
+  if (b.dataset.newbrand) { newBrand(); return; }
+  if (b.dataset.newgen) { newGen(); return; }
   if (b.dataset.col != null) { const g = genList(b.dataset.col); ni = pagesOf(b.dataset.col, g.includes(T().gen) ? T().gen : g[0])[0]; }
   else if (b.dataset.gen != null) ni = pagesOf(T().col, b.dataset.gen)[0];
   else if (b.dataset.add) { const src = T(), t = JSON.parse(JSON.stringify(src)); t.id = uid(); t.blocks = []; ensureBlocks(t); const last = pagesOf(src.col, src.gen).pop(); S.tabs.splice(last + 1, 0, t); cur = last + 1; sel = null; closeSheetQuiet(); changed(); toast('اتضافت صفحة جديدة ✓'); return; }
@@ -376,7 +382,7 @@ function closeSheetQuiet() { $('#sheet').classList.remove('open'); document.body
 $('#bMore').onclick = () => {
   const m = modal(`<div class="sb"><b>المزيد</b><div class="row" style="flex-direction:column;align-items:stretch;margin-top:10px">
   <button class="btn" data-a="page">إدارة الصفحة دي (${esc(tabLabel(T()))}) 📄</button>
-  <button class="btn" data-a="sec">إضافة كولكشن أو نوع جديد ➕</button>
+  <button class="btn" data-a="sec">إضافة ماركة جديدة ➕</button>
   <button class="btn" data-a="cp">نسخ أرقام الموديلات والأكواد 📋</button>
   <button class="btn" data-a="imp">استيراد من الشيت 📥</button>
   <button class="btn" data-a="imgs">رفع صور بالجملة 🖼️</button>
@@ -385,16 +391,43 @@ $('#bMore').onclick = () => {
   m.onclick = e => { const a = e.target.dataset.a; if (!a) return; closeModal();
     if (a === 'page') tabMenu(); if (a === 'cp') openCopy(); if (a === 'sec') newSection(); if (a === 'imp') openImport(); if (a === 'imgs') openBulkImgs(); if (a === 'bak') openBackup(); };
 };
-function newSection() {
-  const m = modal(`<div class="sb"><b>كولكشن أو نوع جديد</b><div class="row" style="margin-top:10px"><div class="fld"><label>الكولكشن</label><input type="text" id="nC" class="ltr" value="${esc(T().col)}"></div><div class="fld"><label>النوع</label><input type="text" id="nG" class="ltr" placeholder="MEN / WOMEN / UNISEX"></div></div><div class="row"><button class="btn pri" id="nY">إضافة</button><button class="btn" id="nN">إلغاء</button></div></div>`);
-  m.querySelector('#nN').onclick = closeModal;
-  m.querySelector('#nY').onclick = () => {
-    const c = m.querySelector('#nC').value.trim().toUpperCase(), g = normGen(m.querySelector('#nG').value); if (!c || !g) return toast('اكتب الكولكشن والنوع');
-    if (pagesOf(c, g).length) { cur = pagesOf(c, g)[0]; closeModal(); render(true); return toast('القسم ده موجود بالفعل'); }
-    const t = JSON.parse(JSON.stringify(T())); t.id = uid(); t.col = c; t.gen = g; t.blocks = []; ensureBlocks(t); t.blocks[0].head = t.colT.map((_, k) => k === 0 ? c : k === lateIdx(t) ? '1' : k === t.colT.length - 1 ? g : '');
-    S.tabs.push(t); cur = S.tabs.length - 1; sel = null; closeModal(); changed(); toast('اتضاف ✓');
+function blankTab(col, gen) {
+  const t = JSON.parse(JSON.stringify(T())); t.id = uid(); t.col = col; t.gen = gen; t.name = col + ' ' + gen; t.blocks = []; ensureBlocks(t);
+  t.blocks[0].head = t.colT.map((_, k) => k === 0 ? col : k === lateIdx(t) ? '1' : k === t.colT.length - 1 ? gen : '');
+  return t;
+}
+const GEN_LABEL = {UNISEX: 'يونيسكس', MEN: 'رجالي', WOMEN: 'حريمي'};
+function newBrand() {
+  const m = modal(`<div class="sb"><b>ماركة جديدة ➕</b>
+   <div class="row" style="margin-top:10px"><div class="fld"><label>اختصار الماركة (بيتكتب على الاستيكر)</label><input type="text" id="bC" class="ltr" placeholder="مثلاً CLV" maxlength="12" autocomplete="off"></div><div class="fld"><label>اسمها الكامل (يظهر تحت الزرار)</label><input type="text" id="bN" placeholder="مثلاً كلاريفو"></div></div>
+   <div class="grp" style="border:none;padding-top:0;margin-top:2px"><h4>الأنواع اللي فيها</h4><div class="row">${GEN_ORDER.map(g => `<label style="padding:4px 8px;border:1px solid var(--line);border-radius:10px"><input type="checkbox" value="${g}" checked> <span class="ltr" style="display:inline-block">${g}</span> <span class="small">${GEN_LABEL[g]}</span></label>`).join('')}</div></div>
+   <p class="small">هتتعمل صفحة فاضية لكل نوع بنفس مقاسات الصفحة اللي فاتحها، وتقدر تضيف أنواع تانية بعدين من زرار «＋ نوع».</p>
+   <div class="row"><button class="btn pri" id="bY">إضافة الماركة</button><button class="btn" id="bX">إلغاء</button></div></div>`);
+  const ci = m.querySelector('#bC'); setTimeout(() => ci.focus(), 60);
+  m.querySelector('#bX').onclick = closeModal;
+  m.querySelector('#bY').onclick = () => {
+    const c = ci.value.trim().toUpperCase().replace(/\s+/g, ' '), n = m.querySelector('#bN').value.trim();
+    const gens = [...m.querySelectorAll('input[type=checkbox]:checked')].map(x => x.value);
+    if (!c) return toast('اكتب اختصار الماركة');
+    if (!gens.length) return toast('اختار نوع واحد على الأقل');
+    if (colList().includes(c)) { closeModal(); cur = pagesOf(c, genList(c)[0])[0]; render(true); return toast(`الماركة ${c} موجودة بالفعل`); }
+    S.colNames = S.colNames || {}; if (n) S.colNames[c] = n;
+    const tabs = gens.map(g => blankTab(c, g)); S.tabs.push(...tabs); cur = S.tabs.indexOf(tabs[0]); sel = null;
+    closeModal(); changed(); toast(`اتضافت ماركة ${c} ✓`);
   };
 }
+function newGen() {
+  const t = T(), have = genList(t.col), opts = GEN_ORDER.filter(g => !have.includes(g));
+  const m = modal(`<div class="sb"><b>نوع جديد في <span class="ltr" style="display:inline-block">${esc(t.col)}</span></b>
+   <div class="row" style="margin-top:10px">${opts.map(g => `<button class="btn" data-g="${g}"><span class="ltr" style="display:inline-block">${g}</span> · ${GEN_LABEL[g]}</button>`).join('')}</div>
+   <div class="fld" style="margin-top:10px"><label>أو اكتب نوع تاني</label><input type="text" id="gO" class="ltr" placeholder="KIDS"></div>
+   <div class="row"><button class="btn pri" id="gY">إضافة</button><button class="btn" id="gX">إلغاء</button></div></div>`);
+  const add = g => { g = normGen(g); if (!g) return toast('اكتب النوع'); if (have.includes(g)) { closeModal(); cur = pagesOf(t.col, g)[0]; render(true); return toast('النوع ده موجود بالفعل'); } const nt = blankTab(t.col, g); S.tabs.push(nt); cur = S.tabs.indexOf(nt); sel = null; closeModal(); changed(); toast(`اتضاف ${g} ✓`); };
+  m.querySelectorAll('[data-g]').forEach(b => b.onclick = () => add(b.dataset.g));
+  m.querySelector('#gY').onclick = () => add(m.querySelector('#gO').value);
+  m.querySelector('#gX').onclick = closeModal;
+}
+function newSection() { newBrand(); }
 function tabMenu() {
   const m = modal(`<div class="sb"><b style="margin-bottom:10px;display:block">صفحة <span style="direction:ltr;display:inline-block">${esc(tabLabel(T()))}</span></b>
   <div class="row" style="flex-direction:column;align-items:stretch">
