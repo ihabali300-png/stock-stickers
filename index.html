@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>استيكرات ترتيب الستوك</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%230f766e%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%2244%22%20height%3D%2240%22%20rx%3D%225%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%2244%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%2316181d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2217%22%20width%3D%2244%22%20height%3D%225%22%20fill%3D%22%2316181d%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230f766e%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2222.5%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2241.5%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M29.5%2035c1.6-1.8%203.4-1.8%205%200%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%230f766e%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%2244%22%20height%3D%2240%22%20rx%3D%225%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%2244%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%2316181d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2217%22%20width%3D%2244%22%20height%3D%225%22%20fill%3D%22%2316181d%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230f766e%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2222.5%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2241.5%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M29.5%2035c1.6-1.8%203.4-1.8%205%200%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f766e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;900&family=Changa:wght@400;700;800&family=Lalezar&family=Oswald:wght@400;600;700&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Roboto+Slab:wght@400;700;900&family=Permanent+Marker&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -18,6 +21,10 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .tin{max-width:1100px;margin:0 auto;padding:0 12px}
 .hero{position:relative;text-align:center;padding:18px 70px 10px}
 .hero h1{margin:0;font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:-.3px;line-height:1.25}
+.hero h1{display:inline-flex;align-items:center;gap:12px}
+.hero .logo{width:52px;height:52px;flex:none;filter:drop-shadow(0 3px 8px rgba(15,118,110,.3))}
+.hero .logo svg{width:100%;height:100%;display:block}
+@media (max-width:760px){.hero .logo{width:40px;height:40px}}
 .hero p{margin:4px 0 0;color:var(--mut);font-size:13px;font-weight:600}
 .hero .status{position:absolute;left:0;top:18px}
 .bar{display:flex;align-items:center;gap:10px;padding:12px 0;margin-top:10px;border-top:1px dashed var(--line);flex-wrap:wrap}
@@ -107,6 +114,12 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .kchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .kchip{border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700}
 .kchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qb{position:absolute;z-index:3;width:26px;height:26px;border-radius:8px;border:1px solid #d6dbe1;background:#fff;font-size:14px;line-height:1;display:grid;place-items:center;opacity:.28;transition:opacity .15s,transform .15s,box-shadow .15s;cursor:pointer;padding:0}
+.qb:hover{opacity:1;transform:scale(1.12);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+body.hideqb .qb{display:none}
+.tb.chk{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--mut);cursor:pointer}
+.tb.chk input{width:16px;height:16px;accent-color:var(--acc)}
+.gh{margin:14px 0 6px;font-size:14px}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 .mt.misc{border-style:solid;background:linear-gradient(135deg,#fff7ed,#fff)}
 .mt.misc.on{background:var(--ink)}
@@ -194,13 +207,14 @@ table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-s
 </head>
 <body>
 <div class="top"><div class="tin">
-  <header class="hero"><h1>استيكرات ترتيب الستوك 🕶️</h1><p>تصميم وطباعة استيكرات رفوف النظارات</p><span id="status" class="status">جاري التحميل…</span></header>
+  <header class="hero"><h1><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0f766e"/><rect x="10" y="12" width="44" height="40" rx="5" fill="#fff"/><rect x="10" y="12" width="44" height="10" rx="5" fill="#16181d"/><rect x="10" y="17" width="44" height="5" fill="#16181d"/><g fill="none" stroke="#0f766e" stroke-width="3.2" stroke-linecap="round"><circle cx="22.5" cy="36" r="7"/><circle cx="41.5" cy="36" r="7"/><path d="M29.5 35c1.6-1.8 3.4-1.8 5 0"/></g></svg></span>استيكرات ترتيب الستوك</h1><p>تصميم وطباعة استيكرات رفوف النظارات</p><span id="status" class="status">جاري التحميل…</span></header>
   <div class="nav" id="tabs"></div>
   <div class="bar">
     <div class="srch"><span class="sic">🔍</span><input type="search" id="q" placeholder="ابحث برقم الموديل أو الكود…" autocomplete="off" inputmode="search"><div class="sres" id="qres"></div></div>
     <div class="tools">
       <button class="tb pri" id="bPdf">طباعة 🖨️</button>
       <button class="tb gal" id="bGal">قوالب جاهزة 🎨</button>
+      <label class="tb chk"><input type="checkbox" id="hideQb"> إخفاء أزرار 🎨 الصغيرة</label>
       <button class="tb" id="bSort">ترتيب وفلترة ↕️</button>
       <button class="tb" id="bNew">موديل وصل جديد ➕</button>
       <button class="tb" id="bSet">إعدادات الصفحة ⚙️</button>
@@ -331,6 +345,7 @@ function pageHTML(tab, live) {
     const b = tab.blocks[i];
     if (b.hidden) { if (live) s += `<div class="ghost" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(bx.w)};height:${px(bx.h)}">مربع مخفي — اضغط لإظهاره</div>`; return; }
     const isSel = live && sel && sel.b === i;
+    if (live) s += `<button class="qb" data-qb="${i}" title="اختار قالب للمربع ده" style="left:${px(bx.x + bx.w - 7)};top:${px(bx.y - 7.5)}">🎨</button>`;
     if (!isGrid(b)) { s += blk2HTML(tab, b, bx, i, live, isSel); return; }
     s += `<table class="blk ${isSel ? 'sel' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(L.bw)}"><colgroup>` +
       tab.colW.map(w => `<col style="width:${px(w)}">`).join('') + '</colgroup>';
@@ -345,7 +360,7 @@ function pageHTML(tab, live) {
 }
 const COL_ORDER = ['30S', 'BLC', 'OC'], GEN_ORDER = ['UNISEX', 'MEN', 'WOMEN'];
 const MISC = 'منوعات';
-const KINDS = [['grid', 'ستوك (موديل + QR + صورة)'], ['label', 'عنوان + نص كبير'], ['side', 'نص + عمود جانبي'], ['foot', 'نص + تاريخ وتوقيع'], ['list', 'قائمة موديلات'], ['cols2', 'قائمة عمودين'], ['two', 'موديل + صورة'], ['qrlist', 'موديل + QR']];
+const KINDS = [['grid', 'ستوك (موديل + QR + صورة)'], ['label', 'عنوان + نص كبير'], ['numsub', 'رقم كبير + وصف'], ['split2', 'نصين جنب بعض'], ['stack2', 'نصين فوق بعض'], ['quad', '4 خانات'], ['side', 'نص + عمود جانبي'], ['foot', 'نص + تاريخ وتوقيع'], ['list', 'قائمة موديلات'], ['cols2', 'قائمة عمودين'], ['check', 'قائمة مهام ☐'], ['table3', 'جدول 3 أعمدة'], ['two', 'موديل + صورة'], ['qrlist', 'موديل + QR']];
 const isGrid = b => !b.kind || b.kind === 'grid';
 let _mc;
 const FONTS = [['arial', 'Arial (الأساسي)', 'Arial, Helvetica, sans-serif', 'helvetica'], ['cairo', 'Cairo — كايرو', '"Cairo", sans-serif', 'helvetica'], ['tajawal', 'Tajawal — تجول', '"Tajawal", sans-serif', 'helvetica'], ['changa', 'Changa — شانجا', '"Changa", sans-serif', 'helvetica'], ['lalezar', 'Lalezar — لاله‌زار (عريض)', '"Lalezar", cursive', 'helvetica'], ['oswald', 'Oswald (طويل)', '"Oswald", sans-serif', 'helvetica'], ['bebas', 'Bebas Neue (عناوين)', '"Bebas Neue", sans-serif', 'helvetica'], ['montserrat', 'Montserrat (عصري)', '"Montserrat", sans-serif', 'helvetica'], ['slab', 'Roboto Slab (كلاسيك)', '"Roboto Slab", serif', 'times'], ['marker', 'Permanent Marker (خط إيد)', '"Permanent Marker", cursive', 'helvetica'], ['mono', 'Courier Prime (آلة كاتبة)', '"Courier Prime", monospace', 'courier']];
@@ -380,6 +395,25 @@ function blk2HTML(tab, b, bx, i, live, isSel) {
     if (FH) s += `<div class="ft" style="height:${px(FH)}"><div>${esc(b.f1 ?? 'Date:')}</div><div>${esc(b.f2 ?? 'By:')}</div></div>`;
     s += '</div>';
     if (b.kind === 'side') s += `<div class="col" style="flex:1;border-left:1.2px solid #000">${b.items.map(() => '<div></div>').join('')}</div>`;
+  } else if (b.kind === 'split2' || b.kind === 'stack2') {
+    const hz = b.kind === 'split2', a1 = bodyLines(b), a2 = String(b.body2 || '').split('\n'), cw = hz ? w / 2 : w, ch = hz ? bh : bh / 2;
+    const p1 = Math.min(fitPt(a1, cw - 4, ch - 3, b.fs || 26, f), fitPt(a2, cw - 4, ch - 3, b.fs || 26, f)), p2 = p1;
+    s += `<div style="flex:1;display:flex;flex-direction:${hz ? 'row' : 'column'}"><div class="cc" style="flex:1;${sz(p1)}">${a1.map(esc).join('\n') || ph}</div><div style="${hz ? 'width' : 'height'}:1.2px;background:#000"></div><div class="cc" style="flex:1;${sz(p2)}">${a2.map(esc).join('\n')}</div></div>`;
+  } else if (b.kind === 'quad') {
+    const a = bodyLines(b).concat(['', '', '', '']).slice(0, 4), p1 = fitPt([longest(a)], w / 2 - 4, bh / 2 - 3, b.fs || 30, f);
+    const cell = (t, bl, bt) => `<div class="cc" style="flex:1;${bl ? 'border-left:1.2px solid #000;' : ''}${sz(p1)}">${esc(t)}</div>`;
+    s += `<div style="flex:1;display:flex;flex-direction:column"><div style="flex:1;display:flex">${cell(a[0])}${cell(a[1], 1)}</div><div style="flex:1;display:flex;border-top:1.2px solid #000">${cell(a[2])}${cell(a[3], 1)}</div></div>`;
+  } else if (b.kind === 'numsub') {
+    const a1 = bodyLines(b), a2 = String(b.body2 || ''), p1 = fitPt(a1, w - 6, bh * 0.68, b.fs || 90, f), p2 = fitPt([a2], w - 6, bh * 0.22, 18, f);
+    s += `<div style="flex:1;display:flex;flex-direction:column"><div class="cc" style="flex:7;${sz(p1)}">${a1.map(esc).join('\n') || ph}</div><div class="cc" style="flex:3;${sz(p2)};align-items:flex-start">${esc(a2)}</div></div>`;
+  } else if (b.kind === 'check') {
+    const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n, fp = fitPt([longest(ln)], w - 12, rh - 1, b.fs || 13, f), bx2 = Math.min(4, rh * 0.55);
+    s += `<div class="lst col" style="flex:1">${(ln.length ? ln : ['']).map(l => `<div style="justify-content:flex-start;padding-left:${px(2.5)};gap:${px(2)};${sz(fp)}"><span style="width:${px(bx2)};height:${px(bx2)};border:1.3px solid #000;flex:none"></span>${esc(l)}</div>`).join('')}</div>`;
+  } else if (b.kind === 'table3') {
+    const cols = String(b.cols || 'MODEL | QTY | NOTE').split('|').map(x => x.trim()), rows = bodyLines(b).filter(Boolean), n = Math.max(rows.length, b.rowsN || 4), rh = (bh - 6) / n, CW = [0.46, 0.2, 0.34];
+    const fp = fitPt([longest(rows.map(r => r.split('|')[0] || ''))], w * 0.46 - 3, rh - 1, b.fs || 12, f);
+    const tr = (cells, hdr) => `<div style="display:flex;height:${px(hdr ? 6 : rh)};${hdr ? 'background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9px;font-family:Arial;font-weight:700;' : sz(fp)};border-bottom:${hdr ? '1.2px solid #000' : '.8px solid #9a9a9a'}">${CW.map((c, k) => `<div class="cc" style="width:${c * 100}%;${k ? 'border-left:1px solid #000;' : ''}">${esc(cells[k] || '')}</div>`).join('')}</div>`;
+    s += `<div style="flex:1;display:flex;flex-direction:column">${tr(cols, 1)}${Array.from({length: n}, (_, k) => tr((rows[k] || '').split('|').map(x => x.trim()))).join('')}</div>`;
   } else if (b.kind === 'list' || b.kind === 'cols2') {
     const ln = bodyLines(b).filter(Boolean), two = b.kind === 'cols2', n = Math.max(1, two ? Math.ceil(ln.length / 2) : ln.length), rh = bh / n, cw = two ? w / 2 : w;
     const fp = fitPt([longest(ln)], cw - 4, rh - 1, b.fs || 14, f);
@@ -404,6 +438,31 @@ function drawBlk2(doc, tab, b, bx) {
     lines(ln, x + lw / 2, by + (bh - FH) / 2, fitPt(ln, lw - 5, bh - FH - 4, b.fs || 26, f), f);
     if (FH) { const fy = y + h - FH; doc.line(x, fy, x + w, fy); doc.line(x + w / 2, fy, x + w / 2, y + h); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String(b.f1 ?? 'Date:'), x + 1.5, fy + FH / 2, {baseline: 'middle'}); doc.text(String(b.f2 ?? 'By:'), x + w / 2 + 1.5, fy + FH / 2, {baseline: 'middle'}); }
     if (b.kind === 'side') { doc.line(x + lw, by, x + lw, y + h); const n = b.items.length; for (let r = 1; r < n; r++) doc.line(x + lw, by + r * bh / n, x + w, by + r * bh / n); }
+  } else if (b.kind === 'split2' || b.kind === 'stack2') {
+    const hz = b.kind === 'split2', a1 = bodyLines(b), a2 = String(b.body2 || '').split('\n'), cw = hz ? w / 2 : w, ch = hz ? bh : bh / 2;
+    const pq = Math.min(fitPt(a1, cw - 4, ch - 3, b.fs || 26, f), fitPt(a2, cw - 4, ch - 3, b.fs || 26, f));
+    lines(a1, x + cw / 2, by + ch / 2, pq, f);
+    lines(a2, hz ? x + cw + cw / 2 : x + w / 2, hz ? by + ch / 2 : by + ch + ch / 2, pq, f);
+    if (hz) doc.line(x + cw, by, x + cw, y + h); else doc.line(x, by + ch, x + w, by + ch);
+  } else if (b.kind === 'quad') {
+    const a = bodyLines(b).concat(['', '', '', '']).slice(0, 4), p1 = fitPt([longest(a)], w / 2 - 4, bh / 2 - 3, b.fs || 30, f);
+    a.forEach((t, k) => lines([t], x + (k % 2 ? 3 : 1) * w / 4, by + (k < 2 ? 1 : 3) * bh / 4, p1, f));
+    doc.line(x + w / 2, by, x + w / 2, y + h); doc.line(x, by + bh / 2, x + w, by + bh / 2);
+  } else if (b.kind === 'numsub') {
+    const a1 = bodyLines(b), a2 = String(b.body2 || '');
+    lines(a1, x + w / 2, by + bh * 0.36, fitPt(a1, w - 6, bh * 0.68, b.fs || 90, f), f);
+    if (a2) lines([a2], x + w / 2, by + bh * 0.8, fitPt([a2], w - 6, bh * 0.22, 18, f), f);
+  } else if (b.kind === 'check') {
+    const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n, fp = fitPt([longest(ln)], w - 12, rh - 1, b.fs || 13, f), bs = Math.min(4, rh * 0.55);
+    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh); doc.setDrawColor(0); doc.setLineWidth(0.35);
+    ln.forEach((l, r) => { const cy = by + r * rh + rh / 2; doc.rect(x + 2.5, cy - bs / 2, bs, bs); setF(f, fp); doc.text(f.up ? l.toUpperCase() : l, x + 2.5 + bs + 2, cy, {baseline: 'middle'}); });
+  } else if (b.kind === 'table3') {
+    const cols = String(b.cols || 'MODEL | QTY | NOTE').split('|').map(t => t.trim()), rows = bodyLines(b).filter(Boolean), n = Math.max(rows.length, b.rowsN || 4), rh = (bh - 6) / n, CW = [0.46, 0.2, 0.34];
+    const fp = fitPt([longest(rows.map(r => r.split('|')[0] || ''))], w * 0.46 - 3, rh - 1, b.fs || 12, f);
+    doc.setFillColor(238); doc.rect(x, by, w, 6, 'F'); doc.setLineWidth(0.3); doc.line(x, by + 6, x + w, by + 6);
+    let cx = x; CW.forEach((c, k) => { if (k) doc.line(cx, by, cx, y + h); lines([cols[k] || ''], cx + c * w / 2, by + 3, 7, HEADF); cx += c * w; });
+    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + 6 + r * rh, x + w, by + 6 + r * rh); doc.setDrawColor(0);
+    rows.forEach((row, r) => { const cells = row.split('|').map(t => t.trim()); let xx = x; CW.forEach((c, k) => { if (cells[k]) lines([cells[k]], xx + c * w / 2, by + 6 + r * rh + rh / 2, fp, f); xx += c * w; }); });
   } else if (b.kind === 'list' || b.kind === 'cols2') {
     const ln = bodyLines(b).filter(Boolean), two = b.kind === 'cols2', n = Math.max(1, two ? Math.ceil(ln.length / 2) : ln.length), rh = bh / n, cw = two ? w / 2 : w;
     const fp = fitPt([longest(ln)], cw - 4, rh - 1, b.fs || 14, f);
@@ -734,7 +793,7 @@ function fillGroup(tabs, items, L) {
 $('#bSort').onclick = openSort;
 $('#bGal').onclick = () => {
   const tab = T(); let i = sel ? sel.b : -1;
-  if (i < 0) i = tab.blocks.findIndex(x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.items.some(it => it.t[0]))));
+  if (i < 0) i = tab.blocks.findIndex(x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0]))));
   if (i < 0) { toast('دوس على المربع اللي عاوز تحط فيه القالب الأول'); return; }
   sel = {b: i, r: -1}; render(true); openGallery(tab, tab.blocks[i]);
 };
@@ -831,6 +890,7 @@ $('#bulk').addEventListener('input', e => { if (e.target.id === 'bkT') bulkStat(
 $('#wrap').addEventListener('click', e => {
   const g = e.target.closest('.ghost');
   if (g) { const b = T().blocks[+g.dataset.b]; b.hidden = false; changed(); return; }
+  const qb = e.target.closest('.qb'); if (qb) { const i = +qb.dataset.qb; sel = {b: i, r: -1}; render(true); openGallery(T(), T().blocks[i]); return; }
   const b2 = e.target.closest('.blk2'); if (b2) { sel = {b: +b2.dataset.b, r: -1}; render(true); openEditor(); return; }
   const tb = e.target.closest('table.blk'); if (!tb) return;
   const tr = e.target.closest('tr');
@@ -864,24 +924,68 @@ const PRESETS = [
   {n: 'عربي — مرتجعات', kind: 'label', head: 'إرسال للمخزن', body: 'تلفيات\nوتبديل', font: 'cairo', fw: 900, hf: true},
   {n: 'عربي — اكسسوارات', kind: 'side', hdr: 'black', head: 'اكسسوارات', body: 'سلاسل\n+\nفوط', font: 'lalezar', hf: true},
 ];
+PRESETS.forEach(p => { p.cat = p.cat || (p.kind === 'list' || p.kind === 'cols2' || p.kind === 'two' || p.kind === 'qrlist' ? 'list' : /[\u0600-\u06FF]/.test(p.body) ? 'ar' : 'label'); });
+PRESETS.push(
+  {cat: 'split', n: 'داخل / خارج', kind: 'split2', head: 'STOCK', body: 'IN', body2: 'OUT', font: 'bebas', fs: 60},
+  {cat: 'split', n: 'جديد / قديم', kind: 'split2', head: 'COLLECTION', body: 'NEW', body2: 'OLD', font: 'oswald'},
+  {cat: 'split', n: 'رجالي / حريمي', kind: 'split2', hdr: 'black', head: 'GENDER', body: 'MEN', body2: 'WOMEN', font: 'montserrat', fw: 900},
+  {cat: 'split', n: 'شمسي / طبي', kind: 'stack2', head: 'FRAMES', body: 'SUNGLASSES', body2: 'OPTICAL', font: 'oswald'},
+  {cat: 'split', n: 'رف فوق / رف تحت', kind: 'stack2', head: 'SHELF', body: 'TOP', body2: 'BOTTOM', font: 'bebas', fs: 50},
+  {cat: 'split', n: '4 ماركات', kind: 'quad', head: 'BRANDS', body: 'BLC\n30S\nOC\nCLV', font: 'bebas'},
+  {cat: 'split', n: '4 أماكن', kind: 'quad', head: 'LOCATIONS', body: 'A1\nA2\nB1\nB2', font: 'bebas'},
+  {cat: 'split', n: 'مقاسات', kind: 'quad', head: 'SIZES', body: '50\n52\n54\n56', font: 'oswald'},
+  {cat: 'big', n: 'رقم رف', kind: 'numsub', hdr: 'none', head: '', body: 'A1', body2: 'SHELF', font: 'bebas'},
+  {cat: 'big', n: 'رقم بوكس', kind: 'numsub', head: 'OPC', body: '37', body2: 'BOX', font: 'oswald', fw: 700},
+  {cat: 'big', n: 'وصل جديد', kind: 'numsub', hdr: 'black', head: 'STOCK', body: 'NEW', body2: 'ARRIVALS', font: 'bebas'},
+  {cat: 'big', n: 'تخفيضات', kind: 'numsub', head: 'OFFER', body: 'SALE', body2: 'ask the team', font: 'montserrat', fw: 900},
+  {cat: 'big', n: 'عينات', kind: 'label', head: 'DISPLAY', body: 'SAMPLES', font: 'bebas', fs: 64},
+  {cat: 'big', n: 'قابل للكسر', kind: 'label', hdr: 'black', head: '⚠ CAREFUL', body: 'FRAGILE', font: 'bebas', fs: 64},
+  {cat: 'label', n: 'ستوك احتياطي', kind: 'label', head: 'WAREHOUSE', body: 'BACKUP\nSTOCK', font: 'oswald'},
+  {cat: 'label', n: 'عدسات', kind: 'label', head: 'LENSES', body: 'LENS\nSTOCK', font: 'montserrat'},
+  {cat: 'label', n: 'أدوات', kind: 'side', head: 'WORKSHOP', body: 'TOOLS', font: 'bebas', fs: 50},
+  {cat: 'label', n: 'تغليف وأكياس', kind: 'label', head: 'PACKAGING', body: 'BAGS\n+\nBOXES', font: 'oswald'},
+  {cat: 'label', n: 'مفقودات', kind: 'foot', head: 'LOST', body: 'LOST\n&\nFOUND', font: 'montserrat'},
+  {cat: 'label', n: 'مستني العميل', kind: 'foot', hdr: 'black', head: 'ON HOLD', body: 'WAITING\nCUSTOMER', font: 'oswald'},
+  {cat: 'list', n: 'مهام يومية', kind: 'check', head: 'DAILY CHECK', body: 'Count stock\nClean display\nCheck price tags\nSend damages\nUpdate stickers'},
+  {cat: 'list', n: 'قبل التسليم', kind: 'check', hdr: 'black', head: 'BEFORE HANDOVER', body: 'PD & height\nAxis checked\nFrame adjusted\nCleaned\nCase + cloth'},
+  {cat: 'list', n: 'تحويل لفرع', kind: 'table3', head: 'TRANSFER', cols: 'MODEL | QTY | TO', body: ''},
+  {cat: 'list', n: 'نواقص', kind: 'table3', head: 'MISSING', cols: 'MODEL | QTY | NOTE', body: ''},
+  {cat: 'ar', n: 'بضاعة جديدة', kind: 'numsub', head: 'المخزون', body: 'جديد', body2: 'وصل حديثًا', font: 'lalezar', hf: true},
+  {cat: 'ar', n: 'هدايا', kind: 'label', head: 'تغليف', body: 'أكياس\nهدايا', font: 'changa', fw: 800, hf: true},
+  {cat: 'ar', n: 'داخل / خارج عربي', kind: 'split2', hdr: 'black', head: 'الحركة', body: 'وارد', body2: 'صادر', font: 'cairo', fw: 900, hf: true},
+  {cat: 'ar', n: 'مهام عربي', kind: 'check', head: 'مهام اليوم', body: 'جرد الستوك\nتنظيف العرض\nمراجعة الأسعار', font: 'tajawal', hf: true}
+);
+const PCATS = [['label', 'عناوين بسيطة'], ['big', 'رقم وكلمة كبيرة'], ['split', 'تقسيمات'], ['list', 'قوائم وجداول'], ['ar', 'عربي']];
 function applyPreset(tab, b, pr) {
-  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'f1', 'f2', 'q'].forEach(k => delete b[k]);
+  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'f1', 'f2', 'q', 'body2', 'cols'].forEach(k => delete b[k]);
   b.kind = pr.kind; b.hdr = pr.hdr || 'gray'; b.gray = b.hdr === 'gray'; b.head = tab.colT.map((_, k) => k === 0 ? pr.head : ''); b.body = pr.body || ''; b.late = false;
-  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs'].forEach(k => { if (pr[k] != null) b[k] = pr[k]; });
+  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'body2', 'cols'].forEach(k => { if (pr[k] != null) b[k] = pr[k]; });
   const n = pr.rows ? pr.rows.length : 3; b.items = Array.from({length: n}, (_, r) => { const it = {t: tab.colT.map(() => '')}; if (pr.rows) it.t[0] = pr.rows[r]; return it; });
 }
+let galCat = 'all';
 function openGallery(tab, b) {
-  const W = tab.colW.reduce((a, c) => a + c, 0), Hh = tab.headH + 3 * tab.rowH, sc = 130 / (Hh * K);
-  const m = modal(`<div class="sb"><b>قوالب جاهزة 🎨</b> <span class="small">اختار قالب ويتحط في المربع ده — وبعدين عدّل النص زي ما تحب</span><div class="pgal">${PRESETS.map((pr, k) => { const fake = {head: [pr.head], hidden: false, late: false, items: []}; applyPreset(tab, fake, pr); return `<div class="pcard" data-p="${k}"><div class="pv" style="width:${W * K * sc}px;height:${Hh * K * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${blk2HTML(tab, fake, {x: 0, y: 0, w: W, h: Hh}, -1, false, false)}</div></div><b>${esc(pr.n)}</b></div>`; }).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
+  const W = tab.colW.reduce((a, c) => a + c, 0), Hh = tab.headH + 3 * tab.rowH, sc = 120 / (Hh * K);
+  const card = (pr, k) => { const fake = {head: [pr.head], hidden: false, late: false, items: []}; applyPreset(tab, fake, pr); return `<div class="pcard" data-p="${k}"><div class="pv" style="width:${W * K * sc}px;height:${Hh * K * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${blk2HTML(tab, fake, {x: 0, y: 0, w: W, h: Hh}, -1, false, false)}</div></div><b>${esc(pr.n)}</b></div>`; };
+  const draw = () => {
+    const cats = galCat === 'all' ? PCATS : PCATS.filter(c => c[0] === galCat);
+    m.querySelector('#gBody').innerHTML = cats.map(([c, n]) => { const list = PRESETS.map((p, k) => [p, k]).filter(([p]) => p.cat === c); return list.length ? `<h4 class="gh">${n} <span class="small">(${list.length})</span></h4><div class="pgal">${list.map(([p, k]) => card(p, k)).join('')}</div>` : ''; }).join('');
+    m.querySelectorAll('[data-gc]').forEach(x => x.classList.toggle('on', x.dataset.gc === galCat));
+    m.querySelectorAll('.pcard').forEach(c => c.onclick = () => { applyPreset(tab, b, PRESETS[+c.dataset.p]); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓'); });
+  };
+  const m = modal(`<div class="sb"><b>قوالب جاهزة 🎨 <span class="small">(${PRESETS.length} قالب)</span></b><div class="small">اختار قالب ويتحط في المربع ده، وبعدين عدّل النص والخط زي ما تحب</div><div class="kchips" style="margin-top:10px;position:sticky;top:0;background:#fff;padding:6px 0;z-index:2"><button class="kchip" data-gc="all">الكل</button>${PCATS.map(([c, n]) => `<button class="kchip" data-gc="${c}">${n}</button>`).join('')}</div><div id="gBody"></div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
   m.querySelector('#gX').onclick = closeModal;
-  m.querySelectorAll('.pcard').forEach(c => c.onclick = () => { applyPreset(tab, b, PRESETS[+c.dataset.p]); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓'); });
+  m.querySelectorAll('[data-gc]').forEach(x => x.onclick = () => { galCat = x.dataset.gc; draw(); });
+  draw();
 }
 function openEditor2(tab, b) {
   const kind = b.kind, hd = hdrOf(b);
   let h = `<button class="btn pri" data-a="gal" style="width:100%;margin-bottom:12px;padding:9px">قوالب جاهزة 🎨 (${PRESETS.length} قالب)</button>` + kindChips(b);
   h += `<div class="fld"><label>شكل العنوان</label><div class="kchips">${[['gray', 'رمادي'], ['white', 'أبيض'], ['black', 'أسود'], ['none', 'من غير عنوان']].map(([k, n]) => `<button class="kchip ${hd === k ? 'on' : ''}" data-hdr="${k}">${n}</button>`).join('')}</div></div>`;
   if (hd !== 'none') h += `<div class="fld"><label>العنوان (الشريط اللي فوق)</label><input type="text" data-k="head" value="${esc(b.head[0] || '')}" dir="auto"></div>`;
-  if (['label', 'side', 'foot', 'list', 'cols2'].includes(kind)) h += `<div class="fld"><label>${kind === 'list' || kind === 'cols2' ? 'الموديلات (كل واحد في سطر)' : 'النص الكبير (كل سطر لوحده)'}</label><textarea dir="auto" rows="${kind === 'list' || kind === 'cols2' ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
+  const L1 = {list: 'الموديلات (كل واحد في سطر)', cols2: 'الموديلات (كل واحد في سطر)', check: 'المهام (كل مهمة في سطر)', quad: 'الـ4 خانات (كل خانة في سطر)', table3: 'الصفوف (كل صف في سطر، والأعمدة بينها |)', split2: 'النص الأول (شمال)', stack2: 'النص اللي فوق', numsub: 'الرقم أو الكلمة الكبيرة'};
+  if (kind === 'table3') h += `<div class="fld"><label>عناوين الأعمدة (بينها |)</label><input type="text" class="ltr" data-k="cols" value="${esc(b.cols || 'MODEL | QTY | NOTE')}"></div>`;
+  if (['label', 'side', 'foot', 'list', 'cols2', 'check', 'quad', 'table3', 'split2', 'stack2', 'numsub'].includes(kind)) h += `<div class="fld"><label>${L1[kind] || 'النص الكبير (كل سطر لوحده)'}</label><textarea dir="auto" rows="${['list', 'cols2', 'check', 'table3'].includes(kind) ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
+  if (['split2', 'stack2', 'numsub'].includes(kind)) h += `<div class="fld"><label>${kind === 'split2' ? 'النص التاني (يمين)' : kind === 'stack2' ? 'النص اللي تحت' : 'الوصف الصغير تحته'}</label><textarea dir="auto" rows="3" data-k="body2">${esc(b.body2 || '')}</textarea></div>`;
   if (kind === 'foot') h += `<div class="row"><div class="fld"><label>خانة تحت يمين</label><input type="text" dir="auto" data-k="f1" value="${esc(b.f1 ?? 'Date:')}"></div><div class="fld"><label>خانة تحت شمال</label><input type="text" dir="auto" data-k="f2" value="${esc(b.f2 ?? 'By:')}"></div></div>`;
   if (kind === 'two') b.items.forEach((it, r) => { const im = imgTwo(tab, it); h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="opc-170034"><div class="thumb" style="width:64px;height:40px">${im ? `<img src="${im.d}">` : ''}</div><button class="btn" data-a="img2" data-r="${r}">صورة 📷</button></div></div>`; });
   if (kind === 'qrlist') b.items.forEach((it, r) => { h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="رقم الموديل"><input type="text" class="ltr" style="flex:1.4" data-tq="${r}" value="${esc(it.q || '')}" placeholder="${esc(qrTwo({t: it.t}) || 'كود الـQR')}"></div></div>`; });
@@ -894,7 +998,7 @@ function openEditor2(tab, b) {
   const body = openSheet(`استيكر مربع ${sel.b + 1}`, h);
   body.oninput = e => {
     const el = e.target, k = el.dataset.k;
-    if (k === 'head') b.head[0] = el.value; else if (k === 'body') b.body = el.value; else if (k === 'f1') b.f1 = el.value; else if (k === 'f2') b.f2 = el.value;
+    if (k === 'head') b.head[0] = el.value; else if (k === 'body') b.body = el.value; else if (k === 'body2') b.body2 = el.value; else if (k === 'cols') b.cols = el.value; else if (k === 'f1') b.f1 = el.value; else if (k === 'f2') b.f2 = el.value;
     else if (k === 'fs') { const v = parseFloat(el.value); if (v > 0) b.fs = v; }
     else if (el.dataset.tr != null) b.items[+el.dataset.tr].t[0] = el.value; else if (el.dataset.tq != null) b.items[+el.dataset.tq].q = el.value.trim(); else return;
     changed();
@@ -912,7 +1016,7 @@ function openEditor2(tab, b) {
     if (a === 'addRow2') { b.items.push({t: tab.colT.map(() => '')}); changed(); openEditor(); }
     if (a === 'delRow2') { if (b.items.length > 1) { b.items.pop(); changed(); openEditor(); } }
     if (a === 'cpNext') { const n = sel.b + 1; if (n >= tab.blocks.length) return toast('ده آخر مربع في الصفحة'); tab.blocks[n] = clone(); sel.b = n; changed(); openEditor(); toast('اتنسخ ✓ — عدّل النص'); }
-    if (a === 'cpEmpty') { let n = 0; tab.blocks.forEach((x, i) => { if (i !== sel.b && !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.items.some(it => it.t[0])))) { tab.blocks[i] = clone(); n++; } }); changed(); toast(n ? `اتكرر في ${n} مربع ✓` : 'مفيش مربعات فاضية'); }
+    if (a === 'cpEmpty') { let n = 0; tab.blocks.forEach((x, i) => { if (i !== sel.b && !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0])))) { tab.blocks[i] = clone(); n++; } }); changed(); toast(n ? `اتكرر في ${n} مربع ✓` : 'مفيش مربعات فاضية'); }
     if (a === 'hide') { b.hidden = true; changed(); closeSheet(); }
     if (a === 'clear2') { b.head[0] = ''; b.body = ''; b.items.forEach(it => { it.t = it.t.map(() => ''); delete it.img; delete it.q; }); changed(); openEditor(); }
   };
@@ -1363,6 +1467,8 @@ async function boot() {
   }
 }
 boot();
+try { if (localStorage.getItem('stk_hideqb') === '1') { document.body.classList.add('hideqb'); $('#hideQb').checked = true; } } catch (e) {}
+$('#hideQb').onchange = e => { document.body.classList.toggle('hideqb', e.target.checked); try { localStorage.setItem('stk_hideqb', e.target.checked ? '1' : '0'); } catch (er) {} };
 try { document.fonts.ready.then(() => S && render(true)); } catch (e) {}
 </script>
 </body>
