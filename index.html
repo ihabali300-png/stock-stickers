@@ -75,7 +75,27 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .blk{position:absolute;border-collapse:collapse;table-layout:fixed;border:2px solid #000;background:#fff;cursor:pointer}
 .blk td{border:1.2px solid #000;padding:0;text-align:center;vertical-align:middle;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1}
 .blk tr.hd td{border-bottom:2px solid #000}
-.blk.sel{outline:3px solid #14b8a6;outline-offset:3px}
+.blk.sel,.blk2.sel{outline:3px solid #14b8a6;outline-offset:3px}
+.blk2{position:absolute;border:2px solid #000;background:#fff;cursor:pointer;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#000;overflow:hidden}
+.blk2 .h2{display:flex;align-items:center;justify-content:center;border-bottom:2px solid #000;line-height:1;white-space:nowrap;overflow:hidden}
+.blk2 .h2.g{background:#cfcfcf;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.blk2 .bd{position:absolute;left:0;right:0;bottom:0;display:flex}
+.blk2 .cc{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;white-space:pre}
+.blk2 .col{display:flex;flex-direction:column}
+.blk2 .col>div{flex:1;border-bottom:1.2px solid #000}
+.blk2 .col>div:last-child{border-bottom:none}
+.blk2 .lst>div{display:flex;align-items:center;justify-content:center;border-bottom:.8px solid #9a9a9a;white-space:nowrap}
+.blk2 .lst>div:last-child{border-bottom:none}
+.blk2 .two>div{display:flex;flex:1;border-bottom:1.2px solid #000}
+.blk2 .two>div:last-child{border-bottom:none}
+.blk2 .two .tx{display:flex;align-items:center;justify-content:center;border-right:1.2px solid #000;white-space:nowrap}
+.blk2 .two .im{flex:1;display:flex;align-items:center;justify-content:center}
+.blk2 .ph2{opacity:.3;font-family:Cairo;font-weight:600;font-size:12px}
+.kchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.kchip{border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700}
+.kchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mt.misc{border-style:solid;background:linear-gradient(135deg,#fff7ed,#fff)}
+.mt.misc.on{background:var(--ink)}
 .blk tr.rsel td{background:#ccfbf1}
 .blk .noqr{color:#dc2626;font-family:Cairo;font-size:13px}
 .blk .ph{opacity:.25;font-size:26px}
@@ -296,6 +316,7 @@ function pageHTML(tab, live) {
     const b = tab.blocks[i];
     if (b.hidden) { if (live) s += `<div class="ghost" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(bx.w)};height:${px(bx.h)}">مربع مخفي — اضغط لإظهاره</div>`; return; }
     const isSel = live && sel && sel.b === i;
+    if (!isGrid(b)) { s += blk2HTML(tab, b, bx, i, live, isSel); return; }
     s += `<table class="blk ${isSel ? 'sel' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(L.bw)}"><colgroup>` +
       tab.colW.map(w => `<col style="width:${px(w)}">`).join('') + '</colgroup>';
     s += `<tr class="hd ${isSel && sel.r === -1 ? 'rsel' : ''}" data-r="-1" style="height:${px(tab.headH)}">` +
@@ -308,24 +329,88 @@ function pageHTML(tab, live) {
   return s + '</div>';
 }
 const COL_ORDER = ['30S', 'BLC', 'OC'], GEN_ORDER = ['UNISEX', 'MEN', 'WOMEN'];
+const MISC = 'منوعات';
+const KINDS = [['grid', 'ستوك (موديل + QR + صورة)'], ['label', 'عنوان + نص كبير'], ['side', 'نص كبير + عمود جانبي'], ['list', 'قائمة موديلات'], ['two', 'موديل + صورة']];
+const isGrid = b => !b.kind || b.kind === 'grid';
+let _mc;
+function textW(str, pt) { _mc = _mc || document.createElement('canvas').getContext('2d'); _mc.font = `bold ${pt * PT}px Arial, Helvetica, sans-serif`; return _mc.measureText(String(str)).width / K; }
+function fitPt(lines, maxW, maxH, pt) { let p = pt; while (p > 6) { const w = Math.max(0, ...lines.map(l => textW(l, p))); const h = lines.length * p * 0.3528 * 1.18; if (w <= maxW && h <= maxH) break; p -= 0.5; } return p; }
+const bodyLines = b => String(b.body || '').split('\n').map(x => x.trim()).filter((x, i, a) => x || a.length === 1);
+function imgTwo(tab, it) { const m = String(it.t[0] || '').trim(); if (it.img && findImg(it.img)) return findImg(it.img); const d = m.match(/(\d+)\s*$/); return (d && findImg(String(parseInt(d[1], 10)))) || (m ? findImg(m) : null); }
+function miscTab() {
+  const base = S.tabs.find(x => x.col !== MISC) || defTab();
+  const t = JSON.parse(JSON.stringify(base)); t.id = uid(); t.col = MISC; t.gen = 'عام'; t.name = MISC;
+  const mk = (kind, head, body, extra) => Object.assign({kind, head: t.colT.map((_, k) => k === 0 ? head : ''), gray: true, body, fs: null, late: false, hidden: false, items: Array.from({length: 3}, () => ({t: t.colT.map(() => '')}))}, extra || {});
+  const two = mk('two', 'OPC ( 31 )', ''); ['opc-170034', 'opc-190002', 'opc-190003'].forEach((m, i) => two.items[i].t[0] = m);
+  t.blocks = [mk('side', 'OPC ( 37 )', 'CHAINS\n+\nCLOTHS'), mk('label', 'send to warehouse', 'Damages\n&\nExchanges', {gray: false}), mk('label', 'OPC ( 2 )', 'Rimless\nfacing'), mk('label', 'OPC ( 1 )', 'spare\nfacing'), two, mk('list', 'OPC ( 4 ) kids', 'opc-190002\nopc-190003\nopc-190004\nopc-190005\nopc-190006\nopc-190007')];
+  ensureBlocks(t); t.blocks.forEach(b => { if (!b.kind) { b.kind = 'label'; b.gray = true; b.body = ''; } });
+  return t;
+}
+function blk2HTML(tab, b, bx, i, live, isSel) {
+  const H = tab.headH, bh = bx.h - H, w = bx.w, head = String(b.head[0] || '');
+  const hp = fitPt([head], w - 4, H - 1, tab.headFs);
+  let s = `<div class="blk2 ${isSel ? 'sel' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(w)};height:${px(bx.h)}"><div class="h2 ${b.gray ? 'g' : ''}" style="height:${px(H)};font-size:${(hp * PT).toFixed(1)}px">${esc(head)}</div><div class="bd" style="top:${px(H)}">`;
+  if (b.kind === 'label' || b.kind === 'side') {
+    const lw = b.kind === 'side' ? w * 0.7 : w, ln = bodyLines(b), fp = fitPt(ln, lw - 5, bh - 4, b.fs || 26);
+    s += `<div class="cc" style="width:${px(lw)};font-size:${(fp * PT).toFixed(1)}px">${ln.map(esc).join('\n') || (live ? '<span class="ph2">اكتب النص</span>' : '')}</div>`;
+    if (b.kind === 'side') s += `<div class="col" style="flex:1;border-left:1.2px solid #000">${b.items.map(() => '<div></div>').join('')}</div>`;
+  } else if (b.kind === 'list') {
+    const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n, fp = fitPt([ln.reduce((a, c) => c.length > a.length ? c : a, '')], w - 6, rh - 1, b.fs || 14);
+    s += `<div class="lst col" style="flex:1">${(ln.length ? ln : ['']).map(l => `<div style="font-size:${(fp * PT).toFixed(1)}px">${esc(l)}</div>`).join('')}</div>`;
+  } else if (b.kind === 'two') {
+    const tw = w * 0.62, rh = bh / b.items.length, p = tab.pad;
+    const longest = b.items.map(it => String(it.t[0] || '')).reduce((a, c) => c.length > a.length ? c : a, '');
+    const fp = fitPt([longest], tw - 4, rh - 2, b.fs || 15);
+    s += `<div class="two col" style="flex:1">${b.items.map((it, r) => { const im = imgTwo(tab, it); return `<div><div class="tx" style="width:${px(tw)};font-size:${(fp * PT).toFixed(1)}px">${esc(it.t[0] || '')}</div><div class="im">${im ? `<img src="${im.d}" style="max-width:${px(w - tw - 2 * p)};max-height:${px(rh - 2 * p)}">` : (live && it.t[0] ? '<span class="ph">🕶️</span>' : '')}</div></div>`; }).join('')}</div>`;
+  }
+  return s + '</div></div>';
+}
+function drawBlk2(doc, tab, b, bx) {
+  const {x, y, w, h} = bx, H = tab.headH, by = y + H, bh = h - H, head = String(b.head[0] || '');
+  if (b.gray) { doc.setFillColor(207); doc.rect(x, y, w, H, 'F'); }
+  doc.setFont('helvetica', 'bold'); doc.setTextColor(0);
+  const lines = (arr, cx, cy, pt) => { doc.setFontSize(pt); const lh = pt * 0.3528 * 1.15; const top = cy - (arr.length - 1) * lh / 2; arr.forEach((l, k) => { if (l) doc.text(l, cx, top + k * lh, {align: 'center', baseline: 'middle'}); }); };
+  if (head) lines([head], x + w / 2, y + H / 2, fitPt([head], w - 4, H - 1, tab.headFs));
+  doc.setDrawColor(0); doc.setLineWidth(0.3);
+  if (b.kind === 'label' || b.kind === 'side') {
+    const lw = b.kind === 'side' ? w * 0.7 : w, ln = bodyLines(b);
+    lines(ln, x + lw / 2, by + bh / 2, fitPt(ln, lw - 5, bh - 4, b.fs || 26));
+    if (b.kind === 'side') { doc.line(x + lw, by, x + lw, y + h); const n = b.items.length; for (let r = 1; r < n; r++) doc.line(x + lw, by + r * bh / n, x + w, by + r * bh / n); }
+  } else if (b.kind === 'list') {
+    const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n;
+    const fp = fitPt([ln.reduce((a, c) => c.length > a.length ? c : a, '')], w - 6, rh - 1, b.fs || 14);
+    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh); doc.setDrawColor(0);
+    ln.forEach((l, r) => lines([l], x + w / 2, by + r * rh + rh / 2, fp));
+  } else if (b.kind === 'two') {
+    const tw = w * 0.62, n = b.items.length, rh = bh / n, p = tab.pad;
+    const longest = b.items.map(it => String(it.t[0] || '')).reduce((a, c) => c.length > a.length ? c : a, '');
+    const fp = fitPt([longest], tw - 4, rh - 2, b.fs || 15);
+    doc.line(x + tw, by, x + tw, y + h); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh);
+    b.items.forEach((it, r) => {
+      if (it.t[0]) lines([String(it.t[0])], x + tw / 2, by + r * rh + rh / 2, fp);
+      const im = imgTwo(tab, it); if (im) { const bw2 = w - tw - 2 * p, bh2 = rh - 2 * p, sc = Math.min(bw2 / im.w, bh2 / im.h), iw = im.w * sc, ih = im.h * sc; doc.addImage(im.d, 'JPEG', x + tw + (w - tw - iw) / 2, by + r * rh + (rh - ih) / 2, iw, ih, 'k' + hashStr(im.d), 'FAST'); }
+    });
+  }
+  doc.setLineWidth(0.5); doc.setDrawColor(0); doc.line(x, by, x + w, by); doc.rect(x, y, w, h);
+}
 const COL_NAME = {'30S': 'ثرتي سن ديز', 'BLC': 'بلاك أوت', 'OC': 'أوبتيكال كلوب'};
-const colName = c => (S.colNames && S.colNames[c]) || COL_NAME[c] || '';
+const colName = c => c === MISC ? 'قوالب بوكسات' : (S.colNames && S.colNames[c]) || COL_NAME[c] || '';
 const rank = (arr, x) => { const i = arr.indexOf(x); return i < 0 ? 99 : i; };
 function normGen(g) { g = String(g || '').toUpperCase().trim(); if (/^UN/.test(g)) return 'UNISEX'; if (/^WOM/.test(g)) return 'WOMEN'; if (/^MEN/.test(g)) return 'MEN'; return g; }
 function migrate(t) {
   if (t.col == null) { const b = t.blocks.find(b => b.head.some(x => String(x).trim())); t.col = b ? String(b.head[0]).toUpperCase().trim() : ''; t.gen = b ? normGen(b.head[b.head.length - 1]) : ''; }
   t.col = String(t.col || '').trim() || 'أخرى'; t.gen = normGen(t.gen) || 'عام';
 }
-function colList() { return [...new Set(S.tabs.map(t => t.col))].sort((a, b) => rank(COL_ORDER, a) - rank(COL_ORDER, b) || ncmp(a, b)); }
+function colList() { const r = c => c === MISC ? 999 : rank(COL_ORDER, c); return [...new Set(S.tabs.map(t => t.col))].sort((a, b) => r(a) - r(b) || ncmp(a, b)); }
 function genList(col) { return [...new Set(S.tabs.filter(t => t.col === col).map(t => t.gen))].sort((a, b) => rank(GEN_ORDER, a) - rank(GEN_ORDER, b) || ncmp(a, b)); }
 function pagesOf(col, gen) { return S.tabs.map((t, i) => i).filter(i => S.tabs[i].col === col && S.tabs[i].gen === gen); }
 function pageNo(i) { const t = S.tabs[i]; return pagesOf(t.col, t.gen).indexOf(i) + 1; }
-function tabLabel(t) { const i = S.tabs.indexOf(t), n = pagesOf(t.col, t.gen).length; return `${t.col} ${t.gen}` + (n > 1 ? ` ${pageNo(i)}` : ''); }
+function tabLabel(t) { const i = S.tabs.indexOf(t), n = pagesOf(t.col, t.gen).length; return (t.col === MISC ? MISC : `${t.col} ${t.gen}`) + (n > 1 ? ` ${pageNo(i)}` : ''); }
 function countModels(idxs) { let n = 0; idxs.forEach(i => { const t = S.tabs[i]; t.blocks.forEach(b => { if (!b.hidden) b.items.forEach(it => { if (rowModel(t, it)) n++; }); }); }); return n; }
 function renderTabs() {
   const t = T(), pages = pagesOf(t.col, t.gen);
-  let h = '<div class="mrow">' + colList().map(c => `<button class="mt ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${esc(c)}</b><small>${esc(colName(c))}</small></button>`).join('') + '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>';
-  h += '<div class="srow">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + '<button class="st sadd" data-newgen="1">＋ نوع</button></div>';
+  let h = '<div class="mrow">' + colList().map(c => `<button class="mt ${c === MISC ? 'misc' : ''} ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${esc(c)}</b><small>${esc(colName(c))}</small></button>`).join('') + '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>';
+  if (t.col !== MISC) h += '<div class="srow">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + (t.col === MISC ? '' : '<button class="st sadd" data-newgen="1">＋ نوع</button>') + '</div>';
   h += '<div class="prow"><span class="lbl">الصفحات:</span>' + pages.map((i, k) => `<button class="pg ${i === cur ? 'on' : ''}" data-i="${i}">${k + 1}</button>`).join('') + '<button class="pg add" data-add="1">＋ صفحة</button></div>';
   $('#tabs').innerHTML = h;
 }
@@ -407,7 +492,7 @@ $('#tabs').addEventListener('click', e => {
   if (b.dataset.newgen) { newGen(); return; }
   if (b.dataset.col != null) { const g = genList(b.dataset.col); ni = pagesOf(b.dataset.col, g.includes(T().gen) ? T().gen : g[0])[0]; }
   else if (b.dataset.gen != null) ni = pagesOf(T().col, b.dataset.gen)[0];
-  else if (b.dataset.add) { const src = T(), t = JSON.parse(JSON.stringify(src)); t.id = uid(); t.blocks = []; ensureBlocks(t); const last = pagesOf(src.col, src.gen).pop(); S.tabs.splice(last + 1, 0, t); cur = last + 1; sel = null; closeSheetQuiet(); changed(); toast('اتضافت صفحة جديدة ✓'); return; }
+  else if (b.dataset.add) { const src = T(), t = JSON.parse(JSON.stringify(src)); t.id = uid(); t.blocks = []; ensureBlocks(t); if (src.col === MISC) t.blocks.forEach(b => { b.kind = 'label'; b.gray = true; b.body = ''; }); const last = pagesOf(src.col, src.gen).pop(); S.tabs.splice(last + 1, 0, t); cur = last + 1; sel = null; closeSheetQuiet(); changed(); toast('اتضافت صفحة جديدة ✓'); return; }
   else if (b.dataset.i != null) { const i = +b.dataset.i; if (i === cur) { tabMenu(); return; } ni = i; }
   if (ni == null) return;
   cur = ni; sel = null; closeSheetQuiet(); render(true);
@@ -594,15 +679,15 @@ function openSort() {
 function sortGroup(tabs, cmp, L) {
   const t0 = tabs[0], tc = textCol(t0); if (tc < 0) return 0; window._sortCol = t0.col;
   const items = [];
-  tabs.forEach(t => t.blocks.forEach(b => { if (!b.hidden) b.items.forEach(it => { if (rowModel(t, it)) items.push(it); }); }));
+  tabs.forEach(t => t.blocks.forEach(b => { if (!b.hidden && isGrid(b)) b.items.forEach(it => { if (rowModel(t, it)) items.push(it); }); }));
   items.sort((a, b) => cmp(rowModel(t0, a), rowModel(t0, b))); window._sortCol = null;
   return fillGroup(tabs, items, L);
 }
-function groupItems(tabs) { const items = []; tabs.forEach(t => t.blocks.forEach(b => { if (!b.hidden) b.items.forEach(it => { if (rowModel(t, it)) items.push(it); }); })); return items; }
+function groupItems(tabs) { const items = []; tabs.forEach(t => t.blocks.forEach(b => { if (!b.hidden && isGrid(b)) b.items.forEach(it => { if (rowModel(t, it)) items.push(it); }); })); return items; }
 function fillGroup(tabs, items, L) {
   let k = 0, num = 0, added = 0;
   const fill = t => t.blocks.forEach(b => {
-    if (b.hidden) return;
+    if (b.hidden || !isGrid(b)) return;
     const had = !!items[k];
     b.items = b.items.map(() => items[k] ? items[k++] : {t: t.colT.map(() => '')});
     if (L.clearR) b.late = false;
@@ -652,7 +737,7 @@ function bulkStat() {
 function bulkTodo() {
   const box = $('#bkTodo'); if (!box) return;
   const t0 = T(), g = BK.gen || t0.gen, rows = [];
-  pagesOf(t0.col, g).forEach(ti => S.tabs[ti].blocks.forEach((b, bi) => { if (!b.hidden) b.items.forEach((it, r) => {
+  pagesOf(t0.col, g).forEach(ti => S.tabs[ti].blocks.forEach((b, bi) => { if (!b.hidden && isGrid(b)) b.items.forEach((it, r) => {
     const t = S.tabs[ti], m = rowModel(t, it); if (!m) return;
     const qc = t.colT.indexOf('qr'), ic = t.colT.indexOf('image');
     const hasQ = qc < 0 || !!(it.t[qc] || skuFor(m, t.col)), hasI = ic < 0 || !!imgFor(t, it, ic);
@@ -711,16 +796,53 @@ $('#bulk').addEventListener('input', e => { if (e.target.id === 'bkT') bulkStat(
 $('#wrap').addEventListener('click', e => {
   const g = e.target.closest('.ghost');
   if (g) { const b = T().blocks[+g.dataset.b]; b.hidden = false; changed(); return; }
+  const b2 = e.target.closest('.blk2'); if (b2) { sel = {b: +b2.dataset.b, r: -1}; render(true); openEditor(); return; }
   const tb = e.target.closest('table.blk'); if (!tb) return;
   const tr = e.target.closest('tr');
   sel = {b: +tb.dataset.b, r: tr ? +tr.dataset.r : -1};
   render(true); openEditor();
 });
+function kindChips(b) { return `<div class="fld"><label>شكل الاستيكر</label><div class="kchips">${KINDS.map(([k, n]) => `<button class="kchip ${(b.kind || 'grid') === k ? 'on' : ''}" data-kind="${k}">${n}</button>`).join('')}</div></div>`; }
+function setKind(b, k) { b.kind = k; if (k !== 'grid') { if (b.gray == null) b.gray = true; if (b.body == null) b.body = ''; } while (b.items.length < 3) b.items.push({t: T().colT.map(() => '')}); }
+let img2Row = null;
+function openEditor2(tab, b) {
+  const kind = b.kind;
+  let h = kindChips(b);
+  h += `<div class="fld"><label>العنوان (الشريط اللي فوق)</label><input type="text" class="ltr" data-k="head" value="${esc(b.head[0] || '')}"></div>`;
+  h += `<label style="display:block;margin-bottom:10px"><input type="checkbox" data-k="gray" ${b.gray ? 'checked' : ''}> خلفية رمادي للعنوان</label>`;
+  if (kind === 'label' || kind === 'side' || kind === 'list') h += `<div class="fld"><label>${kind === 'list' ? 'الموديلات (كل واحد في سطر)' : 'النص الكبير (كل سطر لوحده)'}</label><textarea class="ltr" rows="${kind === 'list' ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
+  if (kind === 'two') b.items.forEach((it, r) => { const im = imgTwo(tab, it); h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="opc-170034"><div class="thumb" style="width:64px;height:40px">${im ? `<img src="${im.d}">` : ''}</div><button class="btn" data-a="img2" data-r="${r}">صورة 📷</button></div></div>`; });
+  if (kind === 'two' || kind === 'side') h += `<div class="row"><button class="btn" data-a="addRow2">صف زيادة ➕</button><button class="btn" data-a="delRow2">صف أقل ➖</button></div>`;
+  h += `<div class="fld" style="margin-top:8px"><label>أقصى حجم للخط (بيصغر لوحده لو النص طويل)</label><input type="number" step="1" min="6" data-k="fs" value="${b.fs || (kind === 'list' ? 14 : kind === 'two' ? 15 : 26)}"></div>`;
+  h += `<div class="grp"><h4>استخدمه كقالب</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn" data-a="hide">إخفاء المربع 👁️</button><button class="btn dan" data-a="clear2">تفريغ 🧹</button></div></div>`;
+  const body = openSheet(`استيكر مربع ${sel.b + 1}`, h);
+  body.oninput = e => {
+    const el = e.target, k = el.dataset.k;
+    if (k === 'head') b.head[0] = el.value; else if (k === 'body') b.body = el.value; else if (k === 'fs') { const v = parseFloat(el.value); if (v > 0) b.fs = v; } else if (k === 'gray') b.gray = el.checked;
+    else if (el.dataset.tr != null) b.items[+el.dataset.tr].t[0] = el.value; else return;
+    changed();
+  };
+  body.onchange = e => { if (e.target.dataset.k === 'gray') { b.gray = e.target.checked; changed(); } };
+  body.onclick = async e => {
+    const kc = e.target.closest('[data-kind]'); if (kc) { setKind(b, kc.dataset.kind); changed(); openEditor(); return; }
+    const btn = e.target.closest('[data-a]'); if (!btn) return; const a = btn.dataset.a;
+    const clone = () => JSON.parse(JSON.stringify(b));
+    if (a === 'img2') { img2Row = +btn.dataset.r; $('#fImg').value = ''; $('#fImg').click(); }
+    if (a === 'addRow2') { b.items.push({t: tab.colT.map(() => '')}); changed(); openEditor(); }
+    if (a === 'delRow2') { if (b.items.length > 1) { b.items.pop(); changed(); openEditor(); } }
+    if (a === 'cpNext') { const n = sel.b + 1; if (n >= tab.blocks.length) return toast('ده آخر مربع في الصفحة'); tab.blocks[n] = clone(); sel.b = n; changed(); openEditor(); toast('اتنسخ ✓ — عدّل النص'); }
+    if (a === 'cpEmpty') { let n = 0; tab.blocks.forEach((x, i) => { if (i !== sel.b && !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.items.some(it => it.t[0])))) { tab.blocks[i] = clone(); n++; } }); changed(); toast(n ? `اتكرر في ${n} مربع ✓` : 'مفيش مربعات فاضية'); }
+    if (a === 'hide') { b.hidden = true; changed(); closeSheet(); }
+    if (a === 'clear2') { b.head[0] = ''; b.body = ''; b.items.forEach(it => { it.t = it.t.map(() => ''); delete it.img; }); changed(); openEditor(); }
+  };
+}
 function openEditor() {
   const tab = T(), b = tab.blocks[sel.b]; if (!b) return;
+  if (!isGrid(b)) return openEditor2(tab, b);
   const isHead = sel.r < 0;
   let h = '';
   if (isHead) {
+    h += kindChips(b);
     h += '<div class="row">' + tab.colT.map((t, c) => `<div class="fld"><label>خانة ${c + 1} في الهيدر</label><input type="text" class="ltr" data-h="${c}" value="${esc(b.head[c])}"></div>`).join('') + '</div>';
     h += `<div class="row"><span class="small">علامة وصل بعد الترتيب:</span><button class="btn ${b.late && (b.mk || 'R') === 'R' ? 'on' : ''}" data-a="late" data-mk="R">علامة R</button><button class="btn ${b.late && b.mk === 'N' ? 'on' : ''}" data-a="late" data-mk="N">علامة N</button></div>`;
   } else {
@@ -747,6 +869,7 @@ function openEditor() {
     if (el.dataset.t != null) { const c = +el.dataset.t, it = b.items[sel.r]; it.t[c] = el.value; if (tab.colT[c] === 'qr' && el.value.trim() && rowModel(tab, it)) { S.skus[nsKey(tab.col, rowModel(tab, it))] = el.value.trim(); it.t[c] = ''; } changed(); }
   };
   body.onclick = async e => {
+    const kc = e.target.closest('[data-kind]'); if (kc) { if (kc.dataset.kind !== 'grid') { setKind(b, kc.dataset.kind); sel.r = -1; changed(); openEditor(); } return; }
     const cp = e.target.closest('[data-cp]');
     if (cp) { const k = cp.dataset.cp, c = +k.slice(1), it = b.items[sel.r]; if (k[0] === 't') copyText(String(it.t[c] || '').trim(), 'الرقم'); else copyText(qrValue(tab, it, c), 'الكود'); return; }
     const btn = e.target.closest('[data-a]'); if (!btn) return; const a = btn.dataset.a;
@@ -771,7 +894,7 @@ function moveSel(d) {
   const tab = T(); let {b, r} = sel; r += d;
   while (true) {
     const blk = tab.blocks[b];
-    if (r >= 0 && r < blk.items.length && !blk.hidden) break;
+    if (r >= 0 && r < blk.items.length && !blk.hidden && isGrid(blk)) break;
     if (r < 0) { b--; if (b < 0) { b = 0; r = 0; break; } r = tab.blocks[b].items.length - 1; }
     else { b++; if (b >= tab.blocks.length) { b = tab.blocks.length - 1; r = tab.blocks[b].items.length - 1; break; } r = 0; }
   }
@@ -799,6 +922,7 @@ let imgCol = 0;
 function pickImg(c) { imgCol = c; $('#fImg').value = ''; $('#fImg').click(); }
 $('#fImg').onchange = async e => {
   const f = e.target.files[0]; if (!f || !sel) return;
+  if (img2Row != null) { const r = img2Row; img2Row = null; try { const b = T().blocks[sel.b], img = await fileToImg(f), k = 'img_' + uid(); S.images[k] = img; b.items[r].img = k; changed(); openEditor(); toast('الصورة اتضافت ✓'); } catch (er) { toast('مقدرتش أقرا الصورة دي'); } return; }
   try {
     const tab = T(), it = tab.blocks[sel.b].items[sel.r], m = rowModel(tab, it), img = await fileToImg(f);
     if (m) { S.images[nsKey(tab.col, m)] = img; it.t[imgCol] = ''; } else { const k = 'img_' + uid(); S.images[k] = img; it.t[imgCol] = k; }
@@ -907,7 +1031,7 @@ function addNewModels(models, o) {
     models.forEach(x => { let p = items.findIndex(it => ncmp(rowModel(t, it), x) > 0); if (p < 0) p = items.length; items.splice(p, 0, mkItem(x)); });
     added = fillGroup(tabs, items, {clearR: false, renum: true});
   } else {
-    const flat = []; tabs.forEach(tb => tb.blocks.forEach(b => { if (!b.hidden) flat.push({tb, b}); }));
+    const flat = []; tabs.forEach(tb => tb.blocks.forEach(b => { if (!b.hidden && isGrid(b)) flat.push({tb, b}); }));
     models.forEach(x => {
       let lastUsed = -1; flat.forEach((f, i) => { if (f.b.items.some(it => rowModel(f.tb, it))) lastUsed = i; });
       let slot = null;
@@ -1095,6 +1219,7 @@ function drawTab(doc, tab) {
   }
   L.boxes.forEach((bx, i) => {
     const b = tab.blocks[i]; if (b.hidden) return;
+    if (!isGrid(b)) { drawBlk2(doc, tab, b, bx); return; }
     const xs = [bx.x]; tab.colW.forEach(w => xs.push(xs[xs.length - 1] + w));
     doc.setDrawColor(0);
     doc.setLineWidth(0.3);
@@ -1147,7 +1272,7 @@ async function boot() {
   try { const r = await fetch('data/state.json', {cache: 'no-store'}); if (r.ok) fileS = await r.json(); } catch (e) {}
   try { const l = localStorage.getItem(LS); if (l) localS = JSON.parse(l); } catch (e) {}
   S = [fileS, localS].filter(x => x && x.tabs && x.tabs.length).sort((a, b) => (b.updated || 0) - (a.updated || 0))[0] || demo();
-  S.images = S.images || {}; S.skus = S.skus || {}; S.qrTpl = S.qrTpl || '{model}'; S.tabs.forEach(migrate); { const o = []; colList().forEach(c => genList(c).forEach(g => pagesOf(c, g).forEach(i => o.push(S.tabs[i])))); S.tabs = o; }
+  S.images = S.images || {}; S.skus = S.skus || {}; S.qrTpl = S.qrTpl || '{model}'; S.tabs.forEach(migrate); if (!S.miscInit) { S.miscInit = true; if (!S.tabs.some(t => t.col === MISC)) S.tabs.push(miscTab()); } { const o = []; colList().forEach(c => genList(c).forEach(g => pagesOf(c, g).forEach(i => o.push(S.tabs[i])))); S.tabs = o; }
   render(true);
   setStatus('جاهز', 'ok');
   if (window.claude && claude.use) {
