@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>استيكرات ترتيب الستوك</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;900&family=Changa:wght@400;700;800&family=Lalezar&family=Oswald:wght@400;600;700&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Roboto+Slab:wght@400;700;900&family=Permanent+Marker&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
 :root{--bg:#eef0f3;--ink:#16181d;--mut:#6b7280;--line:#d9dde3;--acc:#0f766e;--acc2:#e6f4f2;--warn:#b45309;--danger:#b91c1c;--card:#fff}
@@ -76,8 +76,21 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .blk td{border:1.2px solid #000;padding:0;text-align:center;vertical-align:middle;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1}
 .blk tr.hd td{border-bottom:2px solid #000}
 .blk.sel,.blk2.sel{outline:3px solid #14b8a6;outline-offset:3px}
-.blk2{position:absolute;border:2px solid #000;background:#fff;cursor:pointer;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#000;overflow:hidden}
+.blk2{direction:ltr;position:absolute;border:2px solid #000;background:#fff;cursor:pointer;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#000;overflow:hidden}
 .blk2 .h2{display:flex;align-items:center;justify-content:center;border-bottom:2px solid #000;line-height:1;white-space:nowrap;overflow:hidden}
+.blk2 .h2.k{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.blk2 .ft{display:flex;border-top:1.2px solid #000;font-family:Arial,Helvetica,sans-serif;font-size:11px}
+.blk2 .ft>div{flex:1;display:flex;align-items:center;padding:0 5px}
+.blk2 .ft>div+div{border-left:1.2px solid #000}
+.fsel{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:16px}
+.tog{border:1px solid var(--line);background:#fff;border-radius:9px;min-width:40px;padding:6px 10px;font-size:15px}
+.tog.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;background:#f8fafc;text-align:center}
+.pcard:hover{border-color:var(--acc);background:var(--acc2)}
+.pcard .pv{position:relative;height:140px;overflow:hidden;margin:0 auto 6px}
+.pcard .pv .blk2{cursor:pointer}
+.pcard b{font-size:12.5px}
 .blk2 .h2.g{background:#cfcfcf;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .blk2 .bd{position:absolute;left:0;right:0;bottom:0;display:flex}
 .blk2 .cc{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;white-space:pre}
@@ -330,11 +343,17 @@ function pageHTML(tab, live) {
 }
 const COL_ORDER = ['30S', 'BLC', 'OC'], GEN_ORDER = ['UNISEX', 'MEN', 'WOMEN'];
 const MISC = 'منوعات';
-const KINDS = [['grid', 'ستوك (موديل + QR + صورة)'], ['label', 'عنوان + نص كبير'], ['side', 'نص كبير + عمود جانبي'], ['list', 'قائمة موديلات'], ['two', 'موديل + صورة']];
+const KINDS = [['grid', 'ستوك (موديل + QR + صورة)'], ['label', 'عنوان + نص كبير'], ['side', 'نص + عمود جانبي'], ['foot', 'نص + تاريخ وتوقيع'], ['list', 'قائمة موديلات'], ['cols2', 'قائمة عمودين'], ['two', 'موديل + صورة'], ['qrlist', 'موديل + QR']];
 const isGrid = b => !b.kind || b.kind === 'grid';
 let _mc;
-function textW(str, pt) { _mc = _mc || document.createElement('canvas').getContext('2d'); _mc.font = `bold ${pt * PT}px Arial, Helvetica, sans-serif`; return _mc.measureText(String(str)).width / K; }
-function fitPt(lines, maxW, maxH, pt) { let p = pt; while (p > 6) { const w = Math.max(0, ...lines.map(l => textW(l, p))); const h = lines.length * p * 0.3528 * 1.18; if (w <= maxW && h <= maxH) break; p -= 0.5; } return p; }
+const FONTS = [['arial', 'Arial (الأساسي)', 'Arial, Helvetica, sans-serif', 'helvetica'], ['cairo', 'Cairo — كايرو', '"Cairo", sans-serif', 'helvetica'], ['tajawal', 'Tajawal — تجول', '"Tajawal", sans-serif', 'helvetica'], ['changa', 'Changa — شانجا', '"Changa", sans-serif', 'helvetica'], ['lalezar', 'Lalezar — لاله‌زار (عريض)', '"Lalezar", cursive', 'helvetica'], ['oswald', 'Oswald (طويل)', '"Oswald", sans-serif', 'helvetica'], ['bebas', 'Bebas Neue (عناوين)', '"Bebas Neue", sans-serif', 'helvetica'], ['montserrat', 'Montserrat (عصري)', '"Montserrat", sans-serif', 'helvetica'], ['slab', 'Roboto Slab (كلاسيك)', '"Roboto Slab", serif', 'times'], ['marker', 'Permanent Marker (خط إيد)', '"Permanent Marker", cursive', 'helvetica'], ['mono', 'Courier Prime (آلة كاتبة)', '"Courier Prime", monospace', 'courier']];
+const HEADF = {css: 'Arial, Helvetica, sans-serif', fw: 700, it: false, up: false, ul: false, pdf: 'helvetica'};
+function fspec(b) { const f = FONTS.find(x => x[0] === b.font) || FONTS[0]; return {css: f[2], fw: b.fw || 700, it: !!b.it, up: !!b.up, ul: !!b.ul, pdf: f[3]}; }
+const hspec = b => b.hf ? fspec(b) : HEADF;
+const cssOf = f => `font-family:${f.css.replace(/"/g, "'")};font-weight:${f.fw};font-style:${f.it ? 'italic' : 'normal'};text-decoration:${f.ul ? 'underline' : 'none'};text-transform:${f.up ? 'uppercase' : 'none'}`;
+const hdrOf = b => b.hdr || (b.gray === false ? 'white' : 'gray');
+function textW(str, pt, f) { f = f || HEADF; _mc = _mc || document.createElement('canvas').getContext('2d'); _mc.font = `${f.it ? 'italic ' : ''}${f.fw} ${pt * PT}px ${f.css}`; str = String(str); return _mc.measureText(f.up ? str.toUpperCase() : str).width / K; }
+function fitPt(lines, maxW, maxH, pt, f) { let p = pt; while (p > 5) { const w = Math.max(0, ...lines.map(l => textW(l, p, f))); const h = lines.length * p * 0.3528 * 1.18; if (w <= maxW && h <= maxH) break; p -= 0.5; } return p; }
 const bodyLines = b => String(b.body || '').split('\n').map(x => x.trim()).filter((x, i, a) => x || a.length === 1);
 function imgTwo(tab, it) { const m = String(it.t[0] || '').trim(); if (it.img && findImg(it.img)) return findImg(it.img); const d = m.match(/(\d+)\s*$/); return (d && findImg(String(parseInt(d[1], 10)))) || (m ? findImg(m) : null); }
 function miscTab() {
@@ -346,52 +365,60 @@ function miscTab() {
   ensureBlocks(t); t.blocks.forEach(b => { if (!b.kind) { b.kind = 'label'; b.gray = true; b.body = ''; } });
   return t;
 }
+const longest = arr => arr.reduce((a, c) => String(c).length > String(a).length ? c : a, '');
 function blk2HTML(tab, b, bx, i, live, isSel) {
-  const H = tab.headH, bh = bx.h - H, w = bx.w, head = String(b.head[0] || '');
-  const hp = fitPt([head], w - 4, H - 1, tab.headFs);
-  let s = `<div class="blk2 ${isSel ? 'sel' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(w)};height:${px(bx.h)}"><div class="h2 ${b.gray ? 'g' : ''}" style="height:${px(H)};font-size:${(hp * PT).toFixed(1)}px">${esc(head)}</div><div class="bd" style="top:${px(H)}">`;
-  if (b.kind === 'label' || b.kind === 'side') {
-    const lw = b.kind === 'side' ? w * 0.7 : w, ln = bodyLines(b), fp = fitPt(ln, lw - 5, bh - 4, b.fs || 26);
-    s += `<div class="cc" style="width:${px(lw)};font-size:${(fp * PT).toFixed(1)}px">${ln.map(esc).join('\n') || (live ? '<span class="ph2">اكتب النص</span>' : '')}</div>`;
+  const hd = hdrOf(b), H = hd === 'none' ? 0 : tab.headH, bh = bx.h - H, w = bx.w, head = String(b.head[0] || ''), f = fspec(b), hf = hspec(b), fc = cssOf(f), sz = p => `font-size:${(p * PT).toFixed(1)}px;${fc}`;
+  let s = `<div class="blk2 ${isSel ? 'sel' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(w)};height:${px(bx.h)}">`;
+  if (H) { const hp = fitPt([head], w - 4, H - 1, tab.headFs, hf); s += `<div class="h2 ${hd === 'gray' ? 'g' : ''} ${hd === 'black' ? 'k' : ''}" style="height:${px(H)};font-size:${(hp * PT).toFixed(1)}px;${cssOf(hf)}">${esc(head)}</div>`; }
+  s += `<div class="bd" style="top:${px(H)}">`;
+  const ph = live ? '<span class="ph2">اكتب النص</span>' : '';
+  if (b.kind === 'label' || b.kind === 'side' || b.kind === 'foot') {
+    const lw = b.kind === 'side' ? w * 0.7 : w, FH = b.kind === 'foot' ? Math.min(10, bh * 0.2) : 0, ln = bodyLines(b), fp = fitPt(ln, lw - 5, bh - FH - 4, b.fs || 26, f);
+    s += `<div style="width:${px(lw)};display:flex;flex-direction:column"><div class="cc" style="flex:1;${sz(fp)}">${ln.map(esc).join('\n') || ph}</div>`;
+    if (FH) s += `<div class="ft" style="height:${px(FH)}"><div>${esc(b.f1 ?? 'Date:')}</div><div>${esc(b.f2 ?? 'By:')}</div></div>`;
+    s += '</div>';
     if (b.kind === 'side') s += `<div class="col" style="flex:1;border-left:1.2px solid #000">${b.items.map(() => '<div></div>').join('')}</div>`;
-  } else if (b.kind === 'list') {
-    const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n, fp = fitPt([ln.reduce((a, c) => c.length > a.length ? c : a, '')], w - 6, rh - 1, b.fs || 14);
-    s += `<div class="lst col" style="flex:1">${(ln.length ? ln : ['']).map(l => `<div style="font-size:${(fp * PT).toFixed(1)}px">${esc(l)}</div>`).join('')}</div>`;
-  } else if (b.kind === 'two') {
-    const tw = w * 0.62, rh = bh / b.items.length, p = tab.pad;
-    const longest = b.items.map(it => String(it.t[0] || '')).reduce((a, c) => c.length > a.length ? c : a, '');
-    const fp = fitPt([longest], tw - 4, rh - 2, b.fs || 15);
-    s += `<div class="two col" style="flex:1">${b.items.map((it, r) => { const im = imgTwo(tab, it); return `<div><div class="tx" style="width:${px(tw)};font-size:${(fp * PT).toFixed(1)}px">${esc(it.t[0] || '')}</div><div class="im">${im ? `<img src="${im.d}" style="max-width:${px(w - tw - 2 * p)};max-height:${px(rh - 2 * p)}">` : (live && it.t[0] ? '<span class="ph">🕶️</span>' : '')}</div></div>`; }).join('')}</div>`;
+  } else if (b.kind === 'list' || b.kind === 'cols2') {
+    const ln = bodyLines(b).filter(Boolean), two = b.kind === 'cols2', n = Math.max(1, two ? Math.ceil(ln.length / 2) : ln.length), rh = bh / n, cw = two ? w / 2 : w;
+    const fp = fitPt([longest(ln)], cw - 4, rh - 1, b.fs || 14, f);
+    const col = arr => `<div class="lst col" style="flex:1">${Array.from({length: n}, (_, k) => `<div style="${sz(fp)}">${esc(arr[k] || '')}</div>`).join('')}</div>`;
+    s += two ? col(ln.slice(0, n)) + '<div style="width:1.2px;background:#000"></div>' + col(ln.slice(n)) : col(ln.length ? ln : ['']);
+  } else if (b.kind === 'two' || b.kind === 'qrlist') {
+    const tw = w * (b.kind === 'qrlist' ? 0.6 : 0.62), rh = bh / b.items.length, p = tab.pad;
+    const fp = fitPt([longest(b.items.map(it => it.t[0] || ''))], tw - 4, rh - 2, b.fs || 15, f);
+    s += `<div class="two col" style="flex:1">${b.items.map(it => { let right = ''; if (b.kind === 'two') { const im = imgTwo(tab, it); right = im ? `<img src="${im.d}" style="max-width:${px(w - tw - 2 * p)};max-height:${px(rh - 2 * p)}">` : (live && it.t[0] ? '<span class="ph">🕶️</span>' : ''); } else { const q = qrTwo(it); right = q ? qrSvg(q, (Math.max(4, Math.min(w - tw, rh) - 2 * p) * K).toFixed(1)) : (live && it.t[0] ? '<span class="noqr">QR؟</span>' : ''); } return `<div><div class="tx" style="width:${px(tw)};${sz(fp)}">${esc(it.t[0] || '')}</div><div class="im">${right}</div></div>`; }).join('')}</div>`;
   }
   return s + '</div></div>';
 }
+function qrTwo(it) { if (it.q) return it.q; const m = String(it.t[0] || '').trim(); if (!m) return ''; const d = m.match(/(\d+)\s*$/); return (d && S.skus && (S.skus[String(parseInt(d[1], 10))] || S.skus[m])) || ''; }
 function drawBlk2(doc, tab, b, bx) {
-  const {x, y, w, h} = bx, H = tab.headH, by = y + H, bh = h - H, head = String(b.head[0] || '');
-  if (b.gray) { doc.setFillColor(207); doc.rect(x, y, w, H, 'F'); }
-  doc.setFont('helvetica', 'bold'); doc.setTextColor(0);
-  const lines = (arr, cx, cy, pt) => { doc.setFontSize(pt); const lh = pt * 0.3528 * 1.15; const top = cy - (arr.length - 1) * lh / 2; arr.forEach((l, k) => { if (l) doc.text(l, cx, top + k * lh, {align: 'center', baseline: 'middle'}); }); };
-  if (head) lines([head], x + w / 2, y + H / 2, fitPt([head], w - 4, H - 1, tab.headFs));
+  const {x, y, w, h} = bx, hd = hdrOf(b), H = hd === 'none' ? 0 : tab.headH, by = y + H, bh = h - H, head = String(b.head[0] || ''), f = fspec(b), hf = hspec(b);
+  const setF = (ff, pt) => { doc.setFont(ff.pdf, ff.it ? (ff.fw >= 600 ? 'bolditalic' : 'italic') : (ff.fw >= 600 ? 'bold' : 'normal')); doc.setFontSize(pt); };
+  const lines = (arr, cx, cy, pt, ff, white) => { setF(ff, pt); doc.setTextColor(white ? 255 : 0); const lh = pt * 0.3528 * 1.15, top = cy - (arr.length - 1) * lh / 2; arr.forEach((l, k) => { if (!l) return; l = ff.up ? String(l).toUpperCase() : String(l); doc.text(l, cx, top + k * lh, {align: 'center', baseline: 'middle'}); if (ff.ul) { const tw = doc.getTextWidth(l); doc.setLineWidth(pt * 0.02); doc.setDrawColor(white ? 255 : 0); doc.line(cx - tw / 2, top + k * lh + pt * 0.17, cx + tw / 2, top + k * lh + pt * 0.17); } }); doc.setTextColor(0); doc.setDrawColor(0); };
+  if (H) { if (hd === 'gray') { doc.setFillColor(207); doc.rect(x, y, w, H, 'F'); } if (hd === 'black') { doc.setFillColor(0); doc.rect(x, y, w, H, 'F'); } if (head) lines([head], x + w / 2, y + H / 2, fitPt([head], w - 4, H - 1, tab.headFs, hf), hf, hd === 'black'); }
   doc.setDrawColor(0); doc.setLineWidth(0.3);
-  if (b.kind === 'label' || b.kind === 'side') {
-    const lw = b.kind === 'side' ? w * 0.7 : w, ln = bodyLines(b);
-    lines(ln, x + lw / 2, by + bh / 2, fitPt(ln, lw - 5, bh - 4, b.fs || 26));
+  if (b.kind === 'label' || b.kind === 'side' || b.kind === 'foot') {
+    const lw = b.kind === 'side' ? w * 0.7 : w, FH = b.kind === 'foot' ? Math.min(10, bh * 0.2) : 0, ln = bodyLines(b);
+    lines(ln, x + lw / 2, by + (bh - FH) / 2, fitPt(ln, lw - 5, bh - FH - 4, b.fs || 26, f), f);
+    if (FH) { const fy = y + h - FH; doc.line(x, fy, x + w, fy); doc.line(x + w / 2, fy, x + w / 2, y + h); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String(b.f1 ?? 'Date:'), x + 1.5, fy + FH / 2, {baseline: 'middle'}); doc.text(String(b.f2 ?? 'By:'), x + w / 2 + 1.5, fy + FH / 2, {baseline: 'middle'}); }
     if (b.kind === 'side') { doc.line(x + lw, by, x + lw, y + h); const n = b.items.length; for (let r = 1; r < n; r++) doc.line(x + lw, by + r * bh / n, x + w, by + r * bh / n); }
-  } else if (b.kind === 'list') {
-    const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n;
-    const fp = fitPt([ln.reduce((a, c) => c.length > a.length ? c : a, '')], w - 6, rh - 1, b.fs || 14);
+  } else if (b.kind === 'list' || b.kind === 'cols2') {
+    const ln = bodyLines(b).filter(Boolean), two = b.kind === 'cols2', n = Math.max(1, two ? Math.ceil(ln.length / 2) : ln.length), rh = bh / n, cw = two ? w / 2 : w;
+    const fp = fitPt([longest(ln)], cw - 4, rh - 1, b.fs || 14, f);
     doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh); doc.setDrawColor(0);
-    ln.forEach((l, r) => lines([l], x + w / 2, by + r * rh + rh / 2, fp));
-  } else if (b.kind === 'two') {
-    const tw = w * 0.62, n = b.items.length, rh = bh / n, p = tab.pad;
-    const longest = b.items.map(it => String(it.t[0] || '')).reduce((a, c) => c.length > a.length ? c : a, '');
-    const fp = fitPt([longest], tw - 4, rh - 2, b.fs || 15);
+    if (two) { doc.setLineWidth(0.3); doc.line(x + cw, by, x + cw, y + h); }
+    ln.forEach((l, k) => { const c = two && k >= n ? 1 : 0, r = two && k >= n ? k - n : k; lines([l], x + c * cw + cw / 2, by + r * rh + rh / 2, fp, f); });
+  } else if (b.kind === 'two' || b.kind === 'qrlist') {
+    const tw = w * (b.kind === 'qrlist' ? 0.6 : 0.62), n = b.items.length, rh = bh / n, p = tab.pad;
+    const fp = fitPt([longest(b.items.map(it => it.t[0] || ''))], tw - 4, rh - 2, b.fs || 15, f);
     doc.line(x + tw, by, x + tw, y + h); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh);
     b.items.forEach((it, r) => {
-      if (it.t[0]) lines([String(it.t[0])], x + tw / 2, by + r * rh + rh / 2, fp);
-      const im = imgTwo(tab, it); if (im) { const bw2 = w - tw - 2 * p, bh2 = rh - 2 * p, sc = Math.min(bw2 / im.w, bh2 / im.h), iw = im.w * sc, ih = im.h * sc; doc.addImage(im.d, 'JPEG', x + tw + (w - tw - iw) / 2, by + r * rh + (rh - ih) / 2, iw, ih, 'k' + hashStr(im.d), 'FAST'); }
+      if (it.t[0]) lines([String(it.t[0])], x + tw / 2, by + r * rh + rh / 2, fp, f);
+      if (b.kind === 'two') { const im = imgTwo(tab, it); if (im) { const bw2 = w - tw - 2 * p, bh2 = rh - 2 * p, sc = Math.min(bw2 / im.w, bh2 / im.h), iw = im.w * sc, ih = im.h * sc; doc.addImage(im.d, 'JPEG', x + tw + (w - tw - iw) / 2, by + r * rh + (rh - ih) / 2, iw, ih, 'k' + hashStr(im.d), 'FAST'); } }
+      else { const m = qrMods(qrTwo(it)); if (m) { const sq = Math.max(4, Math.min(w - tw, rh) - 2 * p), u = sq / m.n, qx = x + tw + (w - tw - sq) / 2, qy = by + r * rh + (rh - sq) / 2; doc.setFillColor(0); m.g.forEach((row, rr) => { let cc = 0; while (cc < m.n) { if (row[cc]) { let e = cc; while (e < m.n && row[e]) e++; doc.rect(qx + cc * u, qy + rr * u, (e - cc) * u + 0.01, u + 0.01, 'F'); cc = e; } else cc++; } }); } }
     });
   }
-  doc.setLineWidth(0.5); doc.setDrawColor(0); doc.line(x, by, x + w, by); doc.rect(x, y, w, h);
+  doc.setLineWidth(0.5); doc.setDrawColor(0); if (H) doc.line(x, by, x + w, by); doc.rect(x, y, w, h);
 }
 const COL_NAME = {'30S': 'ثرتي سن ديز', 'BLC': 'بلاك أوت', 'OC': 'أوبتيكال كلوب'};
 const colName = c => c === MISC ? 'قوالب بوكسات' : (S.colNames && S.colNames[c]) || COL_NAME[c] || '';
@@ -805,35 +832,81 @@ $('#wrap').addEventListener('click', e => {
 function kindChips(b) { return `<div class="fld"><label>شكل الاستيكر</label><div class="kchips">${KINDS.map(([k, n]) => `<button class="kchip ${(b.kind || 'grid') === k ? 'on' : ''}" data-kind="${k}">${n}</button>`).join('')}</div></div>`; }
 function setKind(b, k) { b.kind = k; if (k !== 'grid') { if (b.gray == null) b.gray = true; if (b.body == null) b.body = ''; } while (b.items.length < 3) b.items.push({t: T().colT.map(() => '')}); }
 let img2Row = null;
+const PRESETS = [
+  {n: 'تلفيات وتبديل', kind: 'label', hdr: 'white', head: 'send to warehouse', body: 'Damages\n&\nExchanges'},
+  {n: 'سبير فيسينج', kind: 'label', head: 'OPC ( 1 )', body: 'spare\nfacing'},
+  {n: 'ريملس فيسينج', kind: 'label', head: 'OPC ( 2 )', body: 'Rimless\nfacing'},
+  {n: 'سلاسل وفوط', kind: 'side', head: 'OPC ( 37 )', body: 'CHAINS\n+\nCLOTHS'},
+  {n: 'مسامير وأنوف', kind: 'side', head: 'ACCESSORIES', body: 'SCREWS\n+\nNOSE PADS'},
+  {n: 'جرابات', kind: 'label', head: 'ACCESSORIES', body: 'CASES', font: 'bebas', fs: 60},
+  {n: 'منظفات العدسات', kind: 'label', head: 'ACCESSORIES', body: 'LENS\nCLEANERS', font: 'oswald'},
+  {n: 'طلبات جاهزة للاستلام', kind: 'foot', hdr: 'black', head: 'CUSTOMER ORDERS', body: 'READY\nFOR PICKUP', font: 'montserrat', fw: 900},
+  {n: 'صيانة', kind: 'foot', head: 'SERVICE', body: 'REPAIRS', font: 'bebas', fs: 56},
+  {n: 'مرتجعات للمخزن', kind: 'foot', hdr: 'black', head: 'send to warehouse', body: 'RETURNS', font: 'bebas', fs: 56},
+  {n: 'ممنوع البيع', kind: 'label', hdr: 'black', head: '⚠ STOP', body: 'DO NOT\nSELL', font: 'bebas', fs: 54},
+  {n: 'إطارات العرض', kind: 'label', head: 'DISPLAY', body: 'DISPLAY\nFRAMES', font: 'slab'},
+  {n: 'عدسات لاصقة', kind: 'label', head: 'CL', body: 'CONTACT\nLENSES', font: 'montserrat'},
+  {n: 'طلبات التأمين', kind: 'foot', head: 'INSURANCE', body: 'INSURANCE\nORDERS', font: 'oswald'},
+  {n: 'رقم بوكس كبير', kind: 'label', hdr: 'none', head: '', body: 'A1', font: 'bebas', fs: 120},
+  {n: 'قائمة أطفال', kind: 'list', head: 'OPC ( 4 ) kids', body: 'opc-190002\nopc-190003\nopc-190004\nopc-190005\nopc-190006\nopc-190007'},
+  {n: 'قائمة عمودين', kind: 'cols2', head: 'OPC ( 40 )', body: 'opc-110001\nopc-110002\nopc-110003\nopc-110004\nopc-110005\nopc-110006\nopc-110007\nopc-110008\nopc-110009\nopc-110010'},
+  {n: 'موديل + صورة', kind: 'two', head: 'OPC ( 31 )', rows: ['opc-170034', 'opc-190002', 'opc-190003']},
+  {n: 'موديل + QR', kind: 'qrlist', head: 'OPC ( 50 )', rows: ['', '', '']},
+  {n: 'خط إيد', kind: 'label', hdr: 'white', head: 'NOTE', body: 'Handle\nwith care', font: 'marker'},
+  {n: 'عربي — مرتجعات', kind: 'label', head: 'إرسال للمخزن', body: 'تلفيات\nوتبديل', font: 'cairo', fw: 900, hf: true},
+  {n: 'عربي — اكسسوارات', kind: 'side', hdr: 'black', head: 'اكسسوارات', body: 'سلاسل\n+\nفوط', font: 'lalezar', hf: true},
+];
+function applyPreset(tab, b, pr) {
+  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'f1', 'f2', 'q'].forEach(k => delete b[k]);
+  b.kind = pr.kind; b.hdr = pr.hdr || 'gray'; b.gray = b.hdr === 'gray'; b.head = tab.colT.map((_, k) => k === 0 ? pr.head : ''); b.body = pr.body || ''; b.late = false;
+  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs'].forEach(k => { if (pr[k] != null) b[k] = pr[k]; });
+  const n = pr.rows ? pr.rows.length : 3; b.items = Array.from({length: n}, (_, r) => { const it = {t: tab.colT.map(() => '')}; if (pr.rows) it.t[0] = pr.rows[r]; return it; });
+}
+function openGallery(tab, b) {
+  const W = tab.colW.reduce((a, c) => a + c, 0), Hh = tab.headH + 3 * tab.rowH, sc = 130 / (Hh * K);
+  const m = modal(`<div class="sb"><b>قوالب جاهزة 🎨</b> <span class="small">اختار قالب ويتحط في المربع ده — وبعدين عدّل النص زي ما تحب</span><div class="pgal">${PRESETS.map((pr, k) => { const fake = {head: [pr.head], hidden: false, late: false, items: []}; applyPreset(tab, fake, pr); return `<div class="pcard" data-p="${k}"><div class="pv" style="width:${W * K * sc}px;height:${Hh * K * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${blk2HTML(tab, fake, {x: 0, y: 0, w: W, h: Hh}, -1, false, false)}</div></div><b>${esc(pr.n)}</b></div>`; }).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
+  m.querySelector('#gX').onclick = closeModal;
+  m.querySelectorAll('.pcard').forEach(c => c.onclick = () => { applyPreset(tab, b, PRESETS[+c.dataset.p]); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓'); });
+}
 function openEditor2(tab, b) {
-  const kind = b.kind;
-  let h = kindChips(b);
-  h += `<div class="fld"><label>العنوان (الشريط اللي فوق)</label><input type="text" class="ltr" data-k="head" value="${esc(b.head[0] || '')}"></div>`;
-  h += `<label style="display:block;margin-bottom:10px"><input type="checkbox" data-k="gray" ${b.gray ? 'checked' : ''}> خلفية رمادي للعنوان</label>`;
-  if (kind === 'label' || kind === 'side' || kind === 'list') h += `<div class="fld"><label>${kind === 'list' ? 'الموديلات (كل واحد في سطر)' : 'النص الكبير (كل سطر لوحده)'}</label><textarea class="ltr" rows="${kind === 'list' ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
+  const kind = b.kind, hd = hdrOf(b);
+  let h = `<button class="btn pri" data-a="gal" style="width:100%;margin-bottom:12px;padding:9px">قوالب جاهزة 🎨 (${PRESETS.length} قالب)</button>` + kindChips(b);
+  h += `<div class="fld"><label>شكل العنوان</label><div class="kchips">${[['gray', 'رمادي'], ['white', 'أبيض'], ['black', 'أسود'], ['none', 'من غير عنوان']].map(([k, n]) => `<button class="kchip ${hd === k ? 'on' : ''}" data-hdr="${k}">${n}</button>`).join('')}</div></div>`;
+  if (hd !== 'none') h += `<div class="fld"><label>العنوان (الشريط اللي فوق)</label><input type="text" data-k="head" value="${esc(b.head[0] || '')}" dir="auto"></div>`;
+  if (['label', 'side', 'foot', 'list', 'cols2'].includes(kind)) h += `<div class="fld"><label>${kind === 'list' || kind === 'cols2' ? 'الموديلات (كل واحد في سطر)' : 'النص الكبير (كل سطر لوحده)'}</label><textarea dir="auto" rows="${kind === 'list' || kind === 'cols2' ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
+  if (kind === 'foot') h += `<div class="row"><div class="fld"><label>خانة تحت يمين</label><input type="text" dir="auto" data-k="f1" value="${esc(b.f1 ?? 'Date:')}"></div><div class="fld"><label>خانة تحت شمال</label><input type="text" dir="auto" data-k="f2" value="${esc(b.f2 ?? 'By:')}"></div></div>`;
   if (kind === 'two') b.items.forEach((it, r) => { const im = imgTwo(tab, it); h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="opc-170034"><div class="thumb" style="width:64px;height:40px">${im ? `<img src="${im.d}">` : ''}</div><button class="btn" data-a="img2" data-r="${r}">صورة 📷</button></div></div>`; });
-  if (kind === 'two' || kind === 'side') h += `<div class="row"><button class="btn" data-a="addRow2">صف زيادة ➕</button><button class="btn" data-a="delRow2">صف أقل ➖</button></div>`;
-  h += `<div class="fld" style="margin-top:8px"><label>أقصى حجم للخط (بيصغر لوحده لو النص طويل)</label><input type="number" step="1" min="6" data-k="fs" value="${b.fs || (kind === 'list' ? 14 : kind === 'two' ? 15 : 26)}"></div>`;
+  if (kind === 'qrlist') b.items.forEach((it, r) => { h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="رقم الموديل"><input type="text" class="ltr" style="flex:1.4" data-tq="${r}" value="${esc(it.q || '')}" placeholder="${esc(qrTwo({t: it.t}) || 'كود الـQR')}"></div></div>`; });
+  if (['two', 'side', 'qrlist'].includes(kind)) h += `<div class="row"><button class="btn" data-a="addRow2">صف زيادة ➕</button><button class="btn" data-a="delRow2">صف أقل ➖</button></div>`;
+  h += `<div class="grp"><h4>الخط والستايل ✍️</h4><div class="fld"><select class="fsel" data-k="font">${FONTS.map(f => `<option value="${f[0]}" ${(b.font || 'arial') === f[0] ? 'selected' : ''} style="font-family:${f[2].replace(/"/g, "'")}">${f[1]}</option>`).join('')}</select></div>
+   <div class="fld"><label>التخانة</label><div class="kchips">${[[400, 'عادي'], [700, 'عريض'], [900, 'تقيل جدًا']].map(([v, n]) => `<button class="kchip ${(b.fw || 700) === v ? 'on' : ''}" data-fw="${v}">${n}</button>`).join('')}</div></div>
+   <div class="row" style="margin-bottom:10px"><button class="tog ${b.it ? 'on' : ''}" data-tg="it" style="font-style:italic">I مايل</button><button class="tog ${b.ul ? 'on' : ''}" data-tg="ul" style="text-decoration:underline">U تحته خط</button><button class="tog ${b.up ? 'on' : ''}" data-tg="up">AA حروف كبيرة</button><button class="tog ${b.hf ? 'on' : ''}" data-tg="hf">نفس الخط للعنوان</button></div>
+   <div class="fld"><label>أقصى حجم للخط (بيصغر لوحده لو النص طويل)</label><input type="number" step="1" min="6" data-k="fs" value="${b.fs || (kind === 'list' || kind === 'cols2' ? 14 : kind === 'two' || kind === 'qrlist' ? 15 : 26)}"></div></div>`;
   h += `<div class="grp"><h4>استخدمه كقالب</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn" data-a="hide">إخفاء المربع 👁️</button><button class="btn dan" data-a="clear2">تفريغ 🧹</button></div></div>`;
   const body = openSheet(`استيكر مربع ${sel.b + 1}`, h);
   body.oninput = e => {
     const el = e.target, k = el.dataset.k;
-    if (k === 'head') b.head[0] = el.value; else if (k === 'body') b.body = el.value; else if (k === 'fs') { const v = parseFloat(el.value); if (v > 0) b.fs = v; } else if (k === 'gray') b.gray = el.checked;
-    else if (el.dataset.tr != null) b.items[+el.dataset.tr].t[0] = el.value; else return;
+    if (k === 'head') b.head[0] = el.value; else if (k === 'body') b.body = el.value; else if (k === 'f1') b.f1 = el.value; else if (k === 'f2') b.f2 = el.value;
+    else if (k === 'fs') { const v = parseFloat(el.value); if (v > 0) b.fs = v; }
+    else if (el.dataset.tr != null) b.items[+el.dataset.tr].t[0] = el.value; else if (el.dataset.tq != null) b.items[+el.dataset.tq].q = el.value.trim(); else return;
     changed();
   };
-  body.onchange = e => { if (e.target.dataset.k === 'gray') { b.gray = e.target.checked; changed(); } };
+  body.onchange = e => { if (e.target.dataset.k === 'font') { b.font = e.target.value; const f = fspec(b); try { document.fonts.load(`${f.fw} 20px ${f.css}`).then(() => render(true)); } catch (er) {} changed(); } };
   body.onclick = async e => {
     const kc = e.target.closest('[data-kind]'); if (kc) { setKind(b, kc.dataset.kind); changed(); openEditor(); return; }
+    const hc = e.target.closest('[data-hdr]'); if (hc) { b.hdr = hc.dataset.hdr; b.gray = b.hdr === 'gray'; changed(); openEditor(); return; }
+    const fw = e.target.closest('[data-fw]'); if (fw) { b.fw = +fw.dataset.fw; changed(); openEditor(); return; }
+    const tg = e.target.closest('[data-tg]'); if (tg) { const k = tg.dataset.tg; b[k] = !b[k]; changed(); openEditor(); return; }
     const btn = e.target.closest('[data-a]'); if (!btn) return; const a = btn.dataset.a;
     const clone = () => JSON.parse(JSON.stringify(b));
+    if (a === 'gal') openGallery(tab, b);
     if (a === 'img2') { img2Row = +btn.dataset.r; $('#fImg').value = ''; $('#fImg').click(); }
     if (a === 'addRow2') { b.items.push({t: tab.colT.map(() => '')}); changed(); openEditor(); }
     if (a === 'delRow2') { if (b.items.length > 1) { b.items.pop(); changed(); openEditor(); } }
     if (a === 'cpNext') { const n = sel.b + 1; if (n >= tab.blocks.length) return toast('ده آخر مربع في الصفحة'); tab.blocks[n] = clone(); sel.b = n; changed(); openEditor(); toast('اتنسخ ✓ — عدّل النص'); }
     if (a === 'cpEmpty') { let n = 0; tab.blocks.forEach((x, i) => { if (i !== sel.b && !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.items.some(it => it.t[0])))) { tab.blocks[i] = clone(); n++; } }); changed(); toast(n ? `اتكرر في ${n} مربع ✓` : 'مفيش مربعات فاضية'); }
     if (a === 'hide') { b.hidden = true; changed(); closeSheet(); }
-    if (a === 'clear2') { b.head[0] = ''; b.body = ''; b.items.forEach(it => { it.t = it.t.map(() => ''); delete it.img; }); changed(); openEditor(); }
+    if (a === 'clear2') { b.head[0] = ''; b.body = ''; b.items.forEach(it => { it.t = it.t.map(() => ''); delete it.img; delete it.q; }); changed(); openEditor(); }
   };
 }
 function openEditor() {
@@ -1281,6 +1354,7 @@ async function boot() {
   }
 }
 boot();
+try { document.fonts.ready.then(() => S && render(true)); } catch (e) {}
 </script>
 </body>
 </html>
