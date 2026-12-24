@@ -70,6 +70,8 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .pg{min-width:34px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:3px 9px;font-size:13px;font-weight:700}
 .pg.on{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
 .pg.add{color:var(--acc)}
+.pg.del{color:var(--danger);border-color:#fecaca;background:#fff}
+.pg.del:hover{background:#fef2f2;border-color:var(--danger)}
 .tools{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tools::-webkit-scrollbar{display:none}
 .tb{flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;font-size:13px;font-weight:700;white-space:nowrap}
@@ -499,7 +501,7 @@ function renderTabs() {
   const t = T(), pages = pagesOf(t.col, t.gen);
   let h = '<div class="mrow">' + colList().map(c => `<button class="mt ${c === MISC ? 'misc' : ''} ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${esc(c)}</b><small>${esc(colName(c))}</small></button>`).join('') + '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>';
   if (t.col !== MISC) h += '<div class="srow">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + (t.col === MISC ? '' : '<button class="st sadd" data-newgen="1">＋ نوع</button>') + '</div>';
-  h += '<div class="prow"><span class="lbl">الصفحات:</span>' + pages.map((i, k) => `<button class="pg ${i === cur ? 'on' : ''}" data-i="${i}">${k + 1}</button>`).join('') + '<button class="pg add" data-add="1">＋ صفحة</button></div>';
+  h += '<div class="prow"><span class="lbl">الصفحات:</span>' + pages.map((i, k) => `<button class="pg ${i === cur ? 'on' : ''}" data-i="${i}">${k + 1}</button>`).join('') + '<button class="pg add" data-add="1">＋ صفحة</button><button class="pg del" data-del="1" title="حذف الصفحة اللي مفتوحة">🗑️ حذف الصفحة</button></div>';
   $('#tabs').innerHTML = h;
 }
 function renderPage() {
@@ -580,6 +582,7 @@ $('#tabs').addEventListener('click', e => {
   if (b.dataset.newgen) { newGen(); return; }
   if (b.dataset.col != null) { const g = genList(b.dataset.col); ni = pagesOf(b.dataset.col, g.includes(T().gen) ? T().gen : g[0])[0]; }
   else if (b.dataset.gen != null) ni = pagesOf(T().col, b.dataset.gen)[0];
+  else if (b.dataset.del) { deletePage(); return; }
   else if (b.dataset.add) { const src = T(), t = JSON.parse(JSON.stringify(src)); t.id = uid(); t.blocks = []; ensureBlocks(t); if (src.col === MISC) t.blocks.forEach(b => { b.kind = 'label'; b.gray = true; b.body = ''; }); const last = pagesOf(src.col, src.gen).pop(); S.tabs.splice(last + 1, 0, t); cur = last + 1; sel = null; closeSheetQuiet(); changed(); toast('اتضافت صفحة جديدة ✓'); return; }
   else if (b.dataset.i != null) { const i = +b.dataset.i; if (i === cur) { tabMenu(); return; } ni = i; }
   if (ni == null) return;
@@ -652,7 +655,7 @@ function tabMenu() {
     if (a === 'dup') { const t = JSON.parse(JSON.stringify(T())); t.id = uid(); S.tabs.splice(cur + 1, 0, t); cur++; changed(); }
     if (a === 'sortall') openSort();
     if (a === 'left' || a === 'right') { const ps = pagesOf(T().col, T().gen), k = ps.indexOf(cur), o = ps[k + (a === 'left' ? -1 : 1)]; if (o == null) return; [S.tabs[o], S.tabs[cur]] = [S.tabs[cur], S.tabs[o]]; cur = o; changed(); }
-    if (a === 'del') { if (S.tabs.length === 1) { toast('لازم تفضل صفحة واحدة على الأقل'); return; } if (await ask(`حذف صفحة «${esc(tabLabel(T()))}» نهائيًا؟`, 'حذف', true)) { const col = T().col, gen = T().gen; S.tabs.splice(cur, 1); const sib = pagesOf(col, gen), sc = pagesOf(col, genList(col)[0]); cur = sib.length ? sib[Math.max(0, Math.min(sib.length - 1, pageNo(sib[0]) - 1))] : sc.length ? sc[0] : 0; sel = null; changed(); } }
+    if (a === 'del') deletePage();
   };
 }
 /* ---------- search ---------- */
@@ -791,6 +794,17 @@ function fillGroup(tabs, items, L) {
   return added;
 }
 $('#bSort').onclick = openSort;
+async function deletePage() {
+  if (S.tabs.length === 1) { toast('لازم تفضل صفحة واحدة على الأقل'); return; }
+  const t = T(), col = t.col, gen = t.gen, ps = pagesOf(col, gen), k = ps.indexOf(cur), n = countModels([cur]);
+  const last = ps.length === 1, lastBrand = last && genList(col).length === 1;
+  const msg = `حذف صفحة «${esc(tabLabel(t))}»${n ? ` وفيها ${n} موديل` : ''} نهائيًا؟` + (lastBrand ? `<br><b>دي آخر صفحة في ${esc(col === MISC ? MISC : col)} — الزرار بتاعها هيختفي.</b>` : last ? `<br><b>دي آخر صفحة في ${esc(gen)} — النوع ده هيختفي من ${esc(col)}.</b>` : '');
+  if (!(await ask(msg, 'حذف الصفحة', true))) return;
+  S.tabs.splice(cur, 1);
+  const sib = pagesOf(col, gen), g0 = genList(col)[0], sc = g0 ? pagesOf(col, g0) : [];
+  cur = sib.length ? sib[Math.max(0, k - 1)] : sc.length ? sc[0] : 0;
+  sel = null; closeSheetQuiet(); changed(); toast('الصفحة اتحذفت ✓');
+}
 $('#bGal').onclick = () => {
   const tab = T(); let i = sel ? sel.b : -1;
   if (i < 0) i = tab.blocks.findIndex(x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0]))));
