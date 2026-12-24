@@ -107,6 +107,7 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .kchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .kchip{border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700}
 .kchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 .mt.misc{border-style:solid;background:linear-gradient(135deg,#fff7ed,#fff)}
 .mt.misc.on{background:var(--ink)}
 .blk tr.rsel td{background:#ccfbf1}
@@ -199,6 +200,7 @@ table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-s
     <div class="srch"><span class="sic">🔍</span><input type="search" id="q" placeholder="ابحث برقم الموديل أو الكود…" autocomplete="off" inputmode="search"><div class="sres" id="qres"></div></div>
     <div class="tools">
       <button class="tb pri" id="bPdf">طباعة 🖨️</button>
+      <button class="tb gal" id="bGal">قوالب جاهزة 🎨</button>
       <button class="tb" id="bSort">ترتيب وفلترة ↕️</button>
       <button class="tb" id="bNew">موديل وصل جديد ➕</button>
       <button class="tb" id="bSet">إعدادات الصفحة ⚙️</button>
@@ -730,6 +732,12 @@ function fillGroup(tabs, items, L) {
   return added;
 }
 $('#bSort').onclick = openSort;
+$('#bGal').onclick = () => {
+  const tab = T(); let i = sel ? sel.b : -1;
+  if (i < 0) i = tab.blocks.findIndex(x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.items.some(it => it.t[0]))));
+  if (i < 0) { toast('دوس على المربع اللي عاوز تحط فيه القالب الأول'); return; }
+  sel = {b: i, r: -1}; render(true); openGallery(tab, tab.blocks[i]);
+};
 
 /* ---------- bulk add panel ---------- */
 let BK = {gen: null, scope: 'gen', sort: 'asc', mode: 'merge', mk: 'R'};
@@ -915,7 +923,7 @@ function openEditor() {
   const isHead = sel.r < 0;
   let h = '';
   if (isHead) {
-    h += kindChips(b);
+    h += `<button class="btn pri" data-a="gal" style="width:100%;margin-bottom:12px">قوالب جاهزة 🎨 (${PRESETS.length} قالب)</button>` + kindChips(b);
     h += '<div class="row">' + tab.colT.map((t, c) => `<div class="fld"><label>خانة ${c + 1} في الهيدر</label><input type="text" class="ltr" data-h="${c}" value="${esc(b.head[c])}"></div>`).join('') + '</div>';
     h += `<div class="row"><span class="small">علامة وصل بعد الترتيب:</span><button class="btn ${b.late && (b.mk || 'R') === 'R' ? 'on' : ''}" data-a="late" data-mk="R">علامة R</button><button class="btn ${b.late && b.mk === 'N' ? 'on' : ''}" data-a="late" data-mk="N">علامة N</button></div>`;
   } else {
@@ -942,6 +950,7 @@ function openEditor() {
     if (el.dataset.t != null) { const c = +el.dataset.t, it = b.items[sel.r]; it.t[c] = el.value; if (tab.colT[c] === 'qr' && el.value.trim() && rowModel(tab, it)) { S.skus[nsKey(tab.col, rowModel(tab, it))] = el.value.trim(); it.t[c] = ''; } changed(); }
   };
   body.onclick = async e => {
+    if (e.target.closest('[data-a="gal"]')) { openGallery(tab, b); return; }
     const kc = e.target.closest('[data-kind]'); if (kc) { if (kc.dataset.kind !== 'grid') { setKind(b, kc.dataset.kind); sel.r = -1; changed(); openEditor(); } return; }
     const cp = e.target.closest('[data-cp]');
     if (cp) { const k = cp.dataset.cp, c = +k.slice(1), it = b.items[sel.r]; if (k[0] === 't') copyText(String(it.t[c] || '').trim(), 'الرقم'); else copyText(qrValue(tab, it, c), 'الكود'); return; }
