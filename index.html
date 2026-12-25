@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%230f766e%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%2244%22%20height%3D%2240%22%20rx%3D%225%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%2244%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22%2316181d%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2217%22%20width%3D%2244%22%20height%3D%225%22%20fill%3D%22%2316181d%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230f766e%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2222.5%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2241.5%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M29.5%2035c1.6-1.8%203.4-1.8%205%200%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#0f766e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;900&family=Changa:wght@400;700;800&family=Lalezar&family=Oswald:wght@400;600;700&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Roboto+Slab:wght@400;700;900&family=Permanent+Marker&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;900&family=Changa:wght@400;700;800&family=Lalezar&family=Oswald:wght@400;600;700&family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Roboto+Slab:wght@400;700;900&family=Permanent+Marker&family=Great+Vibes&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
 :root{--bg:#eef0f3;--ink:#16181d;--mut:#6b7280;--line:#d9dde3;--acc:#0f766e;--acc2:#e6f4f2;--warn:#b45309;--danger:#b91c1c;--card:#fff}
@@ -126,6 +126,77 @@ body.hideqb .qb{display:none}
 .mbox.wide{max-width:min(1040px,94vw);width:min(1040px,94vw);height:min(760px,86vh);max-height:86vh}
 .mbox.wide .pgal{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.blk2.pstb{border:none;background:#fff}
+.pst{position:absolute;inset:0;padding:1.4mm;font-family:Cairo,Arial,sans-serif;color:#000;background:#fff;line-height:1.15;font-weight:800;text-align:right}
+.pst *{box-sizing:border-box}
+.pst em{font-style:normal}
+.pfr{height:100%;border:.75mm solid #000;border-radius:3.2mm;padding:1.8mm 2.6mm;display:flex;flex-direction:column;gap:1mm;overflow:hidden;position:relative}
+.pt{display:flex;align-items:center;justify-content:center;font-weight:900;line-height:1.15;white-space:nowrap;unicode-bidi:plaintext}
+.ppill{align-self:center;border:.45mm solid #000;border-radius:9mm;padding:.2mm 4mm;font-size:2.5mm;font-weight:800;white-space:nowrap}
+.pnum{font-weight:900;line-height:1;direction:ltr;letter-spacing:-.02em;white-space:nowrap;text-align:center}
+.psm{font-size:2.5mm;font-weight:800;white-space:nowrap}.psm.c{text-align:center}
+.pbk{background:#000;color:#fff;border-radius:2.2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.8mm 1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pbk small,.pdb small,.pin small,.pthr small,.tk1 small{font-size:2.4mm;font-weight:800;white-space:nowrap}
+.pfr.hero .pbk{flex:1}.pms{display:flex;gap:1.3mm}.pms>div{flex:1;border:.45mm solid #000;border-radius:1.6mm;display:flex;flex-direction:column;align-items:center;gap:.15mm;padding:.6mm 0}
+.pms em{font-size:2.8mm;line-height:1}.pms small{font-size:1.9mm;font-weight:700;line-height:1}.pms b{font-size:2.7mm;font-weight:900;direction:ltr;line-height:1.1}.pms i,.phr u,.pvv i{width:2.5mm;height:2.5mm;border:.4mm solid #000;border-radius:.5mm;display:block}
+.pln{display:flex;align-items:flex-end;gap:1mm;font-size:2.5mm;font-weight:800;white-space:nowrap}.pln i{flex:1;border-bottom:.35mm dotted #000;height:1mm}
+.pf{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:2mm}
+.pfm{display:flex;flex-direction:column;min-width:0}.pfm b{font-size:2.8mm;font-weight:900;white-space:nowrap}.pfm small{font:700 1.6mm Arial;letter-spacing:.35mm;direction:ltr;text-align:right;white-space:nowrap}
+.psig{font-family:'Great Vibes',cursive;font-size:7mm;line-height:.9;border-bottom:.25mm solid #000;padding:0 1.5mm .3mm;transform:rotate(-4deg);font-weight:400;white-space:nowrap}
+/* split */
+.phd{margin:-1.8mm -2.6mm 0;background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1.2mm 2.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.phd b{font-weight:900;white-space:nowrap;line-height:1.1}.phd span{font-size:1.9mm;max-width:38%;text-align:left;line-height:1.25}
+.pfr.split{border-radius:1mm;outline:.3mm solid #000;outline-offset:-1.4mm}
+.psp{display:flex;align-items:center;justify-content:center;gap:2mm;padding:.5mm 0}.psl{display:flex;flex-direction:column;align-items:center;border-left:.5mm solid #000;padding-left:2mm;line-height:1.05}
+.psl small{font-size:2.2mm;white-space:nowrap}.psl b{font-size:4.2mm;font-weight:900}
+.pdiv{display:flex;align-items:center;gap:1.5mm;font-size:2.4mm;white-space:nowrap}.pdiv:before,.pdiv:after{content:'';flex:1;border-top:.35mm dashed #000}
+.pseg .pe,.pseg .pvv{display:flex}.pseg .pe em{flex:1;text-align:center;font-size:3mm}.pbar{display:flex;border:.45mm solid #000;border-radius:3mm;height:3.8mm;overflow:hidden}.pbar div{flex:1}.pbar div+div{border-right:.45mm solid #000}
+.pseg .pvv div{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.05}.pseg .pvv b{font-size:2.5mm;direction:ltr}.pseg .pvv small{font-size:1.8mm}
+.p2b{display:flex;gap:2mm;flex:1;min-height:6mm;max-height:16mm}.p2b>div{flex:1;border:.45mm solid #000;border-radius:1.4mm;font-size:2.3mm;padding:.3mm 1.5mm}.p2b .dsh{border-style:dashed}
+/* last */
+.phd2{background:#000;color:#fff;border-radius:2.2mm;display:flex;flex-direction:column;align-items:center;padding:.8mm 1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.phd2 b{font-weight:900;white-space:nowrap;line-height:1.15}.phd2 span{font-size:2.1mm;white-space:nowrap}
+.prw{display:flex;justify-content:space-between;font-size:2.5mm;white-space:nowrap}.prw.sm{font-size:1.9mm}
+.ppb{height:4.2mm;border:.5mm solid #000;border-radius:3mm;overflow:hidden;display:flex;justify-content:flex-start}.ppb i{background:#000;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdb{border:.5mm dashed #000;border-radius:1.6mm;display:flex;flex-direction:column;align-items:center;padding:.6mm;flex:1;justify-content:center}
+/* note */
+.pfr.note{border-width:.35mm;border-radius:1.2mm;padding:1.6mm 4mm;gap:.6mm}
+.pnt{display:flex;flex-direction:column;align-items:center;line-height:1.05}.pnt .dot{width:2.6mm;height:2.6mm;border-radius:50%;background:#000;display:block}
+.pnt .logo{font:900 6.5mm Arial;letter-spacing:-.3mm;line-height:1;direction:ltr}.pnt b{font-weight:900;letter-spacing:.4mm;white-space:nowrap}.pnt small{font:800 2mm Arial;letter-spacing:.5mm;white-space:nowrap;font-family:Cairo,Arial}
+.pnt.bt b{font-size:4mm}.prule{border-top:.6mm solid #000}
+.prows{display:flex;flex-direction:column;flex:1}.prows>div{flex:1;display:flex;justify-content:space-between;align-items:center;border-bottom:.3mm dashed #000;padding:0 1mm;font-size:3.1mm;font-weight:900;direction:ltr}
+.prows>div span{order:2}.prows>div b{order:1;font-weight:900}.prows>div.hl{background:#eee;border-radius:1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* ring */
+.pring{position:relative;flex:1;display:flex;justify-content:center;min-height:0}.pring svg{height:100%;max-height:40mm;overflow:visible}.pring path{fill:#fff;stroke:#000;stroke-width:.45}.pring text{font:700 1.7px Arial;text-anchor:middle}
+.pin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+/* ladder */
+.plad{flex:1;display:flex;align-items:flex-end;gap:1.2mm;min-height:0;padding-top:1mm}.plad>div{flex:1;border:.45mm solid #000;border-radius:1.4mm 1.4mm 0 0;display:flex;flex-direction:column;align-items:center;padding-top:.5mm;line-height:1.05}
+.plad>div:last-child{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.plad>div:last-child i{border-color:#fff}
+.plad em{font-size:3.4mm}.plad b{font-size:2.7mm;direction:ltr}.plad small{font-size:1.9mm}.plad i{width:2.6mm;height:2.6mm;border:.4mm solid #000;border-radius:.5mm;margin-top:.6mm}
+.pin2{display:flex;align-items:baseline;justify-content:center;gap:1.5mm;font-size:2.6mm;white-space:nowrap;border-top:.35mm dashed #000;border-bottom:.35mm dashed #000;padding:.4mm 0}
+/* thermo */
+.pth{flex:1;display:flex;gap:2.5mm;min-height:0}.ptube{width:19mm;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-right:0}
+.ptube .tb{flex:1;width:6mm;border:.5mm solid #000;border-bottom:none;border-radius:3mm 3mm 0 0;display:flex;flex-direction:column;margin-right:2mm;position:relative}
+.ptube .tb>div{flex:1;border-bottom:.3mm solid #000;position:relative}.ptube .tb>div span{position:absolute;right:7mm;bottom:-1.6mm;font-size:2.3mm;font-weight:900;direction:ltr;white-space:nowrap}
+.ptube .bulb{width:9mm;height:9mm;border:.5mm solid #000;border-radius:50%;margin-right:.5mm;margin-top:-1mm;display:block;background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pthr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm;min-width:0}.pthr .pln{align-self:stretch}
+/* ticket */
+.ptk{flex:1;display:flex;flex-direction:column;border:.45mm solid #000;border-radius:1.6mm;position:relative;min-height:0}
+.tk1{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5mm 2mm;gap:.2mm}.tk1 .tg{background:#000;color:#fff;border-radius:3mm;padding:0 3mm;font-size:2.2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tkc{border-top:.45mm dashed #000;position:relative;margin:0 2.5mm}.tkc:before,.tkc:after{content:'';position:absolute;top:-2.3mm;width:4.2mm;height:4.2mm;border-radius:50%;background:#fff;border:.45mm solid #000}.tkc:before{right:-4.9mm;clip-path:inset(0 50% 0 0)}.tkc:after{left:-4.9mm;clip-path:inset(0 0 0 50%)}
+.tk2{padding:1mm 2mm;display:flex;flex-direction:column;gap:1mm}
+/* hours / team */
+.phbox{display:flex;align-items:baseline;justify-content:center;gap:1.5mm;background:#000;color:#fff;border-radius:2mm;padding:.3mm 2mm;font-size:2.6mm;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.phr{flex:1;display:flex;flex-direction:column;min-height:0;border:.45mm solid #000;border-radius:1.4mm;overflow:hidden}.phr>div{flex:1;display:flex;align-items:center;gap:1.5mm;padding:0 1.5mm;border-bottom:.3mm solid #000;font-size:2.4mm;white-space:nowrap}
+.phr>div:last-child{border-bottom:none}.phr span{width:38%;overflow:hidden}.phr i{flex:1;height:70%;border-right:.3mm solid #000;border-left:.3mm solid #000}.phr em{width:18%;text-align:center;direction:ltr;font-weight:900}
+.phr.tm .hd{background:#e5e5e5;font-size:1.9mm;flex:.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}.phr.tm .hd i{border:none;text-align:center;font-style:normal}.phr.tm .hd u{border:none}
+/* race */
+.prace{flex:1;display:flex;align-items:center;min-height:0}.trk{position:relative;width:100%;height:5.5mm;background:#000;border-radius:3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:5mm 0}
+.trk:before{content:'';position:absolute;left:6mm;right:6mm;top:50%;border-top:.4mm dashed #fff}.trk .car{position:absolute;right:-.5mm;top:-4.6mm;font-size:5mm;transform:scaleX(-1)}.trk .fin{position:absolute;left:-1mm;top:-4.6mm;font-size:5mm}
+.trk .fl{position:absolute;top:-4.8mm;display:flex;flex-direction:column;align-items:center;transform:translateX(50%);line-height:1}.trk .fl b{font-size:2.3mm;direction:ltr}.trk .fl i{width:.4mm;height:6.5mm;background:#000;display:block;margin:.3mm 0}.trk .fl small{font-size:1.8mm;margin-top:1.6mm}
+/* stamp */
+.pstp{flex:1;display:flex;justify-content:center;align-items:center;min-height:0}.pstp .c1{height:100%;aspect-ratio:1;max-height:38mm;border:.7mm solid #000;border-radius:50%;padding:1.2mm;transform:rotate(-6deg)}
+.pstp .c2{width:100%;height:100%;border:.4mm dashed #000;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}.pstp em{font-size:7mm}.pstp b{font-weight:900;white-space:nowrap}.pstp small{font-size:2mm;white-space:nowrap}
+
 .tb.hype{background:linear-gradient(135deg,#ff512f,#f09819);border-color:#ea580c;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
 .blk2.clr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .blk2 .emo{position:absolute;right:-4%;bottom:-6%;opacity:.14;filter:grayscale(1);line-height:1;pointer-events:none;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
@@ -404,6 +475,7 @@ const goalGeo = (b, bh) => { const FH = Math.min(11, bh * 0.16), BH = Math.min(1
 const rgbOf = h => { h = String(h || '').split(',')[0].trim().replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return h.length !== 6 || isNaN(n) ? null : [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const longest = arr => arr.reduce((a, c) => String(c).length > String(a).length ? c : a, '');
 function blk2HTML(tab, b, bx, i, live, isSel) {
+  if (b.kind === 'poster') return `<div class="blk2 pstb ${isSel ? 'sel' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(bx.w)};height:${px(bx.h)}">${posterHTML(b, bx.w, bx.h)}</div>`;
   const hd = hdrOf(b), H = hd === 'none' ? 0 : tab.headH, bh = bx.h - H, w = bx.w, head = String(b.head[0] || ''), f = fspec(b), hf = hspec(b), fc = cssOf(f), sz = p => `font-size:${(p * PT).toFixed(1)}px;${fc}`;
   let s = `<div class="blk2 ${isSel ? 'sel' : ''} ${b.bg || b.hc ? 'clr' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(w)};height:${px(bx.h)};${clrCss(b)}">`;
   if (b.emo) s += `<div class="emo" style="font-size:${(Math.min(w, bh) * 0.62 * K).toFixed(0)}px">${esc(b.emo)}</div>`;
@@ -452,6 +524,7 @@ function blk2HTML(tab, b, bx, i, live, isSel) {
 }
 function qrTwo(it) { if (it.q) return it.q; const m = String(it.t[0] || '').trim(); if (!m) return ''; const d = m.match(/(\d+)\s*$/); return (d && S.skus && (S.skus[String(parseInt(d[1], 10))] || S.skus[m])) || ''; }
 function drawBlk2(doc, tab, b, bx) {
+  if (b.kind === 'poster') { const {x, y, w, h} = bx, n = pNum(b.num); doc.setDrawColor(0); doc.setLineWidth(0.7); doc.roundedRect(x + 1.4, y + 1.4, w - 2.8, h - 2.8, 3, 3); if (n) { doc.setFont('helvetica', 'bold'); doc.setFontSize(40); doc.setTextColor(0); doc.text(pFmt(n), x + w / 2, y + h / 2, {align: 'center', baseline: 'middle'}); } return; }
   const {x, y, w, h} = bx, hd = hdrOf(b), H = hd === 'none' ? 0 : tab.headH, by = y + H, bh = h - H, head = String(b.head[0] || ''), f = fspec(b), hf = hspec(b);
   const BC = rgbOf(b.bc) || [0, 0, 0], TC = rgbOf(b.tc) || [0, 0, 0], HT = rgbOf(b.htc) || [255, 255, 255], BG = rgbOf(b.bg), HC = rgbOf(b.hc);
   if (BG) { doc.setFillColor(...BG); doc.rect(x, y, w, h, 'F'); }
@@ -845,7 +918,7 @@ $('#bHype').onclick = () => {
 };
 $('#bGal').onclick = () => {
   const tab = T(); let i = sel ? sel.b : -1;
-  if (i < 0) i = tab.blocks.findIndex(x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0]))));
+  if (i < 0) i = tab.blocks.findIndex(x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.kind === 'poster' || x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0]))));
   if (i < 0) { toast('دوس على المربع اللي عاوز تحط فيه القالب الأول'); return; }
   sel = {b: i, r: -1}; render(true); openGallery(tab, tab.blocks[i]);
 };
@@ -1009,9 +1082,9 @@ PRESETS.push(
 );
 const PCATS = [['label', 'عناوين بسيطة'], ['big', 'رقم وكلمة كبيرة'], ['split', 'تقسيمات'], ['list', 'قوائم وجداول'], ['ar', 'عربي']];
 function applyPreset(tab, b, pr) {
-  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'f1', 'f2', 'q', 'body2', 'cols', 'bg', 'hc', 'htc', 'tc', 'bc', 'emo'].forEach(k => delete b[k]);
+  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'f1', 'f2', 'q', 'body2', 'cols', 'bg', 'hc', 'htc', 'tc', 'bc', 'emo', ...PKEYS].forEach(k => delete b[k]);
   b.kind = pr.kind; b.hdr = pr.hdr || 'gray'; b.gray = b.hdr === 'gray'; b.head = tab.colT.map((_, k) => k === 0 ? pr.head : ''); b.body = pr.body || ''; b.late = false;
-  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'body2', 'cols', 'f1', 'f2', 'bg', 'hc', 'htc', 'tc', 'bc', 'emo'].forEach(k => { if (pr[k] != null) b[k] = pr[k]; });
+  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'body2', 'cols', 'f1', 'f2', 'bg', 'hc', 'htc', 'tc', 'bc', 'emo', ...PKEYS].forEach(k => { if (pr[k] != null) b[k] = pr[k]; });
   const n = pr.rows ? pr.rows.length : 3; b.items = Array.from({length: n}, (_, r) => { const it = {t: tab.colT.map(() => '')}; if (pr.rows) it.t[0] = pr.rows[r]; return it; });
 }
 let galCat = 'all';
@@ -1032,67 +1105,139 @@ function openGallery(tab, b) {
 }
 
 /* ---------- حماس التارجت ---------- */
-const BW = {bg: '#ffffff', hc: '#000000', htc: '#ffffff', tc: '#000000', bc: '#000000'}, BWG = {bg: '#ffffff,#ebebeb', hc: '#000000', htc: '#ffffff', tc: '#000000', bc: '#000000'}, BWL = {bg: '#ffffff', hc: '#d4d4d4', htc: '#000000', tc: '#000000', bc: '#000000'};
-const PAL = {fire: BW, gold: BWL, ocean: BWG, mint: BW, purple: BWG, pink: BWL, night: BW, lime: BWL, sky: BWG, cream: BWL, red: BW, teal: BWG, bgold: BW, sunset: BWG, royal: BW};
-const HCATS = [['goal', 'عدّادات التارجت 🎯'], ['num', 'أرقام ونِسَب 📊'], ['cheer', 'جمل حماس 🔥'], ['team', 'الفريق والتحديات 🏆']];
+/* ---------- بوسترات حماس التارجت (أبيض وأسود) ---------- */
+const PF = {css: '"Cairo", Arial, sans-serif', fw: 900, it: false, up: false, ul: false, pdf: 'helvetica'};
+const PKEYS = ['lay', 'title', 'sub', 'lbl', 'num', 'unit', 'pct', 'motto', 'brand', 'sign', 'prow', 'f1', 'f2'];
+const pNum = v => { const t = String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g, ''); const n = parseFloat(t); return isFinite(n) && n > 0 ? n : 0; };
+const pFmt = n => Math.round(n).toLocaleString('en-US');
+const pAr = n => Number(n).toLocaleString('ar-EG');
+function pDate(s) {
+  s = String(s ?? ''); const d = new Date();
+  return s.replace('{date}', d.toLocaleDateString('ar-EG', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}).replace('،', ''))
+    .replace('{month}', d.toLocaleDateString('ar-EG', {month: 'long', year: 'numeric'})).replace('{day}', d.toLocaleDateString('ar-EG', {weekday: 'long'}));
+}
+const LAYF = {
+  hero: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], split: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], last: ['title', 'sub', 'pct', 'lbl', 'num', 'unit', 'f1'],
+  note: ['title', 'sub', 'prow', 'f1', 'f2'], ring: ['title', 'sub', 'lbl', 'num', 'unit', 'f1'], ladder: ['title', 'sub', 'lbl', 'num', 'unit'],
+  thermo: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], ticket: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], hours: ['title', 'sub', 'lbl', 'num', 'unit', 'prow'],
+  team: ['title', 'sub', 'lbl', 'num', 'unit', 'prow'], race: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], stamp: ['title', 'sub', 'lbl', 'num', 'f1']
+};
+const PLBL = {title: 'العنوان', sub: 'السطر الصغير تحت العنوان ({date} = تاريخ النهارده، {month} = الشهر)', lbl: 'الكلام اللي فوق الرقم', num: 'الرقم (التارجت أو الباقي) — المراحل بتتحسب لوحدها', unit: 'العملة / الوحدة', pct: 'النسبة اللي اتحققت % (رقم بس)', f1: 'السطر الأول للكتابة بالقلم', f2: 'السطر التاني للكتابة بالقلم', prow: 'الصفوف (كل صف في سطر، والقيمة بعد |)', motto: 'الجملة اللي تحت', brand: 'اسم الفرع / الماركة', sign: 'التوقيع (فاضي = من غير توقيع)'};
+function posterHTML(b, w, h) {
+  const G = (k, d) => (b[k] != null && b[k] !== '' ? b[k] : d), E = v => esc(pDate(v));
+  const n = pNum(b.num), numT = b.num ? (n ? pFmt(n) : String(b.num)) : '______', MS = [0.25, 0.5, 0.75, 1].map((p, k) => ({p: pAr(p * 100) + '٪', v: n ? pFmt(n * p) : '_____', e: ['🚀', '⭐', '🔥', '🏆'][k]}));
+  const W = w - 2 * 1.4 - 1.5 - 5.2, big = (mw, mh, pt) => `font-size:${fitPt([numT], mw, mh, pt, PF).toFixed(1)}pt`, tfit = (t, mw, mh, pt) => `font-size:${fitPt([pDate(t)], mw, mh, pt, PF).toFixed(1)}pt`;
+  const title = G('title', 'تارجت اليوم 🎯'), sub = G('sub', ''), lbl = G('lbl', ''), unit = G('unit', 'ريال • SAR');
+  const ln = t => t ? `<div class="pln"><span>${E(t)}</span><i></i></div>` : '';
+  const foot = `<div class="pf"><div class="pfm"><b>${E(G('motto', '💪 يلا يا تيم.. إحنا قدها! 👓'))}</b><small>${esc(G('brand', 'THE OPTICAL CLUB'))}</small></div>${b.sign === '' ? '' : `<div class="psig">${esc(G('sign', 'Ihab'))}</div>`}</div>`;
+  const rows = String(G('prow', '')).split('\n').map(x => x.trim()).filter(Boolean).map(x => { const [a, c] = x.split('|'); return [a.trim(), (c || '').trim()]; });
+  const pill = sub ? `<div class="ppill">${E(sub)}</div>` : '';
+  const tt = (mx) => `<div class="pt" style="${tfit(title, W, 8, mx || 19)}">${E(title)}</div>`;
+  let x = '';
+  switch (b.lay) {
+    case 'split':
+      x = `<div class="phd"><b style="${tfit(title, W * 0.62, 7, 16)}">${E(title)}</b><span>${E(sub)}</span></div>
+      <div class="psp"><div class="psl"><small>${E(lbl)}</small><b>${esc(unit.split('•')[0].trim())}</b><small dir="ltr">${esc((unit.split('•')[1] || '').trim())}</small></div><div class="pnum" style="${big(W * 0.68, 16, 48)}">${esc(numT)}</div></div>
+      <div class="pdiv"><span>${E(G('f2', 'لوّن كل ما توصل 🖍️'))}</span></div>
+      <div class="pseg"><div class="pe">${MS.map(m => `<em>${m.e}</em>`).join('')}</div><div class="pbar">${MS.map(() => '<div></div>').join('')}</div><div class="pvv">${MS.map(m => `<div><b>${m.v}</b><small>${m.p}</small></div>`).join('')}</div></div>
+      <div class="p2b"><div><span>✅ ${E(G('f1', 'المحقق'))}</span></div><div class="dsh"><span>⏳ الباقي</span></div></div>${foot}`; break;
+    case 'last': {
+      const pc = Math.max(0, Math.min(100, pNum(b.pct)));
+      x = `<div class="phd2"><b style="${tfit(title, W, 7, 17)}">${E(title)}</b><span>${E(sub)}</span></div>
+      <div class="prw"><span>🚀 حققنا ${pAr(pc)}٪ من التارجت</span><span>🏁</span></div>
+      <div class="ppb"><i style="width:${pc}%"></i></div><div class="prw sm"><span>كلها خطوة واحدة 👣</span><span>🏆 ${pAr(100)}٪</span></div>
+      <div class="pdb"><small>${E(lbl || 'يفصلنا عن التارجت بس 😤')}</small><div class="pnum" style="${big(W - 6, 13, 44)}">${esc(numT)}</div><small>${esc(unit)} 💰</small></div>${ln(G('f1', '✍️ بعنا النهارده:'))}${foot}`; break; }
+    case 'note':
+      x = `<div class="pnt"><i class="dot"></i><div class="logo">OC</div><b style="${tfit(title, W, 6, 15)}">${E(title)}</b><small>${E(sub)}</small></div><div class="prule"></div>
+      <div class="prows">${rows.map(([a, c], k) => `<div class="${a.startsWith('*') ? 'hl' : ''}"><span dir="auto">${esc(a.replace(/^\*/, ''))}</span><b dir="auto">${esc(c)}</b></div>`).join('')}</div><div class="prule"></div>
+      <div class="pnt bt"><b>${E(G('f1', 'OPTI CARE'))}</b><small>${E(G('f2', "DON'T FORGET"))}</small></div>`; break;
+    case 'ring': {
+      const R = 18, r = 14, cx = 20, seg = 10, gap = 2.2, P = (a, rr) => [cx + rr * Math.sin(a), cx - rr * Math.cos(a)].map(v => v.toFixed(2)).join(' ');
+      let paths = ''; for (let k = 0; k < seg; k++) { const a0 = -(k * 36 + gap) * Math.PI / 180 + 2 * Math.PI, a1 = -((k + 1) * 36 - gap) * Math.PI / 180 + 2 * Math.PI; paths += `<path d="M${P(a0, R)} A${R} ${R} 0 0 0 ${P(a1, R)} L${P(a1, r)} A${r} ${r} 0 0 1 ${P(a0, r)}Z"/>`; const am = -((k + 0.5) * 36) * Math.PI / 180; paths += `<text x="${(cx + 20.6 * Math.sin(am)).toFixed(2)}" y="${(cx - 20.6 * Math.cos(am) + 0.6).toFixed(2)}">${(k + 1) * 10}</text>`; }
+      x = `${tt(17)}${pill}<div class="pring"><svg viewBox="-3 -3 46 46">${paths}</svg><div class="pin"><small>${E(lbl)}</small><div class="pnum" style="${big(17, 7, 24)}">${esc(numT)}</div><small>${esc(unit)}</small></div></div><div class="psm c">🖍️ لوّن خانة مع كل ١٠٪</div>${ln(G('f1', '✅ المحقق:'))}${foot}`; break; }
+    case 'ladder':
+      x = `${tt(17)}${pill}<div class="plad">${MS.map((m, k) => `<div style="height:${38 + k * 20}%"><em>${m.e}</em><b>${m.v}</b><small>${m.p}</small><i></i></div>`).join('')}</div>
+      <div class="pin2"><span>${E(lbl || '🎯 المطلوب:')}</span><b class="pnum" style="${big(W * 0.5, 8, 24)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>${foot}`; break;
+    case 'thermo':
+      x = `${tt(17)}<div class="pth"><div class="ptube"><div class="tb">${MS.slice().reverse().map(m => `<div><span>${m.v}</span></div>`).join('')}</div><i class="bulb"></i></div>
+      <div class="pthr">${pill}<small>${E(lbl)}</small><div class="pnum" style="${big(W * 0.58, 13, 36)}">${esc(numT)}</div><small>${esc(unit)}</small>${ln(G('f1', '✅ المحقق:'))}${ln(G('f2', '⏳ الباقي:'))}</div></div>${foot}`; break;
+    case 'ticket':
+      x = `<div class="ptk"><div class="tk1"><span class="tg">${E(sub || '🎟️ تذكرة التحدي')}</span>${tt(16)}<small>${E(lbl)}</small><div class="pnum" style="${big(W - 4, 14, 44)}">${esc(numT)}</div><small>${esc(unit)}</small></div>
+      <div class="tkc"></div><div class="tk2">${ln(G('f1', '🏅 البطل:'))}${ln(G('f2', '⏰ قبل الساعة:'))}</div></div>${foot}`; break;
+    case 'hours':
+      x = `${tt(16)}${pill}<div class="phbox"><span>${E(lbl || '🎯 التارجت:')}</span><b class="pnum" style="${big(W * 0.45, 7, 20)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>
+      <div class="phr">${rows.map(([a]) => `<div><span>${esc(a)}</span><i></i><u></u></div>`).join('')}</div>${foot}`; break;
+    case 'team': {
+      const k = Math.max(1, rows.length);
+      x = `${tt(16)}${pill}<div class="phbox"><span>${E(lbl || '🎯 تارجت الفريق:')}</span><b class="pnum" style="${big(W * 0.45, 7, 20)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>
+      <div class="phr tm"><div class="hd"><span>الاسم</span><em>الحصة</em><i>المحقق</i><u></u></div>${rows.map(([a, c]) => `<div><span>${esc(a)}</span><em>${c ? esc(c) : n ? pFmt(n / k) : '____'}</em><i></i><u></u></div>`).join('')}</div>${foot}`; break; }
+    case 'race':
+      x = `${tt(17)}${pill}<div class="prace"><div class="trk"><span class="car">🏎️</span>${MS.map((m, k) => `<div class="fl" style="right:${12 + k * 25}%"><b>${m.v}</b><i></i><small>${m.p}</small></div>`).join('')}<span class="fin">🏁</span></div></div>
+      <div class="pin2"><span>${E(lbl || '🏁 خط النهاية:')}</span><b class="pnum" style="${big(W * 0.5, 8, 24)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>${ln(G('f1', '🏎️ وصلنا لحد:'))}${ln(G('f2', ''))}${foot}`; break;
+    case 'stamp':
+      x = `<div class="pstp"><div class="c1"><div class="c2"><em>🏆</em><b style="${tfit(title, 30, 9, 20)}">${E(title)}</b><small>${E(sub)}</small></div></div></div>
+      <div class="pin2"><span>${E(lbl || '💰 بعنا:')}</span><b class="pnum" style="${big(W * 0.5, 8, 22)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>${ln(G('f1', ''))}${foot}`; break;
+    default:
+      x = `${tt(19)}${pill}<div class="pbk"><small>${E(lbl)}</small><div class="pnum" style="${big(W - 6, 13, 46)}">${esc(numT)}</div><small>${esc(unit)}</small></div>
+      <div class="psm c">📈 خطوة بخطوة</div><div class="pms">${MS.map(m => `<div><em>${m.e}</em><small>${m.p}</small><b>${m.v}</b><i></i></div>`).join('')}</div>${ln(G('f1', '✅ المحقق لحد دلوقتي:'))}${ln(G('f2', '⏳ الباقي:'))}${foot}`;
+  }
+  return `<div class="pst" dir="rtl"><div class="pfr ${b.lay || 'hero'}">${x}</div></div>`;
+}
+const HCATS = [['day', 'تارجت اليوم 🎯'], ['month', 'الأسبوع والشهر 📅'], ['kpi', 'أرقام ومؤشرات 📊'], ['team', 'الفريق والاحتفال 🏆']];
+const PV = (cat, n, lay, o) => Object.assign({cat, n, kind: 'poster', lay, hdr: 'none', head: '', body: ''}, o);
 const HYPE = [
-  ['goal', 'عدّاد النار', 'goal', 'fire', 'تارجت اليوم 🎯', 'يلا نكسره 🔥', 'كل فاتورة بتقرّبنا', '🔥'],
-  ['goal', 'سلّم الذهب', 'goal', 'gold', 'مشوار التارجت', 'خطوة خطوة\nللقمة 🏆', 'لوّن خانة مع كل إنجاز', '🏆'],
-  ['goal', 'صاروخ', 'goal', 'night', '🚀 انطلاق', 'نطلع للقمة 🚀', 'الهدف قريب', '🚀'],
-  ['goal', 'بطارية', 'goal', 'mint', 'شحن التارجت 🔋', 'اشحنها\nلـ 100% ⚡', '', '🔋'],
-  ['goal', 'ماراثون', 'goal', 'ocean', '🏃 ماراثون اليوم', 'خط النهاية\nهو التارجت 🏁', '', '🏁'],
-  ['goal', 'تارجت الأسبوع', 'goal', 'purple', 'تارجت الأسبوع 📅', 'أسبوع\nالأبطال 💪', '', '💪', {f1: 'تارجت الأسبوع:'}],
-  ['goal', 'تارجت الشهر', 'goal', 'pink', 'تارجت الشهر 🗓️', 'شهر\nالإنجاز ✨', '', '✨', {f1: 'تارجت الشهر:'}],
-  ['goal', 'عدّاد الفحوصات', 'goal', 'teal', 'فحوصات اليوم 👁️', 'كل فحص\nفرصة بيع 👓', '', '👓', {f1: 'الهدف:', f2: 'تم:'}],
-  ['goal', 'عدّاد الطلبات', 'goal', 'sky', 'عدد الطلبات 🛍️', 'كل طلب\nيفرق 🛍️', '', '🛍️', {f1: 'الهدف:', f2: 'تم:'}],
-  ['goal', 'متوسط الفاتورة', 'goal', 'cream', 'متوسط الفاتورة 💰', 'ارفع\nالفاتورة 📈', '', '💰', {f1: 'الهدف:', f2: 'الحالي:'}],
-  ['goal', 'ترمومتر المبيعات', 'goal', 'red', '🌡️ حرارة المبيعات', 'سخّنها\nأكتر 🔥', '', '🌡️'],
-  ['goal', 'تحدي الكبار', 'goal', 'bgold', '👑 تحدي الكبار', 'إحنا قدها 👑', 'التارجت ده لينا', '👑'],
-  ['num', 'هدفنا 100%', 'numsub', 'fire', 'هدفنا', '100%', 'ولا أقل من كده 🔥', '🔥'],
-  ['num', 'التارجت بالريال', 'stack2', 'gold', 'تارجت اليوم 🎯', 'التارجت 🎯', '_______ ريال', ''],
-  ['num', 'باقي كام؟', 'numsub', 'red', '⏳ باقي على التارجت', '_____', 'ريال بس.. يلا 💪', '⏳'],
-  ['num', 'أرقام اليوم', 'quad', 'ocean', 'أرقام اليوم 📊', 'التارجت\nالمحقق\nالطلبات\nالنسبة', '', ''],
-  ['num', 'نكسر رقم أمس', 'split2', 'purple', 'نكسر رقم أمس ⚔️', 'أمس\n_____', 'اليوم\n_____', ''],
-  ['num', 'شيفتين وهدف واحد', 'split2', 'teal', 'شيفتين.. هدف واحد', 'الصبح ☀️\n_____', 'بالليل 🌙\n_____', ''],
-  ['num', 'الرقم القياسي', 'numsub', 'bgold', '🏅 أعلى يوم', '_____', 'الرقم القياسي.. نكسره؟', '🏅'],
-  ['num', 'نسبة التحويل', 'numsub', 'mint', 'نسبة التحويل 🔄', '___%', 'من كل 10 زوار كام اشترى؟', '🔄'],
-  ['num', 'أكبر فاتورة', 'foot', 'gold', '💎 أكبر فاتورة', '_____ ريال', '', '💎', {f1: 'البطل:', f2: 'الوقت:'}],
-  ['num', 'باقي على القفلة', 'stack2', 'night', '⏰ باقي على القفلة', '___ ساعة', '___ ريال', ''],
-  ['num', 'هدف الساعة', 'numsub', 'sky', 'هدف الساعة ⏱️', '_____', 'ريال قبل الساعة ___', '⏱️'],
-  ['num', 'محطة النص', 'numsub', 'pink', 'محطة النص 🚩', '50%', 'وصلنا النص.. كمّل 💪', '🚩'],
-  ['num', 'محطة 75%', 'numsub', 'sunset', 'محطة 75% 🚩', '75%', 'فاضل حتة صغيرة 🔥', '🚩'],
-  ['cheer', 'يلا نكسرها', 'label', 'fire', '🔥 حماس', 'يلا\nنكسرها 🔥', '', '🔥'],
-  ['cheer', 'إحنا قدها', 'label', 'purple', '💪 فريق تبوك بارك', 'إحنا\nقدها 💪', '', '💪'],
-  ['cheer', 'العميل يستاهل', 'label', 'gold', 'سرّ النجاح', 'العميل\nيستاهل الأحسن 👑', '', '👑'],
-  ['cheer', 'كل زائر فرصة', 'label', 'teal', 'قاعدة اليوم', 'كل زائر\nفرصة ✨', '', '✨'],
-  ['cheer', 'ابدأ بابتسامة', 'label', 'sky', '😊 ابدأ بابتسامة', 'الابتسامة\nأول بيعة 😊', '', '😊'],
-  ['cheer', 'اعرض الأفضل', 'label', 'mint', 'نصيحة اليوم 👓', 'اعرض الأفضل\nأول 👓', '', '👓'],
-  ['cheer', 'التارجت تحدي', 'label', 'night', '⭐ عقلية الأبطال', 'التارجت مش رقم..\nده تحدي ⭐', '', '⭐'],
-  ['cheer', 'ما في مستحيل', 'label', 'red', '🚀 يلا', 'ما في\nمستحيل 🚀', '', '🚀'],
-  ['cheer', 'يوم تاريخي', 'label', 'bgold', '🏆 النهارده', 'خلّيه\nيوم تاريخي 🏆', '', '🏆'],
-  ['cheer', 'سوا نوصل', 'label', 'pink', '🤝 فريق واحد', 'سوا\nنوصل 🤝', '', '🤝'],
-  ['cheer', 'آخر ساعة', 'label', 'sunset', '⏰ آخر ساعة', 'آخر ساعة\nأقوى ساعة ⚡', '', '⚡'],
-  ['cheer', 'كمّل قربنا', 'label', 'ocean', '💥 ما توقف', 'كمّل..\nقربنا 💥', '', '💥'],
-  ['cheer', 'بداية قوية', 'label', 'lime', '☀️ صباح الإنجاز', 'بداية قوية\n= يوم قوي ☀️', '', '☀️'],
-  ['cheer', 'كل ريال يفرق', 'label', 'cream', '💰 ركّز', 'كل ريال\nيفرق 💰', '', '💰'],
-  ['cheer', 'شكرًا يا أبطال', 'label', 'royal', '🎉 شكرًا', 'شكرًا يا أبطال\nعملتوها 🎉', '', '🎉'],
-  ['cheer', 'كسرناه!', 'numsub', 'fire', '🎉 مبروك', 'كسرناه!', 'التارجت اتحقق 🏆', '🎉'],
-  ['cheer', 'الجودة أولًا', 'label', 'royal', '✨ المعيار الذهبي', 'نظارة مظبوطة\n= عميل راجع ✨', '', '✨'],
-  ['team', 'تارجت كل واحد', 'quad', 'lime', 'تارجت كل واحد 👥', 'إيهاب ___\nرزان ___\nراما ___\nبدور ___', '', ''],
-  ['team', 'تحدي الساعة', 'foot', 'ocean', '⚡ تحدي الساعة', 'طلبين\nقبل الساعة __', '', '⚡', {f1: 'البداية:', f2: 'تم ✅'}],
-  ['team', 'قبل ما العميل يمشي', 'check', 'teal', 'قبل ما العميل يمشي ✅', 'فحص نظر 👁️\nعدسة مناسبة 👓\nإضافة حماية 🛡️\nرقم الواتساب 📱', '', ''],
-  ['team', 'خطة اليوم', 'check', 'night', '🎯 خطة اليوم', 'النص قبل العصر\nكل عميل يجرّب\nمتابعة العملاء\nنقفل فوق التارجت', '', ''],
-  ['team', 'لوحة الأبطال', 'quad', 'gold', '🏆 لوحة الأبطال', '🥇 _____\n🥈 _____\n🥉 _____\n⭐ _____', '', ''],
-  ['team', 'المكافأة', 'numsub', 'pink', '🎁 المكافأة', '🎁', 'لو كسرنا التارجت: _____', ''],
-  ['team', 'تحدي الفريقين', 'split2', 'red', '🆚 التحدي', 'فريق أ\n_____', 'فريق ب\n_____', ''],
-  ['team', 'نجم الأسبوع', 'foot', 'purple', '⭐ نجم الأسبوع', '_______', '', '⭐', {f1: 'الإنجاز:', f2: 'الأسبوع:'}]
-].map(([cat, n, kind, pal, head, body, body2, emo, x], k) => {
-  const F = [['lalezar', 400], ['cairo', 900], ['changa', 800], ['tajawal', 900]][kind === 'label' || kind === 'goal' ? (k % 2 ? 2 : 0) : k % 4];
-  const fs = {label: 46, goal: 40, numsub: 90, stack2: 34, split2: 30, quad: 22, foot: 40, check: 16}[kind];
-  const pr = Object.assign({cat, n, kind, head, body, hf: true, font: F[0], fw: F[1], fs}, PAL[pal], x || {});
-  if (body2) pr.body2 = body2; if (emo) pr.emo = emo; if (!pr.htc) pr.htc = '#ffffff';
-  return pr;
-});
+  PV('day', 'تارجت اليوم — الكلاسيك', 'hero', {title: '🎯 تارجت اليوم', sub: '📅 {date}', lbl: '💰 المطلوب من التيم النهارده', num: '10432'}),
+  PV('day', 'تارجت اليوم — شريط أسود', 'split', {title: '🎯 تارجت اليوم', sub: '📅 {date}', lbl: '💰 المطلوب', num: '19751'}),
+  PV('day', 'الدايرة', 'ring', {title: '🎯 تارجت اليوم', sub: '📅 {date}', lbl: 'المطلوب', num: '12500'}),
+  PV('day', 'السلّم', 'ladder', {title: '🪜 نطلع درجة درجة', sub: '📅 {date}', num: '15000'}),
+  PV('day', 'الترمومتر', 'thermo', {title: '🌡️ حرارة اليوم', sub: '📅 {day}', lbl: '🎯 التارجت', num: '11800'}),
+  PV('day', 'سباق اليوم', 'race', {title: '🏎️ سباق التارجت', sub: '📅 {date}', num: '14200'}),
+  PV('day', 'تذكرة التحدي', 'ticket', {title: '⚡ تحدي النهارده', lbl: 'لو وصلنا لـ', num: '9000', f1: '🏅 أول واحد يقفل:', f2: '🎁 المكافأة:'}),
+  PV('day', 'ساعات اليوم', 'hours', {title: '⏰ اليوم بالساعات', sub: '📅 {date}', num: '13000', prow: '🌅 ٩ – ١٢ الصبح\n☀️ ٦:٣٠ – ٨\n🌆 ٨ – ٩:٣٠\n🌙 ٩:٣٠ – ١١\n🔥 ١١ – القفلة'}),
+  PV('day', 'نص اليوم', 'last', {title: '🔥 نص اليوم 🔥', sub: '⏰ كمّلنا النص.. والنص التاني أسهل', pct: '50', num: '6200', f1: '✍️ بعنا لحد دلوقتي:'}),
+  PV('day', 'آخر ساعة', 'last', {title: '⏰ آخر ساعة ⏰', sub: '⚡ آخر ساعة أقوى ساعة', pct: '85', num: '1850', f1: '✍️ آخر فاتورة:'}),
+  PV('day', 'تارجت اليوم — بدون أرقام', 'hero', {title: '🔥 يلا نكسره', sub: '📅 {date}', lbl: '🎯 تارجت النهارده', num: ''}),
+  PV('day', 'تحدي الشيفت', 'split', {title: '☀️ شيفت الصبح', sub: '{day}', lbl: '🎯 هدف الشيفت', num: '4500', f2: 'لوّن كل ما نقرب 🖍️'}),
+  PV('day', 'تحدي الليل', 'split', {title: '🌙 شيفت الليل', sub: '{day}', lbl: '🎯 هدف الشيفت', num: '8500', f2: 'الليل لينا 🔥'}),
+  PV('month', 'الخطوة الأخيرة', 'last', {title: '🔥 الخطوة الأخيرة 🔥', sub: '⏰ آخر يوم في الشهر • {date}', pct: '95.5', num: '7028'}),
+  PV('month', 'تارجت الشهر', 'hero', {title: '🗓️ تارجت الشهر', sub: '{month}', lbl: '💰 المطلوب من التيم الشهر ده', num: '320000'}),
+  PV('month', 'تارجت الأسبوع', 'hero', {title: '📅 تارجت الأسبوع', sub: 'من ..... لـ .....', lbl: '💰 المطلوب الأسبوع ده', num: '75000'}),
+  PV('month', 'الشهر — شريط أسود', 'split', {title: '🗓️ تارجت الشهر', sub: '{month}', lbl: '💰 المطلوب', num: '320000'}),
+  PV('month', 'الأسبوع — دايرة', 'ring', {title: '📅 تارجت الأسبوع', sub: 'لوّن كل يوم نقرب فيه', lbl: 'المطلوب', num: '75000'}),
+  PV('month', 'الشهر — سلّم', 'ladder', {title: '🗓️ مشوار الشهر', sub: '{month}', num: '320000'}),
+  PV('month', 'الشهر — ترمومتر', 'thermo', {title: '🌡️ حرارة الشهر', sub: '{month}', lbl: '🎯 التارجت', num: '320000'}),
+  PV('month', 'ماراثون الشهر', 'race', {title: '🏃 ماراثون الشهر', sub: '{month}', num: '320000', f1: '📍 وصلنا لحد:'}),
+  PV('month', 'باقي على الشهر', 'last', {title: '⏳ باقي على الشهر ⏳', sub: '📅 فاضل ..... أيام', pct: '70', num: '96000', lbl: 'باقي علينا بس 💪', f1: '✍️ المطلوب في اليوم:'}),
+  PV('month', 'أسبوع الأبطال', 'ticket', {title: '💪 أسبوع الأبطال', sub: '🎟️ تحدي الأسبوع', lbl: 'هدفنا', num: '80000', f1: '🏅 بطل الأسبوع:', f2: '🎁 المكافأة:'}),
+  PV('month', 'أيام الأسبوع', 'hours', {title: '📅 الأسبوع يوم بيوم', sub: '{month}', num: '75000', lbl: '🎯 تارجت الأسبوع:', prow: 'الأحد\nالاثنين\nالثلاثاء\nالأربعاء\nالخميس\nالجمعة\nالسبت'}),
+  PV('kpi', 'مؤشرات الشهر (OC)', 'note', {title: 'OPTICAL CLUB', sub: '{month}', prow: 'CVR | 10%\n*ET-CVR | 45%\nET.FLL | 9%\nNPS | 5%\nAOV | UP'}),
+  PV('kpi', 'مؤشرات بالعربي', 'note', {title: 'أهداف الشهر', sub: '{month}', prow: 'نسبة التحويل | ١٠٪\n*تحويل الفحص | ٤٥٪\nمتابعة الفحص | ٩٪\nرضا العملاء | ٥٪\nمتوسط الفاتورة | ⬆️', f1: 'OPTI CARE', f2: 'ما تنساش 👓'}),
+  PV('kpi', 'هدف الفحوصات', 'hero', {title: '👁️ فحوصات اليوم', sub: '📅 {date}', lbl: '👓 عدد الفحوصات المطلوب', num: '12', unit: 'فحص • EYE TEST', f1: '✅ عملنا لحد دلوقتي:'}),
+  PV('kpi', 'هدف الطلبات', 'split', {title: '🛍️ طلبات اليوم', sub: '📅 {date}', lbl: '🎯 المطلوب', num: '20', unit: 'طلب • ORDERS', f1: 'تم', f2: 'كل طلب يفرق 🛍️'}),
+  PV('kpi', 'متوسط الفاتورة', 'thermo', {title: '💰 متوسط الفاتورة', sub: '📅 {date}', lbl: '🎯 هدف الـ AOV', num: '850', f1: '✅ الحالي:', f2: '💡 اعرض الأفضل أول'}),
+  PV('kpi', 'نسبة التحويل', 'ring', {title: '🔄 نسبة التحويل', sub: 'من كل ١٠٠ زائر كام اشترى؟', lbl: 'هدفنا', num: '35', unit: '٪ • CVR', f1: '✅ نسبتنا النهارده:'}),
+  PV('kpi', 'الرقم القياسي', 'stamp', {title: 'أعلى يوم', sub: '🏅 الرقم القياسي للفرع', lbl: '💰 الرقم:', num: '24300', f1: '🎯 نكسره يوم:'}),
+  PV('kpi', 'أكبر فاتورة', 'ticket', {title: '💎 أكبر فاتورة', sub: '🎟️ فاتورة اليوم', lbl: 'القيمة', num: '', f1: '🏅 البطل:', f2: '👓 المنتج:'}),
+  PV('kpi', 'الإضافات', 'hours', {title: '🛡️ إضافات اليوم', sub: '📅 {date}', lbl: '🎯 هدف الإضافات:', num: '10', unit: 'إضافة', prow: '🛡️ حماية / كوتنج\n🌓 فوتوكروميك\n💙 بلو كت\n👓 نظارة تانية\n🧴 منظف وجراب'}),
+  PV('kpi', 'سباق الفحوصات', 'race', {title: '👁️ سباق الفحوصات', sub: '📅 {date}', lbl: '🏁 الهدف:', num: '16', unit: 'فحص', f1: '✅ وصلنا لـ:'}),
+  PV('kpi', 'خطة الوصول', 'ladder', {title: '📈 خطة الوصول', sub: 'كل درجة = فاتورة حلوة', lbl: '🎯 الهدف:', num: '10000'}),
+  PV('kpi', 'باقي على التارجت', 'last', {title: '⏳ باقي على التارجت ⏳', sub: '📅 {date}', pct: '60', num: '4200', f1: '✍️ يعني تقريبًا ..... فواتير'}),
+  PV('team', 'حصة كل واحد', 'team', {title: '👥 تارجت كل واحد', sub: '📅 {date}', num: '12000', prow: 'إيهاب\nرزان\nراما\nبدور'}),
+  PV('team', 'حصص الأسبوع', 'team', {title: '👥 حصة الأسبوع', sub: 'من ..... لـ .....', lbl: '🎯 تارجت الأسبوع:', num: '75000', prow: 'إيهاب\nرزان\nراما\nبدور'}),
+  PV('team', 'لوحة الأبطال', 'note', {title: '🏆 لوحة الأبطال', sub: '{month}', prow: '🥇 الأول | ........\n*🥈 التاني | ........\n🥉 التالت | ........\n⭐ أكتر فحوصات | ........\n💎 أكبر فاتورة | ........', f1: 'THE OPTICAL CLUB', f2: 'أبطال تبوك بارك 💪'}),
+  PV('team', 'كسرنا التارجت', 'stamp', {title: 'كسرنا التارجت', sub: '📅 {date}', lbl: '💰 بعنا:', num: '', f1: '🎉 شكرًا يا أبطال'}),
+  PV('team', 'شهر مكسور', 'stamp', {title: 'شهر مكسور', sub: '{month}', lbl: '💰 الشهر:', num: '', f1: '🏆 التيم ده غير'}),
+  PV('team', 'بطل اليوم', 'ticket', {title: '🥇 بطل اليوم', sub: '📅 {date}', lbl: 'بعت', num: '', f1: '👤 الاسم:', f2: '💬 السر:'}),
+  PV('team', 'نجم الأسبوع', 'stamp', {title: 'نجم الأسبوع', sub: 'من ..... لـ .....', lbl: '⭐ الاسم:', num: '', unit: '', f1: '🏅 الإنجاز:'}),
+  PV('team', 'تحدي الفريقين', 'split', {title: '🆚 تحدي الفريقين', sub: 'الصبح ضد الليل', lbl: '🎯 هدف كل فريق', num: '6000', f1: '☀️ الصبح', f2: 'مين يوصل الأول؟ 🏁'}),
+  PV('team', 'المكافأة', 'hero', {title: '🎁 المكافأة', sub: '📅 {date}', lbl: '🎯 لو وصلنا لـ', num: '15000', f1: '🎁 المكافأة:', f2: '🍕 عزومة على:'}),
+  PV('team', 'مهام قبل ما العميل يمشي', 'hours', {title: '✅ قبل ما العميل يمشي', sub: 'كل عميل = فرصة', lbl: '🎯 هدف العملاء:', num: '25', unit: 'عميل', prow: '👁️ فحص نظر\n👓 عدسة مناسبة\n🛡️ إضافة حماية\n📱 رقم الواتساب\n⭐ تقييم'}),
+  PV('team', 'ماراثون التيم', 'race', {title: '🏃 ماراثون التيم', sub: '📅 {date}', num: '12000', f1: '🏃 مين في المقدمة:'}),
+  PV('team', 'الدايرة للتيم', 'ring', {title: '🤝 سوا نوصل', sub: 'كل واحد يلوّن خانة', lbl: 'تارجت التيم', num: '12000', f1: '✍️ الأسماء:'}),
+  PV('team', 'ترمومتر الحماس', 'thermo', {title: '🔥 ترمومتر الحماس', sub: '📅 {date}', lbl: '🎯 هدفنا', num: '10000', f1: '🥇 أعلى واحد:', f2: '💪 الكلمة:'}),
+  PV('team', 'يوم تاريخي', 'hero', {title: '🏆 خلّيه يوم تاريخي', sub: '📅 {date}', lbl: '🎯 هدف اليوم التاريخي', num: '25000', f1: '✍️ بعنا:', f2: '🏅 الأبطال:'}),
+  PV('team', 'السلّم للتيم', 'ladder', {title: '🧗 نطلع سوا', sub: '{date}', lbl: '🎯 القمة:', num: '12000'})
+];
 const HYPE_DIM = {colW: [28, 28, 29], headH: 11, rowH: 23, headFs: 14};
 function hypeTab() {
   const base = S.tabs.find(x => x.col !== MISC) || defTab(), t = JSON.parse(JSON.stringify(base));
@@ -1100,7 +1245,7 @@ function hypeTab() {
   t.colT = ['text', 'qr', 'image']; ensureBlocks(t); t.blocks.forEach(b => { b.kind = 'label'; b.gray = true; b.body = ''; });
   return t;
 }
-const blkEmpty2 = x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0])));
+const blkEmpty2 = x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.kind === 'poster' || x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0])));
 let hypeCat = 'all';
 function openHype(tab, b) {
   const pt = Object.assign({colT: ['text', 'qr', 'image'], pad: 1.8}, HYPE_DIM), W = 85, Hh = 80, sc = 170 / (Hh * K);
@@ -1111,7 +1256,7 @@ function openHype(tab, b) {
     m.querySelectorAll('[data-gc]').forEach(x => x.classList.toggle('on', x.dataset.gc === hypeCat));
     m.querySelectorAll('.hcard').forEach(c => c.onclick = () => pickHype(HYPE[+c.dataset.h], tab, b));
   };
-  const m = modal(`<div class="sb"><b>حماس التارجت 🔥 <span class="small">(${HYPE.length} قالب أبيض وأسود للطباعة — مقاس 8.5 × 8 سم)</span></b><div class="small">كل الكلام والإيموجي والألوان بتتعدّل بعد ما تختار القالب. اطبعها من «طباعة على الطابعة» عشان العربي والإيموجي يطلعوا صح، ولو حبيت لون غيّره من «الألوان والإيموجي»</div><div class="kchips" style="margin-top:10px;position:sticky;top:0;background:#fff;padding:6px 0;z-index:2"><button class="kchip" data-gc="all">الكل</button>${HCATS.map(([c, n]) => `<button class="kchip" data-gc="${c}">${n}</button>`).join('')}</div><div id="gBody"></div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
+  const m = modal(`<div class="sb"><b>حماس التارجت 🔥 <span class="small">(${HYPE.length} تصميم أبيض وأسود للطباعة — مقاس 8.5 × 8 سم)</span></b><div class="small">كل الكلام والإيموجي والألوان بتتعدّل بعد ما تختار القالب. اطبعها من «طباعة على الطابعة» عشان العربي والإيموجي يطلعوا صح، ولو حبيت لون غيّره من «الألوان والإيموجي»</div><div class="kchips" style="margin-top:10px;position:sticky;top:0;background:#fff;padding:6px 0;z-index:2"><button class="kchip" data-gc="all">الكل</button>${HCATS.map(([c, n]) => `<button class="kchip" data-gc="${c}">${n}</button>`).join('')}</div><div id="gBody"></div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
   m.classList.add('wide');
   m.querySelector('#gX').onclick = closeModal;
   m.querySelectorAll('[data-gc]').forEach(x => x.onclick = () => { hypeCat = x.dataset.gc; draw(); });
@@ -1126,7 +1271,22 @@ function pickHype(pr, tab, b) {
   }
   applyPreset(tab, b, pr); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓');
 }
+function openPosterEd(tab, b) {
+  const F = (LAYF[b.lay] || LAYF.hero).concat(['motto', 'brand', 'sign']), dflt = {motto: '💪 يلا يا تيم.. إحنا قدها! 👓', brand: 'THE OPTICAL CLUB', sign: 'Ihab', unit: 'ريال • SAR'};
+  let h = `<button class="btn" data-a="hype" style="width:100%;margin-bottom:10px;padding:9px;background:linear-gradient(135deg,#ff512f,#f09819);color:#fff;border:none">غيّر التصميم — حماس التارجت 🔥 (${HYPE.length} تصميم)</button>`;
+  h += F.map(k => k === 'prow' ? `<div class="fld"><label>${PLBL[k]}</label><textarea dir="auto" rows="5" data-pk="${k}">${esc(b[k] || '')}</textarea></div>` : `<div class="fld"><label>${PLBL[k]}</label><input type="text" dir="auto" data-pk="${k}" value="${esc(b[k] ?? dflt[k] ?? '')}" ${k === 'num' || k === 'pct' ? 'inputmode="decimal"' : ''}></div>`).join('');
+  h += `<div class="grp"><h4>استخدمه كقالب</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn dan" data-a="unp">رجّعه استيكر عادي 🧹</button></div></div>`;
+  const body = openSheet(`بوستر مربع ${sel.b + 1}`, h);
+  body.oninput = e => { const k = e.target.dataset.pk; if (!k) return; b[k] = e.target.value; changed(); };
+  body.onclick = e => { const btn = e.target.closest('[data-a]'); if (!btn) return; const a = btn.dataset.a, clone = () => JSON.parse(JSON.stringify(b));
+    if (a === 'hype') openHype(tab, b);
+    if (a === 'cpNext') { const n = sel.b + 1; if (n >= tab.blocks.length) return toast('ده آخر مربع في الصفحة'); tab.blocks[n] = clone(); sel.b = n; changed(); openEditor(); toast('اتنسخ ✓'); }
+    if (a === 'cpEmpty') { let n = 0; tab.blocks.forEach((x, i) => { if (i !== sel.b && blkEmpty2(x)) { tab.blocks[i] = clone(); n++; } }); changed(); toast(n ? `اتكرر في ${n} مربع ✓` : 'مفيش مربعات فاضية'); }
+    if (a === 'unp') { PKEYS.forEach(k => delete b[k]); b.kind = 'label'; b.hdr = 'gray'; b.gray = true; b.body = ''; changed(); openEditor(); }
+  };
+}
 function openEditor2(tab, b) {
+  if (b.kind === 'poster') return openPosterEd(tab, b);
   const kind = b.kind, hd = hdrOf(b);
   let h = `<button class="btn pri" data-a="gal" style="width:100%;margin-bottom:12px;padding:9px">قوالب جاهزة 🎨 (${PRESETS.length} قالب)</button>` + kindChips(b);
   h += `<div class="fld"><label>شكل العنوان</label><div class="kchips">${[['gray', 'رمادي'], ['white', 'أبيض'], ['black', 'أسود'], ['none', 'من غير عنوان']].map(([k, n]) => `<button class="kchip ${hd === k ? 'on' : ''}" data-hdr="${k}">${n}</button>`).join('')}</div></div>`;
@@ -1173,7 +1333,7 @@ function openEditor2(tab, b) {
     if (a === 'addRow2') { b.items.push({t: tab.colT.map(() => '')}); changed(); openEditor(); }
     if (a === 'delRow2') { if (b.items.length > 1) { b.items.pop(); changed(); openEditor(); } }
     if (a === 'cpNext') { const n = sel.b + 1; if (n >= tab.blocks.length) return toast('ده آخر مربع في الصفحة'); tab.blocks[n] = clone(); sel.b = n; changed(); openEditor(); toast('اتنسخ ✓ — عدّل النص'); }
-    if (a === 'cpEmpty') { let n = 0; tab.blocks.forEach((x, i) => { if (i !== sel.b && !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0])))) { tab.blocks[i] = clone(); n++; } }); changed(); toast(n ? `اتكرر في ${n} مربع ✓` : 'مفيش مربعات فاضية'); }
+    if (a === 'cpEmpty') { let n = 0; tab.blocks.forEach((x, i) => { if (i !== sel.b && !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.kind === 'poster' || x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0])))) { tab.blocks[i] = clone(); n++; } }); changed(); toast(n ? `اتكرر في ${n} مربع ✓` : 'مفيش مربعات فاضية'); }
     if (a === 'hide') { b.hidden = true; changed(); closeSheet(); }
     if (a === 'clear2') { b.head[0] = ''; b.body = ''; b.items.forEach(it => { it.t = it.t.map(() => ''); delete it.img; delete it.q; }); changed(); openEditor(); }
   };
