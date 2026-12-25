@@ -85,12 +85,12 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .blk td{border:1.2px solid #000;padding:0;text-align:center;vertical-align:middle;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1}
 .blk tr.hd td{border-bottom:2px solid #000}
 .blk.sel,.blk2.sel{outline:3px solid #14b8a6;outline-offset:3px}
-.blk2{direction:ltr;position:absolute;border:2px solid #000;background:#fff;cursor:pointer;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#000;overflow:hidden}
-.blk2 .h2{display:flex;align-items:center;justify-content:center;border-bottom:2px solid #000;line-height:1;white-space:nowrap;overflow:hidden}
+.blk2{direction:ltr;position:absolute;border:2px solid var(--bc,#000);background:#fff;cursor:pointer;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#000;overflow:hidden}
+.blk2 .h2{display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--bc,#000);line-height:1;white-space:nowrap;overflow:hidden}
 .blk2 .h2.k{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.blk2 .ft{display:flex;border-top:1.2px solid #000;font-family:Arial,Helvetica,sans-serif;font-size:11px}
+.blk2 .ft{display:flex;border-top:1.2px solid var(--bc,#000);font-family:Arial,Helvetica,sans-serif;font-size:11px}
 .blk2 .ft>div{flex:1;display:flex;align-items:center;padding:0 5px}
-.blk2 .ft>div+div{border-left:1.2px solid #000}
+.blk2 .ft>div+div{border-left:1.2px solid var(--bc,#000)}
 .fsel{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:16px}
 .tog{border:1px solid var(--line);background:#fff;border-radius:9px;min-width:40px;padding:6px 10px;font-size:15px}
 .tog.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -102,15 +102,16 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .pcard b{font-size:12.5px}
 .blk2 .h2.g{background:#cfcfcf;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .blk2 .bd{position:absolute;left:0;right:0;bottom:0;display:flex}
-.blk2 .cc{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;white-space:pre}
+.blk2 .cc{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;white-space:pre;unicode-bidi:plaintext;position:relative}
+.blk2 .ft>div,.blk2 .lst>div{unicode-bidi:plaintext}
 .blk2 .col{display:flex;flex-direction:column}
-.blk2 .col>div{flex:1;border-bottom:1.2px solid #000}
+.blk2 .col>div{flex:1;border-bottom:1.2px solid var(--bc,#000)}
 .blk2 .col>div:last-child{border-bottom:none}
 .blk2 .lst>div{display:flex;align-items:center;justify-content:center;border-bottom:.8px solid #9a9a9a;white-space:nowrap}
 .blk2 .lst>div:last-child{border-bottom:none}
-.blk2 .two>div{display:flex;flex:1;border-bottom:1.2px solid #000}
+.blk2 .two>div{display:flex;flex:1;border-bottom:1.2px solid var(--bc,#000)}
 .blk2 .two>div:last-child{border-bottom:none}
-.blk2 .two .tx{display:flex;align-items:center;justify-content:center;border-right:1.2px solid #000;white-space:nowrap}
+.blk2 .two .tx{display:flex;align-items:center;justify-content:center;border-right:1.2px solid var(--bc,#000);white-space:nowrap}
 .blk2 .two .im{flex:1;display:flex;align-items:center;justify-content:center}
 .blk2 .ph2{opacity:.3;font-family:Cairo;font-weight:600;font-size:12px}
 .kchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -125,6 +126,13 @@ body.hideqb .qb{display:none}
 .mbox.wide{max-width:min(1040px,94vw);width:min(1040px,94vw);height:min(760px,86vh);max-height:86vh}
 .mbox.wide .pgal{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.tb.hype{background:linear-gradient(135deg,#ff512f,#f09819);border-color:#ea580c;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.blk2.clr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.blk2 .emo{position:absolute;right:-4%;bottom:-6%;opacity:.2;line-height:1;pointer-events:none;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.blk2 .gbar{display:flex;flex-direction:row-reverse;gap:2px;padding:2px 4px}
+.blk2 .gbar>div{flex:1;border:1.2px solid var(--bc,#000);background:rgba(255,255,255,.92);border-radius:2px;display:flex;align-items:flex-end;justify-content:center;font:700 7px Arial;color:#555;padding-bottom:1px}
+.hcard .pv{border-radius:6px}
+.colrow{display:flex;flex-wrap:wrap;gap:8px}.colrow label{display:flex;flex-direction:column;align-items:center;font-size:11px;gap:2px}.colrow input[type=color]{width:44px;height:32px;border:1px solid var(--line);border-radius:8px;padding:1px;background:#fff}
 .mt.misc{border-style:solid;background:linear-gradient(135deg,#fff7ed,#fff)}
 .mt.misc.on{background:var(--ink)}
 .blk tr.rsel td{background:#ccfbf1}
@@ -218,6 +226,7 @@ table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-s
     <div class="tools">
       <button class="tb pri" id="bPdf">طباعة 🖨️</button>
       <button class="tb gal" id="bGal">قوالب جاهزة 🎨</button>
+      <button class="tb hype" id="bHype">حماس التارجت 🔥</button>
       <label class="tb chk"><input type="checkbox" id="hideQb"> إخفاء أزرار 🎨 الصغيرة</label>
       <button class="tb" id="bSort">ترتيب وفلترة ↕️</button>
       <button class="tb" id="bNew">موديل وصل جديد ➕</button>
@@ -364,7 +373,7 @@ function pageHTML(tab, live) {
 }
 const COL_ORDER = ['30S', 'BLC', 'OC'], GEN_ORDER = ['UNISEX', 'MEN', 'WOMEN'];
 const MISC = 'منوعات';
-const KINDS = [['grid', 'ستوك (موديل + QR + صورة)'], ['label', 'عنوان + نص كبير'], ['numsub', 'رقم كبير + وصف'], ['split2', 'نصين جنب بعض'], ['stack2', 'نصين فوق بعض'], ['quad', '4 خانات'], ['side', 'نص + عمود جانبي'], ['foot', 'نص + تاريخ وتوقيع'], ['list', 'قائمة موديلات'], ['cols2', 'قائمة عمودين'], ['check', 'قائمة مهام ☐'], ['table3', 'جدول 3 أعمدة'], ['two', 'موديل + صورة'], ['qrlist', 'موديل + QR']];
+const KINDS = [['grid', 'ستوك (موديل + QR + صورة)'], ['label', 'عنوان + نص كبير'], ['numsub', 'رقم كبير + وصف'], ['split2', 'نصين جنب بعض'], ['stack2', 'نصين فوق بعض'], ['quad', '4 خانات'], ['side', 'نص + عمود جانبي'], ['foot', 'نص + تاريخ وتوقيع'], ['list', 'قائمة موديلات'], ['cols2', 'قائمة عمودين'], ['check', 'قائمة مهام ☐'], ['table3', 'جدول 3 أعمدة'], ['two', 'موديل + صورة'], ['qrlist', 'موديل + QR'], ['goal', 'عدّاد تارجت 🎯']];
 const isGrid = b => !b.kind || b.kind === 'grid';
 let _mc;
 const FONTS = [['arial', 'Arial (الأساسي)', 'Arial, Helvetica, sans-serif', 'helvetica'], ['cairo', 'Cairo — كايرو', '"Cairo", sans-serif', 'helvetica'], ['tajawal', 'Tajawal — تجول', '"Tajawal", sans-serif', 'helvetica'], ['changa', 'Changa — شانجا', '"Changa", sans-serif', 'helvetica'], ['lalezar', 'Lalezar — لاله‌زار (عريض)', '"Lalezar", cursive', 'helvetica'], ['oswald', 'Oswald (طويل)', '"Oswald", sans-serif', 'helvetica'], ['bebas', 'Bebas Neue (عناوين)', '"Bebas Neue", sans-serif', 'helvetica'], ['montserrat', 'Montserrat (عصري)', '"Montserrat", sans-serif', 'helvetica'], ['slab', 'Roboto Slab (كلاسيك)', '"Roboto Slab", serif', 'times'], ['marker', 'Permanent Marker (خط إيد)', '"Permanent Marker", cursive', 'helvetica'], ['mono', 'Courier Prime (آلة كاتبة)', '"Courier Prime", monospace', 'courier']];
@@ -386,43 +395,54 @@ function miscTab() {
   ensureBlocks(t); t.blocks.forEach(b => { if (!b.kind) { b.kind = 'label'; b.gray = true; b.body = ''; } });
   return t;
 }
+const AR = /[\u0600-\u06FF]/;
+const quadArr = b => { const a = bodyLines(b).concat(['', '', '', '']).slice(0, 4); return AR.test(b.body) ? [a[1], a[0], a[3], a[2]] : a; };
+const splitArr = (b, hz) => { const a1 = bodyLines(b), a2 = String(b.body2 || '').split('\n'); return hz && AR.test(b.body + b.body2) ? [a2, a1] : [a1, a2]; };
+function clrCss(b) { let c = ''; if (b.bg) { const g = String(b.bg).split(','); c += `background:${g.length > 1 ? `linear-gradient(135deg,${g[0]},${g[1]})` : g[0]};`; } if (b.tc) c += `color:${b.tc};`; if (b.bc) c += `--bc:${b.bc};border-color:${b.bc};`; return c; }
+function ftHTML(b, FH) { const a = [b.f1 ?? (b.kind === 'goal' ? 'التارجت:' : 'Date:'), b.f2 ?? (b.kind === 'goal' ? 'المحقق:' : 'By:')]; if (AR.test(a[0] + a[1])) a.reverse(); return `<div class="ft" style="height:${px(FH)};${AR.test(a[0] + a[1]) ? 'font-family:Cairo,Arial;font-weight:800;font-size:12px' : ''}">${a.map(x => `<div dir="auto">${esc(x)}</div>`).join('')}</div>`; }
+const goalGeo = (b, bh) => { const FH = Math.min(11, bh * 0.16), BH = Math.min(11, bh * 0.16), top = bh - FH - BH, t2 = String(b.body2 || '').trim() ? top * 0.24 : 0; return {FH, BH, t1: top - t2, t2}; };
+const rgbOf = h => { h = String(h || '').split(',')[0].trim().replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return h.length !== 6 || isNaN(n) ? null : [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const longest = arr => arr.reduce((a, c) => String(c).length > String(a).length ? c : a, '');
 function blk2HTML(tab, b, bx, i, live, isSel) {
   const hd = hdrOf(b), H = hd === 'none' ? 0 : tab.headH, bh = bx.h - H, w = bx.w, head = String(b.head[0] || ''), f = fspec(b), hf = hspec(b), fc = cssOf(f), sz = p => `font-size:${(p * PT).toFixed(1)}px;${fc}`;
-  let s = `<div class="blk2 ${isSel ? 'sel' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(w)};height:${px(bx.h)}">`;
-  if (H) { const hp = fitPt([head], w - 4, H - 1, tab.headFs, hf); s += `<div class="h2 ${hd === 'gray' ? 'g' : ''} ${hd === 'black' ? 'k' : ''}" style="height:${px(H)};font-size:${(hp * PT).toFixed(1)}px;${cssOf(hf)}">${esc(head)}</div>`; }
+  let s = `<div class="blk2 ${isSel ? 'sel' : ''} ${b.bg || b.hc ? 'clr' : ''}" data-b="${i}" style="left:${px(bx.x)};top:${px(bx.y)};width:${px(w)};height:${px(bx.h)};${clrCss(b)}">`;
+  if (b.emo) s += `<div class="emo" style="font-size:${(Math.min(w, bh) * 0.62 * K).toFixed(0)}px">${esc(b.emo)}</div>`;
+  if (H) { const hp = fitPt([head], w - 4, H - 1, tab.headFs, hf); s += `<div class="h2 ${hd === 'gray' ? 'g' : ''} ${hd === 'black' ? 'k' : ''}" style="height:${px(H)};font-size:${(hp * PT).toFixed(1)}px;${cssOf(hf)};${b.hc ? `background:${b.hc};color:${b.htc || '#fff'};` : ''}unicode-bidi:plaintext">${esc(head)}</div>`; }
   s += `<div class="bd" style="top:${px(H)}">`;
   const ph = live ? '<span class="ph2">اكتب النص</span>' : '';
   if (b.kind === 'label' || b.kind === 'side' || b.kind === 'foot') {
     const lw = b.kind === 'side' ? w * 0.7 : w, FH = b.kind === 'foot' ? Math.min(10, bh * 0.2) : 0, ln = bodyLines(b), fp = fitPt(ln, lw - 5, bh - FH - 4, b.fs || 26, f);
     s += `<div style="width:${px(lw)};display:flex;flex-direction:column"><div class="cc" style="flex:1;${sz(fp)}">${ln.map(esc).join('\n') || ph}</div>`;
-    if (FH) s += `<div class="ft" style="height:${px(FH)}"><div>${esc(b.f1 ?? 'Date:')}</div><div>${esc(b.f2 ?? 'By:')}</div></div>`;
+    if (FH) s += ftHTML(b, FH);
     s += '</div>';
-    if (b.kind === 'side') s += `<div class="col" style="flex:1;border-left:1.2px solid #000">${b.items.map(() => '<div></div>').join('')}</div>`;
+    if (b.kind === 'side') s += `<div class="col" style="flex:1;border-left:1.2px solid var(--bc,#000)">${b.items.map(() => '<div></div>').join('')}</div>`;
   } else if (b.kind === 'split2' || b.kind === 'stack2') {
-    const hz = b.kind === 'split2', a1 = bodyLines(b), a2 = String(b.body2 || '').split('\n'), cw = hz ? w / 2 : w, ch = hz ? bh : bh / 2;
+    const hz = b.kind === 'split2', [a1, a2] = splitArr(b, hz), cw = hz ? w / 2 : w, ch = hz ? bh : bh / 2;
     const p1 = Math.min(fitPt(a1, cw - 4, ch - 3, b.fs || 26, f), fitPt(a2, cw - 4, ch - 3, b.fs || 26, f)), p2 = p1;
-    s += `<div style="flex:1;display:flex;flex-direction:${hz ? 'row' : 'column'}"><div class="cc" style="flex:1;${sz(p1)}">${a1.map(esc).join('\n') || ph}</div><div style="${hz ? 'width' : 'height'}:1.2px;background:#000"></div><div class="cc" style="flex:1;${sz(p2)}">${a2.map(esc).join('\n')}</div></div>`;
+    s += `<div style="flex:1;display:flex;flex-direction:${hz ? 'row' : 'column'}"><div class="cc" style="flex:1;${sz(p1)}">${a1.map(esc).join('\n') || ph}</div><div style="${hz ? 'width' : 'height'}:1.2px;background:var(--bc,#000)"></div><div class="cc" style="flex:1;${sz(p2)}">${a2.map(esc).join('\n')}</div></div>`;
   } else if (b.kind === 'quad') {
-    const a = bodyLines(b).concat(['', '', '', '']).slice(0, 4), p1 = fitPt([longest(a)], w / 2 - 4, bh / 2 - 3, b.fs || 30, f);
-    const cell = (t, bl, bt) => `<div class="cc" style="flex:1;${bl ? 'border-left:1.2px solid #000;' : ''}${sz(p1)}">${esc(t)}</div>`;
-    s += `<div style="flex:1;display:flex;flex-direction:column"><div style="flex:1;display:flex">${cell(a[0])}${cell(a[1], 1)}</div><div style="flex:1;display:flex;border-top:1.2px solid #000">${cell(a[2])}${cell(a[3], 1)}</div></div>`;
+    const a = quadArr(b), p1 = fitPt([longest(a)], w / 2 - 4, bh / 2 - 3, b.fs || 30, f);
+    const cell = (t, bl, bt) => `<div class="cc" style="flex:1;${bl ? 'border-left:1.2px solid var(--bc,#000);' : ''}${sz(p1)}">${esc(t)}</div>`;
+    s += `<div style="flex:1;display:flex;flex-direction:column"><div style="flex:1;display:flex">${cell(a[0])}${cell(a[1], 1)}</div><div style="flex:1;display:flex;border-top:1.2px solid var(--bc,#000)">${cell(a[2])}${cell(a[3], 1)}</div></div>`;
   } else if (b.kind === 'numsub') {
     const a1 = bodyLines(b), a2 = String(b.body2 || ''), p1 = fitPt(a1, w - 6, bh * 0.68, b.fs || 90, f), p2 = fitPt([a2], w - 6, bh * 0.22, 18, f);
     s += `<div style="flex:1;display:flex;flex-direction:column"><div class="cc" style="flex:7;${sz(p1)}">${a1.map(esc).join('\n') || ph}</div><div class="cc" style="flex:3;${sz(p2)};align-items:flex-start">${esc(a2)}</div></div>`;
+  } else if (b.kind === 'goal') {
+    const G = goalGeo(b, bh), a1 = bodyLines(b), a2 = String(b.body2 || ''), p1 = fitPt(a1, w - 6, G.t1 - 3, b.fs || 44, f), p2 = fitPt([a2], w - 6, G.t2 - 1, 16, f);
+    s += `<div style="flex:1;display:flex;flex-direction:column"><div class="cc" style="height:${px(G.t1)};${sz(p1)}">${a1.map(esc).join('\n') || ph}</div>${G.t2 ? `<div class="cc" style="height:${px(G.t2)};${sz(p2)}">${esc(a2)}</div>` : ''}<div class="gbar" style="height:${px(G.BH)}">${Array.from({length: 10}, (_, k) => `<div>${(k + 1) * 10}</div>`).join('')}</div>${ftHTML(b, G.FH)}</div>`;
   } else if (b.kind === 'check') {
-    const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n, fp = fitPt([longest(ln)], w - 12, rh - 1, b.fs || 13, f), bx2 = Math.min(4, rh * 0.55);
-    s += `<div class="lst col" style="flex:1">${(ln.length ? ln : ['']).map(l => `<div style="justify-content:flex-start;padding-left:${px(2.5)};gap:${px(2)};${sz(fp)}"><span style="width:${px(bx2)};height:${px(bx2)};border:1.3px solid #000;flex:none"></span>${esc(l)}</div>`).join('')}</div>`;
+    const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n, fp = fitPt([longest(ln)], w - 12, rh - 1, b.fs || 13, f), bx2 = Math.min(4, rh * 0.55), rtl = AR.test(b.body);
+    s += `<div class="lst col" style="flex:1">${(ln.length ? ln : ['']).map(l => `<div style="justify-content:flex-start;${rtl ? `flex-direction:row-reverse;padding-right:${px(2.5)}` : `padding-left:${px(2.5)}`};gap:${px(2)};${sz(fp)}"><span style="width:${px(bx2)};height:${px(bx2)};border:1.3px solid var(--bc,#000);background:rgba(255,255,255,.9);flex:none"></span>${esc(l)}</div>`).join('')}</div>`;
   } else if (b.kind === 'table3') {
     const cols = String(b.cols || 'MODEL | QTY | NOTE').split('|').map(x => x.trim()), rows = bodyLines(b).filter(Boolean), n = Math.max(rows.length, b.rowsN || 4), rh = (bh - 6) / n, CW = [0.46, 0.2, 0.34];
     const fp = fitPt([longest(rows.map(r => r.split('|')[0] || ''))], w * 0.46 - 3, rh - 1, b.fs || 12, f);
-    const tr = (cells, hdr) => `<div style="display:flex;height:${px(hdr ? 6 : rh)};${hdr ? 'background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9px;font-family:Arial;font-weight:700;' : sz(fp)};border-bottom:${hdr ? '1.2px solid #000' : '.8px solid #9a9a9a'}">${CW.map((c, k) => `<div class="cc" style="width:${c * 100}%;${k ? 'border-left:1px solid #000;' : ''}">${esc(cells[k] || '')}</div>`).join('')}</div>`;
+    const tr = (cells, hdr) => `<div style="display:flex;height:${px(hdr ? 6 : rh)};${hdr ? 'background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9px;font-family:Arial;font-weight:700;' : sz(fp)};border-bottom:${hdr ? '1.2px solid var(--bc,#000)' : '.8px solid #9a9a9a'}">${CW.map((c, k) => `<div class="cc" style="width:${c * 100}%;${k ? 'border-left:1px solid #000;' : ''}">${esc(cells[k] || '')}</div>`).join('')}</div>`;
     s += `<div style="flex:1;display:flex;flex-direction:column">${tr(cols, 1)}${Array.from({length: n}, (_, k) => tr((rows[k] || '').split('|').map(x => x.trim()))).join('')}</div>`;
   } else if (b.kind === 'list' || b.kind === 'cols2') {
     const ln = bodyLines(b).filter(Boolean), two = b.kind === 'cols2', n = Math.max(1, two ? Math.ceil(ln.length / 2) : ln.length), rh = bh / n, cw = two ? w / 2 : w;
     const fp = fitPt([longest(ln)], cw - 4, rh - 1, b.fs || 14, f);
     const col = arr => `<div class="lst col" style="flex:1">${Array.from({length: n}, (_, k) => `<div style="${sz(fp)}">${esc(arr[k] || '')}</div>`).join('')}</div>`;
-    s += two ? col(ln.slice(0, n)) + '<div style="width:1.2px;background:#000"></div>' + col(ln.slice(n)) : col(ln.length ? ln : ['']);
+    s += two ? col(ln.slice(0, n)) + '<div style="width:1.2px;background:var(--bc,#000)"></div>' + col(ln.slice(n)) : col(ln.length ? ln : ['']);
   } else if (b.kind === 'two' || b.kind === 'qrlist') {
     const tw = w * (b.kind === 'qrlist' ? 0.6 : 0.62), rh = bh / b.items.length, p = tab.pad;
     const fp = fitPt([longest(b.items.map(it => it.t[0] || ''))], tw - 4, rh - 2, b.fs || 15, f);
@@ -433,44 +453,54 @@ function blk2HTML(tab, b, bx, i, live, isSel) {
 function qrTwo(it) { if (it.q) return it.q; const m = String(it.t[0] || '').trim(); if (!m) return ''; const d = m.match(/(\d+)\s*$/); return (d && S.skus && (S.skus[String(parseInt(d[1], 10))] || S.skus[m])) || ''; }
 function drawBlk2(doc, tab, b, bx) {
   const {x, y, w, h} = bx, hd = hdrOf(b), H = hd === 'none' ? 0 : tab.headH, by = y + H, bh = h - H, head = String(b.head[0] || ''), f = fspec(b), hf = hspec(b);
+  const BC = rgbOf(b.bc) || [0, 0, 0], TC = rgbOf(b.tc) || [0, 0, 0], HT = rgbOf(b.htc) || [255, 255, 255], BG = rgbOf(b.bg), HC = rgbOf(b.hc);
+  if (BG) { doc.setFillColor(...BG); doc.rect(x, y, w, h, 'F'); }
   const setF = (ff, pt) => { doc.setFont(ff.pdf, ff.it ? (ff.fw >= 600 ? 'bolditalic' : 'italic') : (ff.fw >= 600 ? 'bold' : 'normal')); doc.setFontSize(pt); };
-  const lines = (arr, cx, cy, pt, ff, white) => { setF(ff, pt); doc.setTextColor(white ? 255 : 0); const lh = pt * 0.3528 * 1.15, top = cy - (arr.length - 1) * lh / 2; arr.forEach((l, k) => { if (!l) return; l = ff.up ? String(l).toUpperCase() : String(l); doc.text(l, cx, top + k * lh, {align: 'center', baseline: 'middle'}); if (ff.ul) { const tw = doc.getTextWidth(l); doc.setLineWidth(pt * 0.02); doc.setDrawColor(white ? 255 : 0); doc.line(cx - tw / 2, top + k * lh + pt * 0.17, cx + tw / 2, top + k * lh + pt * 0.17); } }); doc.setTextColor(0); doc.setDrawColor(0); };
-  if (H) { if (hd === 'gray') { doc.setFillColor(207); doc.rect(x, y, w, H, 'F'); } if (hd === 'black') { doc.setFillColor(0); doc.rect(x, y, w, H, 'F'); } if (head) lines([head], x + w / 2, y + H / 2, fitPt([head], w - 4, H - 1, tab.headFs, hf), hf, hd === 'black'); }
-  doc.setDrawColor(0); doc.setLineWidth(0.3);
+  const lines = (arr, cx, cy, pt, ff, white) => { setF(ff, pt); doc.setTextColor(...(white ? HT : TC)); const lh = pt * 0.3528 * 1.15, top = cy - (arr.length - 1) * lh / 2; arr.forEach((l, k) => { if (!l) return; l = ff.up ? String(l).toUpperCase() : String(l); doc.text(l, cx, top + k * lh, {align: 'center', baseline: 'middle'}); if (ff.ul) { const tw = doc.getTextWidth(l); doc.setLineWidth(pt * 0.02); doc.setDrawColor(...(white ? HT : TC)); doc.line(cx - tw / 2, top + k * lh + pt * 0.17, cx + tw / 2, top + k * lh + pt * 0.17); } }); doc.setTextColor(...TC); doc.setDrawColor(...BC); };
+  if (H && HC) { doc.setFillColor(...HC); doc.rect(x, y, w, H, 'F'); if (head) lines([head], x + w / 2, y + H / 2, fitPt([head], w - 4, H - 1, tab.headFs, hf), hf, true); }
+  else if (H) { if (hd === 'gray') { doc.setFillColor(207); doc.rect(x, y, w, H, 'F'); } if (hd === 'black') { doc.setFillColor(0); doc.rect(x, y, w, H, 'F'); } if (head) lines([head], x + w / 2, y + H / 2, fitPt([head], w - 4, H - 1, tab.headFs, hf), hf, hd === 'black'); }
+  doc.setDrawColor(...BC); doc.setLineWidth(0.3);
   if (b.kind === 'label' || b.kind === 'side' || b.kind === 'foot') {
     const lw = b.kind === 'side' ? w * 0.7 : w, FH = b.kind === 'foot' ? Math.min(10, bh * 0.2) : 0, ln = bodyLines(b);
     lines(ln, x + lw / 2, by + (bh - FH) / 2, fitPt(ln, lw - 5, bh - FH - 4, b.fs || 26, f), f);
     if (FH) { const fy = y + h - FH; doc.line(x, fy, x + w, fy); doc.line(x + w / 2, fy, x + w / 2, y + h); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.text(String(b.f1 ?? 'Date:'), x + 1.5, fy + FH / 2, {baseline: 'middle'}); doc.text(String(b.f2 ?? 'By:'), x + w / 2 + 1.5, fy + FH / 2, {baseline: 'middle'}); }
     if (b.kind === 'side') { doc.line(x + lw, by, x + lw, y + h); const n = b.items.length; for (let r = 1; r < n; r++) doc.line(x + lw, by + r * bh / n, x + w, by + r * bh / n); }
   } else if (b.kind === 'split2' || b.kind === 'stack2') {
-    const hz = b.kind === 'split2', a1 = bodyLines(b), a2 = String(b.body2 || '').split('\n'), cw = hz ? w / 2 : w, ch = hz ? bh : bh / 2;
+    const hz = b.kind === 'split2', [a1, a2] = splitArr(b, hz), cw = hz ? w / 2 : w, ch = hz ? bh : bh / 2;
     const pq = Math.min(fitPt(a1, cw - 4, ch - 3, b.fs || 26, f), fitPt(a2, cw - 4, ch - 3, b.fs || 26, f));
     lines(a1, x + cw / 2, by + ch / 2, pq, f);
     lines(a2, hz ? x + cw + cw / 2 : x + w / 2, hz ? by + ch / 2 : by + ch + ch / 2, pq, f);
     if (hz) doc.line(x + cw, by, x + cw, y + h); else doc.line(x, by + ch, x + w, by + ch);
   } else if (b.kind === 'quad') {
-    const a = bodyLines(b).concat(['', '', '', '']).slice(0, 4), p1 = fitPt([longest(a)], w / 2 - 4, bh / 2 - 3, b.fs || 30, f);
+    const a = quadArr(b), p1 = fitPt([longest(a)], w / 2 - 4, bh / 2 - 3, b.fs || 30, f);
     a.forEach((t, k) => lines([t], x + (k % 2 ? 3 : 1) * w / 4, by + (k < 2 ? 1 : 3) * bh / 4, p1, f));
     doc.line(x + w / 2, by, x + w / 2, y + h); doc.line(x, by + bh / 2, x + w, by + bh / 2);
   } else if (b.kind === 'numsub') {
     const a1 = bodyLines(b), a2 = String(b.body2 || '');
     lines(a1, x + w / 2, by + bh * 0.36, fitPt(a1, w - 6, bh * 0.68, b.fs || 90, f), f);
     if (a2) lines([a2], x + w / 2, by + bh * 0.8, fitPt([a2], w - 6, bh * 0.22, 18, f), f);
+  } else if (b.kind === 'goal') {
+    const G = goalGeo(b, bh), a1 = bodyLines(b), a2 = String(b.body2 || '');
+    lines(a1, x + w / 2, by + G.t1 / 2, fitPt(a1, w - 6, G.t1 - 3, b.fs || 44, f), f);
+    if (G.t2) lines([a2], x + w / 2, by + G.t1 + G.t2 / 2, fitPt([a2], w - 6, G.t2 - 1, 16, f), f);
+    const gy = by + G.t1 + G.t2 + 0.6, cw = (w - 8 - 9 * 0.6) / 10; doc.setLineWidth(0.3); doc.setFillColor(255, 255, 255);
+    for (let k = 0; k < 10; k++) { const cx = x + w - 4 - (k + 1) * cw - k * 0.6; doc.setFillColor(255, 255, 255); doc.rect(cx, gy, cw, G.BH - 1.2, 'FD'); doc.setFont('helvetica', 'bold'); doc.setFontSize(5.5); doc.setTextColor(90); doc.text(String((k + 1) * 10), cx + cw / 2, gy + G.BH - 2, {align: 'center'}); }
+    doc.setTextColor(...TC); const fy = y + h - G.FH; doc.line(x, fy, x + w, fy); doc.line(x + w / 2, fy, x + w / 2, y + h);
   } else if (b.kind === 'check') {
     const ln = bodyLines(b).filter(Boolean), n = Math.max(1, ln.length), rh = bh / n, fp = fitPt([longest(ln)], w - 12, rh - 1, b.fs || 13, f), bs = Math.min(4, rh * 0.55);
-    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh); doc.setDrawColor(0); doc.setLineWidth(0.35);
+    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh); doc.setDrawColor(...BC); doc.setLineWidth(0.35);
     ln.forEach((l, r) => { const cy = by + r * rh + rh / 2; doc.rect(x + 2.5, cy - bs / 2, bs, bs); setF(f, fp); doc.text(f.up ? l.toUpperCase() : l, x + 2.5 + bs + 2, cy, {baseline: 'middle'}); });
   } else if (b.kind === 'table3') {
     const cols = String(b.cols || 'MODEL | QTY | NOTE').split('|').map(t => t.trim()), rows = bodyLines(b).filter(Boolean), n = Math.max(rows.length, b.rowsN || 4), rh = (bh - 6) / n, CW = [0.46, 0.2, 0.34];
     const fp = fitPt([longest(rows.map(r => r.split('|')[0] || ''))], w * 0.46 - 3, rh - 1, b.fs || 12, f);
     doc.setFillColor(238); doc.rect(x, by, w, 6, 'F'); doc.setLineWidth(0.3); doc.line(x, by + 6, x + w, by + 6);
     let cx = x; CW.forEach((c, k) => { if (k) doc.line(cx, by, cx, y + h); lines([cols[k] || ''], cx + c * w / 2, by + 3, 7, HEADF); cx += c * w; });
-    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + 6 + r * rh, x + w, by + 6 + r * rh); doc.setDrawColor(0);
+    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + 6 + r * rh, x + w, by + 6 + r * rh); doc.setDrawColor(...BC);
     rows.forEach((row, r) => { const cells = row.split('|').map(t => t.trim()); let xx = x; CW.forEach((c, k) => { if (cells[k]) lines([cells[k]], xx + c * w / 2, by + 6 + r * rh + rh / 2, fp, f); xx += c * w; }); });
   } else if (b.kind === 'list' || b.kind === 'cols2') {
     const ln = bodyLines(b).filter(Boolean), two = b.kind === 'cols2', n = Math.max(1, two ? Math.ceil(ln.length / 2) : ln.length), rh = bh / n, cw = two ? w / 2 : w;
     const fp = fitPt([longest(ln)], cw - 4, rh - 1, b.fs || 14, f);
-    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh); doc.setDrawColor(0);
+    doc.setDrawColor(150); doc.setLineWidth(0.2); for (let r = 1; r < n; r++) doc.line(x, by + r * rh, x + w, by + r * rh); doc.setDrawColor(...BC);
     if (two) { doc.setLineWidth(0.3); doc.line(x + cw, by, x + cw, y + h); }
     ln.forEach((l, k) => { const c = two && k >= n ? 1 : 0, r = two && k >= n ? k - n : k; lines([l], x + c * cw + cw / 2, by + r * rh + rh / 2, fp, f); });
   } else if (b.kind === 'two' || b.kind === 'qrlist') {
@@ -483,7 +513,7 @@ function drawBlk2(doc, tab, b, bx) {
       else { const m = qrMods(qrTwo(it)); if (m) { const sq = Math.max(4, Math.min(w - tw, rh) - 2 * p), u = sq / m.n, qx = x + tw + (w - tw - sq) / 2, qy = by + r * rh + (rh - sq) / 2; doc.setFillColor(0); m.g.forEach((row, rr) => { let cc = 0; while (cc < m.n) { if (row[cc]) { let e = cc; while (e < m.n && row[e]) e++; doc.rect(qx + cc * u, qy + rr * u, (e - cc) * u + 0.01, u + 0.01, 'F'); cc = e; } else cc++; } }); } }
     });
   }
-  doc.setLineWidth(0.5); doc.setDrawColor(0); if (H) doc.line(x, by, x + w, by); doc.rect(x, y, w, h);
+  doc.setLineWidth(0.5); doc.setDrawColor(...BC); if (H) doc.line(x, by, x + w, by); doc.rect(x, y, w, h);
 }
 const COL_NAME = {'30S': 'ثرتي سن ديز', 'BLC': 'بلاك أوت', 'OC': 'أوبتيكال كلوب'};
 const colName = c => c === MISC ? 'قوالب بوكسات' : (S.colNames && S.colNames[c]) || COL_NAME[c] || '';
@@ -807,6 +837,12 @@ async function deletePage() {
   cur = sib.length ? sib[Math.max(0, k - 1)] : sc.length ? sc[0] : 0;
   sel = null; closeSheetQuiet(); changed(); toast('الصفحة اتحذفت ✓');
 }
+$('#bHype').onclick = () => {
+  const tab = T(); if (!tab.hype) { openHype(null, null); return; }
+  let i = sel ? sel.b : -1; if (i < 0) i = tab.blocks.findIndex(blkEmpty2);
+  if (i < 0) { openHype(null, null); return; }
+  sel = {b: i, r: -1}; render(true); openHype(tab, tab.blocks[i]);
+};
 $('#bGal').onclick = () => {
   const tab = T(); let i = sel ? sel.b : -1;
   if (i < 0) i = tab.blocks.findIndex(x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0]))));
@@ -906,7 +942,7 @@ $('#bulk').addEventListener('input', e => { if (e.target.id === 'bkT') bulkStat(
 $('#wrap').addEventListener('click', e => {
   const g = e.target.closest('.ghost');
   if (g) { const b = T().blocks[+g.dataset.b]; b.hidden = false; changed(); return; }
-  const qb = e.target.closest('.qb'); if (qb) { const i = +qb.dataset.qb; sel = {b: i, r: -1}; render(true); openGallery(T(), T().blocks[i]); return; }
+  const qb = e.target.closest('.qb'); if (qb) { const i = +qb.dataset.qb; sel = {b: i, r: -1}; render(true); if (T().hype) openHype(T(), T().blocks[i]); else openGallery(T(), T().blocks[i]); return; }
   const b2 = e.target.closest('.blk2'); if (b2) { sel = {b: +b2.dataset.b, r: -1}; render(true); openEditor(); return; }
   const tb = e.target.closest('table.blk'); if (!tb) return;
   const tr = e.target.closest('tr');
@@ -973,9 +1009,9 @@ PRESETS.push(
 );
 const PCATS = [['label', 'عناوين بسيطة'], ['big', 'رقم وكلمة كبيرة'], ['split', 'تقسيمات'], ['list', 'قوائم وجداول'], ['ar', 'عربي']];
 function applyPreset(tab, b, pr) {
-  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'f1', 'f2', 'q', 'body2', 'cols'].forEach(k => delete b[k]);
+  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'f1', 'f2', 'q', 'body2', 'cols', 'bg', 'hc', 'htc', 'tc', 'bc', 'emo'].forEach(k => delete b[k]);
   b.kind = pr.kind; b.hdr = pr.hdr || 'gray'; b.gray = b.hdr === 'gray'; b.head = tab.colT.map((_, k) => k === 0 ? pr.head : ''); b.body = pr.body || ''; b.late = false;
-  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'body2', 'cols'].forEach(k => { if (pr[k] != null) b[k] = pr[k]; });
+  ['font', 'fw', 'it', 'ul', 'up', 'hf', 'fs', 'body2', 'cols', 'f1', 'f2', 'bg', 'hc', 'htc', 'tc', 'bc', 'emo'].forEach(k => { if (pr[k] != null) b[k] = pr[k]; });
   const n = pr.rows ? pr.rows.length : 3; b.items = Array.from({length: n}, (_, r) => { const it = {t: tab.colT.map(() => '')}; if (pr.rows) it.t[0] = pr.rows[r]; return it; });
 }
 let galCat = 'all';
@@ -994,16 +1030,128 @@ function openGallery(tab, b) {
   m.querySelectorAll('[data-gc]').forEach(x => x.onclick = () => { galCat = x.dataset.gc; draw(); });
   draw();
 }
+
+/* ---------- حماس التارجت ---------- */
+const PAL = {
+  fire: {bg: '#ff512f,#f09819', hc: '#7a1500', tc: '#ffffff', bc: '#7a1500'},
+  gold: {bg: '#fde68a,#f59e0b', hc: '#78350f', tc: '#451a03', bc: '#78350f'},
+  ocean: {bg: '#38bdf8,#1d4ed8', hc: '#0b2a6b', tc: '#ffffff', bc: '#0b2a6b'},
+  mint: {bg: '#6ee7b7,#059669', hc: '#064e3b', tc: '#ffffff', bc: '#064e3b'},
+  purple: {bg: '#c084fc,#6d28d9', hc: '#2e1065', tc: '#ffffff', bc: '#2e1065'},
+  pink: {bg: '#f9a8d4,#db2777', hc: '#500724', tc: '#ffffff', bc: '#500724'},
+  night: {bg: '#312e81,#0f0c3d', hc: '#facc15', htc: '#1e1b4b', tc: '#fde047', bc: '#facc15'},
+  lime: {bg: '#ecfccb,#a3e635', hc: '#365314', tc: '#1a2e05', bc: '#365314'},
+  sky: {bg: '#f0f9ff,#bae6fd', hc: '#0369a1', tc: '#0c4a6e', bc: '#0369a1'},
+  cream: {bg: '#fffbeb,#fed7aa', hc: '#ea580c', tc: '#7c2d12', bc: '#ea580c'},
+  red: {bg: '#f87171,#b91c1c', hc: '#450a0a', tc: '#ffffff', bc: '#450a0a'},
+  teal: {bg: '#5eead4,#0f766e', hc: '#042f2e', tc: '#ffffff', bc: '#042f2e'},
+  bgold: {bg: '#1f2937,#030712', hc: '#f59e0b', htc: '#111827', tc: '#fbbf24', bc: '#f59e0b'},
+  sunset: {bg: '#f43f5e,#f59e0b', hc: '#4c0519', tc: '#ffffff', bc: '#4c0519'},
+  royal: {bg: '#1e3a8a,#7c3aed', hc: '#fbbf24', htc: '#1e1b4b', tc: '#ffffff', bc: '#fbbf24'}
+};
+const HCATS = [['goal', 'عدّادات التارجت 🎯'], ['num', 'أرقام ونِسَب 📊'], ['cheer', 'جمل حماس 🔥'], ['team', 'الفريق والتحديات 🏆']];
+const HYPE = [
+  ['goal', 'عدّاد النار', 'goal', 'fire', 'تارجت اليوم 🎯', 'يلا نكسره 🔥', 'كل فاتورة بتقرّبنا', '🔥'],
+  ['goal', 'سلّم الذهب', 'goal', 'gold', 'مشوار التارجت', 'خطوة خطوة\nللقمة 🏆', 'لوّن خانة مع كل إنجاز', '🏆'],
+  ['goal', 'صاروخ', 'goal', 'night', '🚀 انطلاق', 'نطلع للقمة 🚀', 'الهدف قريب', '🚀'],
+  ['goal', 'بطارية', 'goal', 'mint', 'شحن التارجت 🔋', 'اشحنها\nلـ 100% ⚡', '', '🔋'],
+  ['goal', 'ماراثون', 'goal', 'ocean', '🏃 ماراثون اليوم', 'خط النهاية\nهو التارجت 🏁', '', '🏁'],
+  ['goal', 'تارجت الأسبوع', 'goal', 'purple', 'تارجت الأسبوع 📅', 'أسبوع\nالأبطال 💪', '', '💪', {f1: 'تارجت الأسبوع:'}],
+  ['goal', 'تارجت الشهر', 'goal', 'pink', 'تارجت الشهر 🗓️', 'شهر\nالإنجاز ✨', '', '✨', {f1: 'تارجت الشهر:'}],
+  ['goal', 'عدّاد الفحوصات', 'goal', 'teal', 'فحوصات اليوم 👁️', 'كل فحص\nفرصة بيع 👓', '', '👓', {f1: 'الهدف:', f2: 'تم:'}],
+  ['goal', 'عدّاد الطلبات', 'goal', 'sky', 'عدد الطلبات 🛍️', 'كل طلب\nيفرق 🛍️', '', '🛍️', {f1: 'الهدف:', f2: 'تم:'}],
+  ['goal', 'متوسط الفاتورة', 'goal', 'cream', 'متوسط الفاتورة 💰', 'ارفع\nالفاتورة 📈', '', '💰', {f1: 'الهدف:', f2: 'الحالي:'}],
+  ['goal', 'ترمومتر المبيعات', 'goal', 'red', '🌡️ حرارة المبيعات', 'سخّنها\nأكتر 🔥', '', '🌡️'],
+  ['goal', 'تحدي الكبار', 'goal', 'bgold', '👑 تحدي الكبار', 'إحنا قدها 👑', 'التارجت ده لينا', '👑'],
+  ['num', 'هدفنا 100%', 'numsub', 'fire', 'هدفنا', '100%', 'ولا أقل من كده 🔥', '🔥'],
+  ['num', 'التارجت بالريال', 'stack2', 'gold', 'تارجت اليوم 🎯', 'التارجت 🎯', '_______ ريال', ''],
+  ['num', 'باقي كام؟', 'numsub', 'red', '⏳ باقي على التارجت', '_____', 'ريال بس.. يلا 💪', '⏳'],
+  ['num', 'أرقام اليوم', 'quad', 'ocean', 'أرقام اليوم 📊', 'التارجت\nالمحقق\nالطلبات\nالنسبة', '', ''],
+  ['num', 'نكسر رقم أمس', 'split2', 'purple', 'نكسر رقم أمس ⚔️', 'أمس\n_____', 'اليوم\n_____', ''],
+  ['num', 'شيفتين وهدف واحد', 'split2', 'teal', 'شيفتين.. هدف واحد', 'الصبح ☀️\n_____', 'بالليل 🌙\n_____', ''],
+  ['num', 'الرقم القياسي', 'numsub', 'bgold', '🏅 أعلى يوم', '_____', 'الرقم القياسي.. نكسره؟', '🏅'],
+  ['num', 'نسبة التحويل', 'numsub', 'mint', 'نسبة التحويل 🔄', '___%', 'من كل 10 زوار كام اشترى؟', '🔄'],
+  ['num', 'أكبر فاتورة', 'foot', 'gold', '💎 أكبر فاتورة', '_____ ريال', '', '💎', {f1: 'البطل:', f2: 'الوقت:'}],
+  ['num', 'باقي على القفلة', 'stack2', 'night', '⏰ باقي على القفلة', '___ ساعة', '___ ريال', ''],
+  ['num', 'هدف الساعة', 'numsub', 'sky', 'هدف الساعة ⏱️', '_____', 'ريال قبل الساعة ___', '⏱️'],
+  ['num', 'محطة النص', 'numsub', 'pink', 'محطة النص 🚩', '50%', 'وصلنا النص.. كمّل 💪', '🚩'],
+  ['num', 'محطة 75%', 'numsub', 'sunset', 'محطة 75% 🚩', '75%', 'فاضل حتة صغيرة 🔥', '🚩'],
+  ['cheer', 'يلا نكسرها', 'label', 'fire', '🔥 حماس', 'يلا\nنكسرها 🔥', '', '🔥'],
+  ['cheer', 'إحنا قدها', 'label', 'purple', '💪 فريق تبوك بارك', 'إحنا\nقدها 💪', '', '💪'],
+  ['cheer', 'العميل يستاهل', 'label', 'gold', 'سرّ النجاح', 'العميل\nيستاهل الأحسن 👑', '', '👑'],
+  ['cheer', 'كل زائر فرصة', 'label', 'teal', 'قاعدة اليوم', 'كل زائر\nفرصة ✨', '', '✨'],
+  ['cheer', 'ابدأ بابتسامة', 'label', 'sky', '😊 ابدأ بابتسامة', 'الابتسامة\nأول بيعة 😊', '', '😊'],
+  ['cheer', 'اعرض الأفضل', 'label', 'mint', 'نصيحة اليوم 👓', 'اعرض الأفضل\nأول 👓', '', '👓'],
+  ['cheer', 'التارجت تحدي', 'label', 'night', '⭐ عقلية الأبطال', 'التارجت مش رقم..\nده تحدي ⭐', '', '⭐'],
+  ['cheer', 'ما في مستحيل', 'label', 'red', '🚀 يلا', 'ما في\nمستحيل 🚀', '', '🚀'],
+  ['cheer', 'يوم تاريخي', 'label', 'bgold', '🏆 النهارده', 'خلّيه\nيوم تاريخي 🏆', '', '🏆'],
+  ['cheer', 'سوا نوصل', 'label', 'pink', '🤝 فريق واحد', 'سوا\nنوصل 🤝', '', '🤝'],
+  ['cheer', 'آخر ساعة', 'label', 'sunset', '⏰ آخر ساعة', 'آخر ساعة\nأقوى ساعة ⚡', '', '⚡'],
+  ['cheer', 'كمّل قربنا', 'label', 'ocean', '💥 ما توقف', 'كمّل..\nقربنا 💥', '', '💥'],
+  ['cheer', 'بداية قوية', 'label', 'lime', '☀️ صباح الإنجاز', 'بداية قوية\n= يوم قوي ☀️', '', '☀️'],
+  ['cheer', 'كل ريال يفرق', 'label', 'cream', '💰 ركّز', 'كل ريال\nيفرق 💰', '', '💰'],
+  ['cheer', 'شكرًا يا أبطال', 'label', 'royal', '🎉 شكرًا', 'شكرًا يا أبطال\nعملتوها 🎉', '', '🎉'],
+  ['cheer', 'كسرناه!', 'numsub', 'fire', '🎉 مبروك', 'كسرناه!', 'التارجت اتحقق 🏆', '🎉'],
+  ['cheer', 'الجودة أولًا', 'label', 'royal', '✨ المعيار الذهبي', 'نظارة مظبوطة\n= عميل راجع ✨', '', '✨'],
+  ['team', 'تارجت كل واحد', 'quad', 'lime', 'تارجت كل واحد 👥', 'إيهاب ___\nرزان ___\nراما ___\nبدور ___', '', ''],
+  ['team', 'تحدي الساعة', 'foot', 'ocean', '⚡ تحدي الساعة', 'طلبين\nقبل الساعة __', '', '⚡', {f1: 'البداية:', f2: 'تم ✅'}],
+  ['team', 'قبل ما العميل يمشي', 'check', 'teal', 'قبل ما العميل يمشي ✅', 'فحص نظر 👁️\nعدسة مناسبة 👓\nإضافة حماية 🛡️\nرقم الواتساب 📱', '', ''],
+  ['team', 'خطة اليوم', 'check', 'night', '🎯 خطة اليوم', 'النص قبل العصر\nكل عميل يجرّب\nمتابعة العملاء\nنقفل فوق التارجت', '', ''],
+  ['team', 'لوحة الأبطال', 'quad', 'gold', '🏆 لوحة الأبطال', '🥇 _____\n🥈 _____\n🥉 _____\n⭐ _____', '', ''],
+  ['team', 'المكافأة', 'numsub', 'pink', '🎁 المكافأة', '🎁', 'لو كسرنا التارجت: _____', ''],
+  ['team', 'تحدي الفريقين', 'split2', 'red', '🆚 التحدي', 'فريق أ\n_____', 'فريق ب\n_____', ''],
+  ['team', 'نجم الأسبوع', 'foot', 'purple', '⭐ نجم الأسبوع', '_______', '', '⭐', {f1: 'الإنجاز:', f2: 'الأسبوع:'}]
+].map(([cat, n, kind, pal, head, body, body2, emo, x], k) => {
+  const F = [['lalezar', 400], ['cairo', 900], ['changa', 800], ['tajawal', 900]][kind === 'label' || kind === 'goal' ? (k % 2 ? 2 : 0) : k % 4];
+  const fs = {label: 46, goal: 40, numsub: 90, stack2: 34, split2: 30, quad: 22, foot: 40, check: 16}[kind];
+  const pr = Object.assign({cat, n, kind, head, body, hf: true, font: F[0], fw: F[1], fs}, PAL[pal], x || {});
+  if (body2) pr.body2 = body2; if (emo) pr.emo = emo; if (!pr.htc) pr.htc = '#ffffff';
+  return pr;
+});
+const HYPE_DIM = {colW: [28, 28, 29], headH: 11, rowH: 23, headFs: 14};
+function hypeTab() {
+  const base = S.tabs.find(x => x.col !== MISC) || defTab(), t = JSON.parse(JSON.stringify(base));
+  Object.assign(t, {id: uid(), col: MISC, gen: 'عام', name: 'حماس التارجت', hype: true, orient: 'l', margin: 8, cols: 3, rows: 2, gapX: 8, gapY: 10, cut: true, pad: 1.8, blocks: []}, JSON.parse(JSON.stringify(HYPE_DIM)));
+  t.colT = ['text', 'qr', 'image']; ensureBlocks(t); t.blocks.forEach(b => { b.kind = 'label'; b.gray = true; b.body = ''; });
+  return t;
+}
+const blkEmpty2 = x => !x.hidden && (isGrid(x) ? blockEmpty(x) : !(x.head[0] || x.body || x.body2 || x.items.some(it => it.t[0])));
+let hypeCat = 'all';
+function openHype(tab, b) {
+  const pt = Object.assign({colT: ['text', 'qr', 'image'], pad: 1.8}, HYPE_DIM), W = 85, Hh = 80, sc = 170 / (Hh * K);
+  const card = (pr, k) => { const fake = {head: [pr.head], hidden: false, late: false, items: []}; applyPreset(pt, fake, pr); return `<div class="pcard hcard" data-h="${k}"><div class="pv" style="width:${W * K * sc}px;height:${Hh * K * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${blk2HTML(pt, fake, {x: 0, y: 0, w: W, h: Hh}, -1, false, false)}</div></div><b>${esc(pr.n)}</b></div>`; };
+  const draw = () => {
+    const cats = hypeCat === 'all' ? HCATS : HCATS.filter(c => c[0] === hypeCat);
+    m.querySelector('#gBody').innerHTML = cats.map(([c, n]) => { const list = HYPE.map((p, k) => [p, k]).filter(([p]) => p.cat === c); return `<h4 class="gh">${n} <span class="small">(${list.length})</span></h4><div class="pgal" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">${list.map(([p, k]) => card(p, k)).join('')}</div>`; }).join('');
+    m.querySelectorAll('[data-gc]').forEach(x => x.classList.toggle('on', x.dataset.gc === hypeCat));
+    m.querySelectorAll('.hcard').forEach(c => c.onclick = () => pickHype(HYPE[+c.dataset.h], tab, b));
+  };
+  const m = modal(`<div class="sb"><b>حماس التارجت 🔥 <span class="small">(${HYPE.length} قالب ملوّن — مقاس 8.5 × 8 سم)</span></b><div class="small">كل الكلام والإيموجي والألوان بتتعدّل بعد ما تختار القالب. اطبعها من «طباعة على الطابعة» عشان الألوان والعربي يطلعوا صح</div><div class="kchips" style="margin-top:10px;position:sticky;top:0;background:#fff;padding:6px 0;z-index:2"><button class="kchip" data-gc="all">الكل</button>${HCATS.map(([c, n]) => `<button class="kchip" data-gc="${c}">${n}</button>`).join('')}</div><div id="gBody"></div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
+  m.classList.add('wide');
+  m.querySelector('#gX').onclick = closeModal;
+  m.querySelectorAll('[data-gc]').forEach(x => x.onclick = () => { hypeCat = x.dataset.gc; draw(); });
+  draw();
+}
+function pickHype(pr, tab, b) {
+  if (!tab || !tab.hype || !b) {
+    let i = S.tabs.findIndex(t => t.hype && t.blocks.some(blkEmpty2));
+    if (i < 0) { S.tabs.push(hypeTab()); i = S.tabs.length - 1; }
+    cur = i; tab = S.tabs[i]; const bi = tab.blocks.findIndex(blkEmpty2); b = tab.blocks[bi]; sel = {b: bi, r: -1};
+    applyPreset(tab, b, pr); closeModal(); changed(); openEditor(); toast('اتحط في صفحة «حماس التارجت» بمقاس 8.5 × 8 سم ✓'); return;
+  }
+  applyPreset(tab, b, pr); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓');
+}
 function openEditor2(tab, b) {
   const kind = b.kind, hd = hdrOf(b);
   let h = `<button class="btn pri" data-a="gal" style="width:100%;margin-bottom:12px;padding:9px">قوالب جاهزة 🎨 (${PRESETS.length} قالب)</button>` + kindChips(b);
   h += `<div class="fld"><label>شكل العنوان</label><div class="kchips">${[['gray', 'رمادي'], ['white', 'أبيض'], ['black', 'أسود'], ['none', 'من غير عنوان']].map(([k, n]) => `<button class="kchip ${hd === k ? 'on' : ''}" data-hdr="${k}">${n}</button>`).join('')}</div></div>`;
   if (hd !== 'none') h += `<div class="fld"><label>العنوان (الشريط اللي فوق)</label><input type="text" data-k="head" value="${esc(b.head[0] || '')}" dir="auto"></div>`;
-  const L1 = {list: 'الموديلات (كل واحد في سطر)', cols2: 'الموديلات (كل واحد في سطر)', check: 'المهام (كل مهمة في سطر)', quad: 'الـ4 خانات (كل خانة في سطر)', table3: 'الصفوف (كل صف في سطر، والأعمدة بينها |)', split2: 'النص الأول (شمال)', stack2: 'النص اللي فوق', numsub: 'الرقم أو الكلمة الكبيرة'};
+  if (tab.hype || b.bg) h = `<button class="btn" data-a="hype" style="width:100%;margin-bottom:8px;padding:9px;background:linear-gradient(135deg,#ff512f,#f09819);color:#fff;border:none">حماس التارجت 🔥 (${HYPE.length} قالب)</button>` + h;
+  const L1 = {goal: 'الجملة الكبيرة (كل سطر لوحده)', list: 'الموديلات (كل واحد في سطر)', cols2: 'الموديلات (كل واحد في سطر)', check: 'المهام (كل مهمة في سطر)', quad: 'الـ4 خانات (كل خانة في سطر)', table3: 'الصفوف (كل صف في سطر، والأعمدة بينها |)', split2: 'النص الأول', stack2: 'النص اللي فوق', numsub: 'الرقم أو الكلمة الكبيرة'};
   if (kind === 'table3') h += `<div class="fld"><label>عناوين الأعمدة (بينها |)</label><input type="text" class="ltr" data-k="cols" value="${esc(b.cols || 'MODEL | QTY | NOTE')}"></div>`;
-  if (['label', 'side', 'foot', 'list', 'cols2', 'check', 'quad', 'table3', 'split2', 'stack2', 'numsub'].includes(kind)) h += `<div class="fld"><label>${L1[kind] || 'النص الكبير (كل سطر لوحده)'}</label><textarea dir="auto" rows="${['list', 'cols2', 'check', 'table3'].includes(kind) ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
-  if (['split2', 'stack2', 'numsub'].includes(kind)) h += `<div class="fld"><label>${kind === 'split2' ? 'النص التاني (يمين)' : kind === 'stack2' ? 'النص اللي تحت' : 'الوصف الصغير تحته'}</label><textarea dir="auto" rows="3" data-k="body2">${esc(b.body2 || '')}</textarea></div>`;
-  if (kind === 'foot') h += `<div class="row"><div class="fld"><label>خانة تحت يمين</label><input type="text" dir="auto" data-k="f1" value="${esc(b.f1 ?? 'Date:')}"></div><div class="fld"><label>خانة تحت شمال</label><input type="text" dir="auto" data-k="f2" value="${esc(b.f2 ?? 'By:')}"></div></div>`;
+  if (['label', 'side', 'foot', 'list', 'cols2', 'check', 'quad', 'table3', 'split2', 'stack2', 'numsub', 'goal'].includes(kind)) h += `<div class="fld"><label>${L1[kind] || 'النص الكبير (كل سطر لوحده)'}</label><textarea dir="auto" rows="${['list', 'cols2', 'check', 'table3'].includes(kind) ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
+  if (['split2', 'stack2', 'numsub', 'goal'].includes(kind)) h += `<div class="fld"><label>${kind === 'split2' ? 'النص التاني' : kind === 'stack2' ? 'النص اللي تحت' : 'الوصف الصغير تحته'}</label><textarea dir="auto" rows="3" data-k="body2">${esc(b.body2 || '')}</textarea></div>`;
+  if (kind === 'foot' || kind === 'goal') h += `<div class="row"><div class="fld"><label>الخانة الأولى تحت</label><input type="text" dir="auto" data-k="f1" value="${esc(b.f1 ?? (kind === 'goal' ? 'التارجت:' : 'Date:'))}"></div><div class="fld"><label>الخانة التانية تحت</label><input type="text" dir="auto" data-k="f2" value="${esc(b.f2 ?? (kind === 'goal' ? 'المحقق:' : 'By:'))}"></div></div>`;
   if (kind === 'two') b.items.forEach((it, r) => { const im = imgTwo(tab, it); h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="opc-170034"><div class="thumb" style="width:64px;height:40px">${im ? `<img src="${im.d}">` : ''}</div><button class="btn" data-a="img2" data-r="${r}">صورة 📷</button></div></div>`; });
   if (kind === 'qrlist') b.items.forEach((it, r) => { h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="رقم الموديل"><input type="text" class="ltr" style="flex:1.4" data-tq="${r}" value="${esc(it.q || '')}" placeholder="${esc(qrTwo({t: it.t}) || 'كود الـQR')}"></div></div>`; });
   if (['two', 'side', 'qrlist'].includes(kind)) h += `<div class="row"><button class="btn" data-a="addRow2">صف زيادة ➕</button><button class="btn" data-a="delRow2">صف أقل ➖</button></div>`;
@@ -1011,11 +1159,16 @@ function openEditor2(tab, b) {
    <div class="fld"><label>التخانة</label><div class="kchips">${[[400, 'عادي'], [700, 'عريض'], [900, 'تقيل جدًا']].map(([v, n]) => `<button class="kchip ${(b.fw || 700) === v ? 'on' : ''}" data-fw="${v}">${n}</button>`).join('')}</div></div>
    <div class="row" style="margin-bottom:10px"><button class="tog ${b.it ? 'on' : ''}" data-tg="it" style="font-style:italic">I مايل</button><button class="tog ${b.ul ? 'on' : ''}" data-tg="ul" style="text-decoration:underline">U تحته خط</button><button class="tog ${b.up ? 'on' : ''}" data-tg="up">AA حروف كبيرة</button><button class="tog ${b.hf ? 'on' : ''}" data-tg="hf">نفس الخط للعنوان</button></div>
    <div class="fld"><label>أقصى حجم للخط (بيصغر لوحده لو النص طويل)</label><input type="number" step="1" min="6" data-k="fs" value="${b.fs || (kind === 'list' || kind === 'cols2' ? 14 : kind === 'two' || kind === 'qrlist' ? 15 : 26)}"></div></div>`;
+  const g2 = String(b.bg || '').split(','), cv = (v, d) => /^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim() : d;
+  h += `<div class="grp"><h4>الألوان والإيموجي 🌈</h4><div class="colrow">${[['bg1', 'الخلفية 1', cv(g2[0], '#ffffff')], ['bg2', 'الخلفية 2', cv(g2[1] || g2[0], '#ffffff')], ['hc', 'شريط العنوان', cv(b.hc, '#cfcfcf')], ['htc', 'خط العنوان', cv(b.htc, '#000000')], ['tc', 'لون الخط', cv(b.tc, '#000000')], ['bc', 'الإطار والخطوط', cv(b.bc, '#000000')]].map(([k, n, v]) => `<label>${n}<input type="color" data-clr="${k}" value="${v}"></label>`).join('')}</div>
+   <div class="fld" style="margin-top:8px"><label>إيموجي كبير باهت في الخلفية (سيبه فاضي لو مش عاوزه)</label><input type="text" data-k="emo" value="${esc(b.emo || '')}" placeholder="🔥"></div>
+   <div class="row"><button class="btn" data-a="noclr">شيل الألوان ⬜</button></div></div>`;
   h += `<div class="grp"><h4>استخدمه كقالب</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn" data-a="hide">إخفاء المربع 👁️</button><button class="btn dan" data-a="clear2">تفريغ 🧹</button></div></div>`;
   const body = openSheet(`استيكر مربع ${sel.b + 1}`, h);
   body.oninput = e => {
     const el = e.target, k = el.dataset.k;
-    if (k === 'head') b.head[0] = el.value; else if (k === 'body') b.body = el.value; else if (k === 'body2') b.body2 = el.value; else if (k === 'cols') b.cols = el.value; else if (k === 'f1') b.f1 = el.value; else if (k === 'f2') b.f2 = el.value;
+    if (k === 'head') b.head[0] = el.value; else if (k === 'body') b.body = el.value; else if (k === 'body2') b.body2 = el.value; else if (k === 'cols') b.cols = el.value; else if (k === 'f1') b.f1 = el.value; else if (k === 'f2') b.f2 = el.value; else if (k === 'emo') b.emo = el.value.trim();
+    else if (el.dataset.clr) { const c = el.dataset.clr, v = el.value; if (c === 'bg1' || c === 'bg2') { const g = String(b.bg || '#ffffff').split(','); if (c === 'bg1') g[0] = v; else g[1] = v; b.bg = g.filter(Boolean).join(','); } else { b[c] = v; if (c === 'hc' && !b.htc) b.htc = '#ffffff'; } }
     else if (k === 'fs') { const v = parseFloat(el.value); if (v > 0) b.fs = v; }
     else if (el.dataset.tr != null) b.items[+el.dataset.tr].t[0] = el.value; else if (el.dataset.tq != null) b.items[+el.dataset.tq].q = el.value.trim(); else return;
     changed();
@@ -1029,6 +1182,8 @@ function openEditor2(tab, b) {
     const btn = e.target.closest('[data-a]'); if (!btn) return; const a = btn.dataset.a;
     const clone = () => JSON.parse(JSON.stringify(b));
     if (a === 'gal') openGallery(tab, b);
+    if (a === 'hype') openHype(tab, b);
+    if (a === 'noclr') { ['bg', 'hc', 'htc', 'tc', 'bc', 'emo'].forEach(k => delete b[k]); changed(); openEditor(); }
     if (a === 'img2') { img2Row = +btn.dataset.r; $('#fImg').value = ''; $('#fImg').click(); }
     if (a === 'addRow2') { b.items.push({t: tab.colT.map(() => '')}); changed(); openEditor(); }
     if (a === 'delRow2') { if (b.items.length > 1) { b.items.pop(); changed(); openEditor(); } }
