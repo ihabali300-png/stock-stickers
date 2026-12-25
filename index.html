@@ -127,7 +127,7 @@ body.hideqb .qb{display:none}
 .mbox.wide .pgal{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 .blk2.pstb{border:none;background:#fff}
-.svl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.svl label{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:7px 4px!important;margin:0!important;font-weight:700;font-size:12.5px;line-height:1.25;color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:10px;min-height:62px}.svl input{width:18px!important;height:18px!important}.svl input{width:20px;height:20px;accent-color:#0f766e;flex:none}.svl label:has(input:checked){background:#ecfdf5}
+.svg{font-size:13px;font-weight:900;color:#0f766e;margin:10px 2px 5px;padding-bottom:3px;border-bottom:2px solid #ccfbf1}.svl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.svl label{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:7px 4px!important;margin:0!important;font-weight:700;font-size:12.5px;line-height:1.25;color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:10px;min-height:62px}.svl input{width:18px!important;height:18px!important}.svl input{width:20px;height:20px;accent-color:#0f766e;flex:none}.svl label:has(input:checked){background:#ecfdf5}
 .pfr.svc{gap:1.2mm;padding:1.6mm 3mm}.st1{text-align:center;font-weight:900;font-size:5mm;line-height:1.15;border-bottom:.5mm solid #000;padding-bottom:.6mm;white-space:nowrap}
 .sdt{text-align:center;font-size:2.2mm;white-space:nowrap;margin-top:-.6mm}
 .sfl{display:flex;align-items:flex-end;gap:1mm;font-size:3mm;font-weight:900;white-space:nowrap;min-width:0}.sfl i{flex:1;border-bottom:.35mm dotted #000;height:1mm}.sfl b{flex:1;font-weight:800;font-size:3.2mm;overflow:hidden;text-overflow:ellipsis;border-bottom:.35mm dotted #000}
@@ -1318,7 +1318,8 @@ HYPE.push(
   PV('team', 'ماراثون الشهر للتيم', 'race', {title: '🏁 خط النهاية', sub: '{month}', lbl: '🏁 تارجت الشهر:', num: '320000', f1: '🏃 وصلنا لـ:'}),
   PV('team', 'تذكرة العزومة', 'ticket', {title: '🍕 تذكرة العزومة', sub: '🎟️ لو كسرنا التارجت', lbl: 'لو وصلنا لـ', num: '15000', f1: '🍕 العزومة:', f2: '📅 يوم:'})
 );
-const SVCO = ['تركيب أنفيات (نوز باد)', 'تغيير أنفيات (نوز باد)', 'شد مسامير', 'تركيب مسامير', 'تركيب مفصلة (مصوميل)', 'ضبط وزنية الفريم', 'ضبط المقاس على الوش', 'تغيير خيط نايلون (هاف فريم)', 'شد خيط نايلون (هاف فريم)', 'تركيب كليبسات (رملس)', 'تغيير بوشات (رملس)', 'شد مسامير (رملس)', 'تغيير عدسات', 'تنظيف', 'صيانة عامة'];
+const SVCG = [['🕶️ كل الفريمات', ['تركيب أنفيات (نوز باد)', 'تغيير أنفيات (نوز باد)', 'شد مسامير', 'تركيب مسامير', 'تركيب مفصلة (مصوميل)', 'ضبط وزنية الفريم', 'ضبط المقاس على الوش']], ['👓 هاف فريم', ['تغيير خيط نايلون (هاف فريم)', 'شد خيط نايلون (هاف فريم)']], ['💎 رملس', ['تركيب كليبسات (رملس)', 'تغيير بوشات (رملس)', 'شد مسامير (رملس)']], ['🧰 خدمات تانية', ['تغيير عدسات', 'تنظيف', 'صيانة عامة']]];
+const SVCO = SVCG.flatMap(g => g[1]);
 const svcList = b => String(b.chk || '').split('|').map(x => x.trim()).filter(Boolean).concat(String(b.chk2 || '').split('\n').map(x => x.trim()).filter(Boolean));
 const PS = (n, o) => Object.assign({cat: 'svc', n, kind: 'poster', lay: 'svc', hdr: 'none', head: '', body: ''}, o);
 const SVCP = [PS('تيكت صيانة', {title: 'تيكت صيانة 🔧'})];
@@ -1366,7 +1367,7 @@ function openSvcEd(tab, b) {
   const m = modal(`<div class="sb svcm"><b style="font-size:18px">🔧 تيكت صيانة</b>
    <div class="fld" style="margin-top:12px"><label>الاسم</label><input type="text" dir="auto" data-pk="cname" value="${esc(b.cname || '')}" placeholder="فاضي = يتكتب بالقلم"></div>
    <div class="fld"><label>رقم الجوال</label><input type="text" inputmode="tel" dir="ltr" data-pk="phone" value="${esc(b.phone || '')}" placeholder="05xxxxxxxx"></div>
-   <div class="fld"><label>الخدمة — علّم على كل اللي اتعمل (تتكتب في المربع)</label><div class="svl">${SVCO.map(o => `<label><input type="checkbox" data-chk="${esc(o)}" ${on().includes(o) ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>
+   <div class="fld"><label>الخدمة — علّم على كل اللي اتعمل (تتكتب في المربع)</label>${SVCG.map(([g, os]) => `<div class="svg">${g}</div><div class="svl">${os.map(o => `<label><input type="checkbox" data-chk="${esc(o)}" ${on().includes(o) ? 'checked' : ''}><span>${esc(o.replace(/ \((هاف فريم|رملس)\)/, ''))}</span></label>`).join('')}</div>`).join('')}
    <textarea dir="auto" rows="2" data-pk="chk2" placeholder="خدمة تانية مش في القايمة؟ اكتبها هنا (كل خدمة في سطر)" style="margin-top:8px">${esc(b.chk2 || '')}</textarea></div>
    <div class="row" style="margin-top:14px"><button class="btn pri" data-a="roll1" style="flex:1;padding:11px">🧾 اطبع على طابعة الرول</button><button class="btn" data-a="clr">مسح</button><button class="btn" data-a="x">تم</button></div></div>`);
   m.oninput = e => { const k = e.target.dataset.pk; if (k) { b[k] = e.target.value; changed(); } };
