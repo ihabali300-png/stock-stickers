@@ -127,12 +127,10 @@ body.hideqb .qb{display:none}
 .mbox.wide .pgal{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 .blk2.pstb{border:none;background:#fff}
-.shd{margin:-1.8mm -2.6mm 0;background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1.3mm 2.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.shd div{display:flex;flex-direction:column}.shd div b{font-size:5.2mm;font-weight:900;line-height:1.1;white-space:nowrap}.shd small{font:700 1.7mm Arial;letter-spacing:.35mm;direction:ltr;text-align:right}.shd span{font:700 2mm Arial;text-align:center;border:.35mm solid #fff;border-radius:1.2mm;padding:.4mm 1.6mm;line-height:1.2}.shd span b{font-size:3mm}
-.sdt{text-align:center;font-size:2.6mm;border-bottom:.35mm dashed #000;padding-bottom:.6mm;white-space:nowrap}
-.sfl{display:flex;align-items:flex-end;gap:1mm;font-size:2.8mm;white-space:nowrap;min-width:0}.sfl i{flex:1;border-bottom:.35mm dotted #000;height:1mm}.sfl b{flex:1;font-weight:900;font-size:3.2mm;overflow:hidden;text-overflow:ellipsis;border-bottom:.35mm dotted #000}
-.schk{display:grid;grid-template-columns:repeat(2,1fr);gap:.7mm 2mm;border:.45mm solid #000;border-radius:1.4mm;padding:1mm 1.6mm}.schk div{display:flex;align-items:center;gap:1.2mm;font-size:2.7mm;white-space:nowrap}.schk i{width:2.8mm;height:2.8mm;border:.4mm solid #000;border-radius:.5mm;display:block;flex:none;position:relative}.schk i.on:after{content:'✔';position:absolute;inset:-1.2mm 0 0 .1mm;font-size:3.6mm;font-style:normal;font-weight:900;line-height:1}
-.snt{flex:1;display:flex;flex-direction:column;gap:2.6mm;font-size:2.6mm;min-height:0;overflow:hidden}.snt i{border-bottom:.35mm dotted #000;height:1.6mm;display:block}.snt b{font-weight:800;font-size:2.8mm;white-space:pre-wrap;line-height:1.3}
-.s3{display:flex;gap:2.5mm}.s3 .sfl{flex:1}
+.pfr.svc{gap:1.2mm;padding:1.6mm 3mm}.st1{text-align:center;font-weight:900;font-size:5mm;line-height:1.15;border-bottom:.5mm solid #000;padding-bottom:.6mm;white-space:nowrap}
+.sdt{text-align:center;font-size:2.2mm;white-space:nowrap;margin-top:-.6mm}
+.sfl{display:flex;align-items:flex-end;gap:1mm;font-size:3mm;font-weight:900;white-space:nowrap;min-width:0}.sfl i{flex:1;border-bottom:.35mm dotted #000;height:1mm}.sfl b{flex:1;font-weight:800;font-size:3.2mm;overflow:hidden;text-overflow:ellipsis;border-bottom:.35mm dotted #000}
+.sbx{flex:1;min-height:0;border:.55mm solid #000;border-radius:2mm;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;white-space:nowrap;unicode-bidi:plaintext}.sbr{text-align:center;font:700 1.6mm Arial;letter-spacing:.35mm}
 
 .pg10{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1.1mm;min-height:0}.pg10>div{border:.45mm solid #000;border-radius:1.4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;gap:.2mm}
 .pg10 small{font-size:1.9mm}.pg10 b{font-size:2.5mm;direction:ltr}.pg10 i{width:2.5mm;height:2.5mm;border:.4mm solid #000;border-radius:.5mm;display:block}.pg10 .last{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg10 .last i{border-color:#fff}
@@ -1194,15 +1192,10 @@ function posterHTML(b, w, h) {
       x = `<div class="pstp"><div class="c1"><div class="c2"><em>🏆</em><b style="${tfit(title, 30, 9, 20)}">${E(title)}</b><small>${E(sub)}</small></div></div></div>
       <div class="pin2"><span>${E(lbl || '💰 بعنا:')}</span><b class="pnum" style="${big(W * 0.5, 8, 22)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>${ln(G('f1', ''))}${foot}`; break;
     case 'svc': {
-      const ON = String(b.chk || '').split(',').map(x => x.trim()).filter(Boolean), opts = SVCO.concat(ON.filter(o => !SVCO.includes(o)));
+      const sv = String(b.chk || '').trim(), sp = sv ? fitPt([sv], W - 8, 13, 20, PF) : 0;
       const fl = (lb, v) => `<div class="sfl"><span>${lb}</span>${v ? `<b dir="auto">${esc(v)}</b>` : '<i></i>'}</div>`;
-      x = `<div class="shd"><div><b>${E(title)}</b><small>${esc(G('brand', 'THE OPTICAL CLUB'))}</small></div><span dir="ltr">No.<br><b>${esc(b.tno || '____')}</b></span></div>
-      <div class="sdt">📅 ${esc(pDate('{date}'))} • ⏰ ${esc(pDate('{time}'))}</div>
-      ${fl('👤 الاسم:', b.cname)}${fl('📱 الجوال:', b.phone)}
-      <div class="schk">${opts.map(o => `<div><i class="${ON.includes(o) ? 'on' : ''}"></i>${esc(o)}</div>`).join('')}</div>
-      <div class="snt"><span>📝 ملاحظات:</span>${b.notes ? `<b dir="auto">${esc(b.notes)}</b>` : ''}${'<i></i>'.repeat(8)}</div>
-      <div class="s3">${fl('🗓️ الاستلام:', b.due)}${fl('💰 السعر:', b.price)}</div>${fl('👨‍🔧 الموظف:', b.tech)}
-      <div class="pf"><div class="pfm"><b>${E(G('motto', 'شكرًا لزيارتك 👓 احتفظ بالتيكت'))}</b></div>${b.sign === '' ? '' : `<div class="psig">${esc(G('sign', 'Ihab'))}</div>`}</div>`; break; }
+      x = `<div class="st1">${E(title)}</div><div class="sdt">${esc(pDate('{date}'))} • ${esc(pDate('{time}'))}</div>${fl('الاسم:', b.cname)}${fl('الجوال:', b.phone)}
+      <div class="sbx" style="${sp ? `font-size:${sp.toFixed(1)}pt` : ''}">${esc(sv)}</div><div class="sbr">${esc(G('brand', 'THE OPTICAL CLUB'))}</div>`; break; }
     case 'grid10':
       x = `${tt(16)}${pill}<div class="phbox"><span>${E(lbl || '🎯 التارجت:')}</span><b class="pnum" style="${big(W * 0.45, 7, 20)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>
       <div class="pg10">${Array.from({length: 10}, (_, k) => `<div class="${k === 9 ? 'last' : ''}"><small>${pAr((k + 1) * 10)}٪</small><b>${n ? pFmt(n * (k + 1) / 10) : '____'}</b><i></i></div>`).join('')}</div>${foot}`; break;
@@ -1324,11 +1317,12 @@ HYPE.push(
   PV('team', 'ماراثون الشهر للتيم', 'race', {title: '🏁 خط النهاية', sub: '{month}', lbl: '🏁 تارجت الشهر:', num: '320000', f1: '🏃 وصلنا لـ:'}),
   PV('team', 'تذكرة العزومة', 'ticket', {title: '🍕 تذكرة العزومة', sub: '🎟️ لو كسرنا التارجت', lbl: 'لو وصلنا لـ', num: '15000', f1: '🍕 العزومة:', f2: '📅 يوم:'})
 );
-const SVCO = ['صيانة', 'ضبط مقاس', 'تعديل', 'شد مسامير', 'تغيير مسامير', 'نوز باد (أنوف)', 'تنظيف', 'أخرى'];
+const SVCO = ['صيانة', 'ضبط', 'تعديل', 'شد', 'مسامير', 'نوز باد', 'تنظيف', 'تغيير عدسات'];
 const PS = (n, o) => Object.assign({cat: 'svc', n, kind: 'poster', lay: 'svc', hdr: 'none', head: '', body: ''}, o);
-const SVCP = [PS('تيكت صيانة فاضي', {title: '🔧 تيكت صيانة'}), PS('تيكت ضبط وشد', {title: '🛠️ ضبط وتعديل', chk: 'ضبط مقاس,شد مسامير', price: 'مجاني'}), PS('تيكت استلام للتصليح', {title: '📦 استلام للتصليح', chk: 'صيانة', motto: 'احتفظ بالتيكت لحد الاستلام 👓'})];
+const SVCP = [PS('تيكت صيانة', {title: 'تيكت صيانة 🔧'})];
+const SVCP_OLD = [PS('تيكت صيانة فاضي', {title: '🔧 تيكت صيانة'}), PS('تيكت ضبط وشد', {title: '🛠️ ضبط وتعديل', chk: 'ضبط مقاس,شد مسامير', price: 'مجاني'}), PS('تيكت استلام للتصليح', {title: '📦 استلام للتصليح', chk: 'صيانة', motto: 'احتفظ بالتيكت لحد الاستلام 👓'})];
 function svcTab() {
-  const t = hypeTab(); Object.assign(t, {col: SVC, gen: 'عام', name: 'تيكتات صيانة', hype: false, svc: true, rows: 1, rowH: 33}); t.blocks = []; ensureBlocks(t);
+  const t = hypeTab(); Object.assign(t, {col: SVC, gen: 'عام', name: 'تيكتات صيانة', hype: false, svc: true, rows: 2, rowH: 16}); t.blocks = []; ensureBlocks(t);
   t.blocks.forEach((b, k) => applyPreset(t, b, SVCP[k % SVCP.length])); return t;
 }
 const HYPE_DIM = {colW: [28, 28, 29], headH: 11, rowH: 23, headFs: 14};
@@ -1364,7 +1358,20 @@ function pickHype(pr, tab, b) {
   }
   applyPreset(tab, b, pr); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓');
 }
+function openSvcEd(tab, b) {
+  const m = modal(`<div class="sb svcm"><b style="font-size:18px">🔧 تيكت صيانة</b>
+   <div class="fld" style="margin-top:12px"><label>الاسم</label><input type="text" dir="auto" data-pk="cname" value="${esc(b.cname || '')}" placeholder="فاضي = يتكتب بالقلم"></div>
+   <div class="fld"><label>رقم الجوال</label><input type="text" inputmode="tel" dir="ltr" data-pk="phone" value="${esc(b.phone || '')}" placeholder="05xxxxxxxx"></div>
+   <div class="fld"><label>الخدمة (تتكتب في المربع)</label><div class="kchips">${SVCO.map(o => `<button class="kchip ${b.chk === o ? 'on' : ''}" data-chk="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+   <input type="text" dir="auto" data-pk="chk" value="${esc(b.chk || '')}" placeholder="أو اكتب الخدمة بنفسك" style="margin-top:8px"></div>
+   <div class="row" style="margin-top:14px"><button class="btn pri" data-a="roll1" style="flex:1;padding:11px">🧾 اطبع على طابعة الرول</button><button class="btn" data-a="x">تم</button></div></div>`);
+  m.oninput = e => { const k = e.target.dataset.pk; if (!k) return; b[k] = e.target.value; if (k === 'chk') m.querySelectorAll('[data-chk]').forEach(c => c.classList.toggle('on', c.dataset.chk === b.chk)); changed(); };
+  m.onclick = e => { const c = e.target.closest('[data-chk]'); if (c) { b.chk = c.dataset.chk; m.querySelector('input[data-pk=chk]').value = b.chk; m.querySelectorAll('[data-chk]').forEach(x => x.classList.toggle('on', x === c)); changed(); return; }
+    const a = e.target.closest('[data-a]'); if (!a) return; if (a.dataset.a === 'x') closeModal(); if (a.dataset.a === 'roll1') { const i = sel ? sel.b : tab.blocks.indexOf(b); closeModal(); printRoll([tab], i); } };
+  setTimeout(() => { const f = m.querySelector('input'); if (f && window.innerWidth > 700) f.focus(); }, 60);
+}
 function openPosterEd(tab, b) {
+  if (b.lay === 'svc') { closeSheetQuiet(); return openSvcEd(tab, b); }
   const F = (LAYF[b.lay] || LAYF.hero).concat(['motto', 'brand', 'sign']), dflt = {motto: b.lay === 'svc' ? 'شكرًا لزيارتك 👓 احتفظ بالتيكت' : '💪 يلا يا تيم.. إحنا قدها! 👓', brand: 'THE OPTICAL CLUB', sign: 'Ihab', unit: 'ريال • SAR'};
   let h = b.lay === 'svc' ? '' : `<button class="btn" data-a="hype" style="width:100%;margin-bottom:10px;padding:9px;background:linear-gradient(135deg,#ff512f,#f09819);color:#fff;border:none">غيّر التصميم — حماس التارجت 🔥 (${HYPE.length} تصميم)</button>`;
   if (b.lay === 'svc') h = `<button class="btn pri" data-a="roll1" style="width:100%;margin-bottom:10px;padding:10px">🧾 اطبع التيكت ده على طابعة الرول</button>`;
@@ -1884,7 +1891,7 @@ async function boot() {
   try { const r = await fetch('data/state.json', {cache: 'no-store'}); if (r.ok) fileS = await r.json(); } catch (e) {}
   try { const l = localStorage.getItem(LS); if (l) localS = JSON.parse(l); } catch (e) {}
   S = [fileS, localS].filter(x => x && x.tabs && x.tabs.length).sort((a, b) => (b.updated || 0) - (a.updated || 0))[0] || demo();
-  S.images = S.images || {}; S.skus = S.skus || {}; S.qrTpl = S.qrTpl || '{model}'; S.tabs.forEach(migrate); if (!S.miscInit) { S.miscInit = true; if (!S.tabs.some(t => t.col === MISC)) S.tabs.push(miscTab()); } if (!S.svcInit) { S.svcInit = true; if (!S.tabs.some(t => t.col === SVC)) S.tabs.push(svcTab()); } { const o = []; colList().forEach(c => genList(c).forEach(g => pagesOf(c, g).forEach(i => o.push(S.tabs[i])))); S.tabs = o; }
+  S.images = S.images || {}; S.skus = S.skus || {}; S.qrTpl = S.qrTpl || '{model}'; S.tabs.forEach(migrate); if (!S.miscInit) { S.miscInit = true; if (!S.tabs.some(t => t.col === MISC)) S.tabs.push(miscTab()); } if (!S.svcInit2) { S.svcInit = S.svcInit2 = true; S.tabs = S.tabs.filter(t => t.col !== SVC); S.tabs.push(svcTab()); } { const o = []; colList().forEach(c => genList(c).forEach(g => pagesOf(c, g).forEach(i => o.push(S.tabs[i])))); S.tabs = o; }
   render(true);
   setStatus('جاهز', 'ok');
   if (window.claude && claude.use) {
