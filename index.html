@@ -127,6 +127,12 @@ body.hideqb .qb{display:none}
 .mbox.wide .pgal{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 .blk2.pstb{border:none;background:#fff}
+.pg10{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1.1mm;min-height:0}.pg10>div{border:.45mm solid #000;border-radius:1.4mm;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;gap:.2mm}
+.pg10 small{font-size:1.9mm}.pg10 b{font-size:2.5mm;direction:ltr}.pg10 i{width:2.5mm;height:2.5mm;border:.4mm solid #000;border-radius:.5mm;display:block}.pg10 .last{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg10 .last i{border-color:#fff}
+.pvs{flex:1;display:flex;gap:1.5mm;align-items:stretch;min-height:0}.pvs>div{flex:1;border:.5mm solid #000;border-radius:1.8mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1mm;gap:.5mm;min-width:0}.pvs>div.dsh{border-style:dashed}.pvs>div span{flex:1;width:80%;border-bottom:.35mm dotted #000;max-height:12mm}
+.pvs small{font-size:2.5mm;white-space:nowrap}.pvs em{align-self:center;text-align:center;font-size:4mm;line-height:1}.pvs em b{font:900 3.4mm Arial}
+.pq{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;min-height:0;border:.4mm dashed #000;border-radius:2mm;position:relative}.pq .qt{font-weight:900;text-align:center;line-height:1.2}.pq .qe{font-size:5.5mm;line-height:1}
+
 .pst{position:absolute;inset:0;padding:1.4mm;font-family:Cairo,Arial,sans-serif;color:#000;background:#fff;line-height:1.15;font-weight:800;text-align:right}
 .pst *{box-sizing:border-box}
 .pst em{font-style:normal}
@@ -276,6 +282,7 @@ body.shopen .stage{padding-bottom:62vh}
 table.prev{border-collapse:collapse;font-size:12px;direction:ltr;width:100%}
 table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-space:nowrap}
 #printRoot{display:none}
+#printRoot .roll{width:80mm;padding:2mm 4mm 6mm}#printRoot .rl{position:relative;width:72mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid}#printRoot .rcut{font:9px Arial;color:#000;text-align:center;margin:1.5mm 0;letter-spacing:1px}#printRoot .rcut:last-child{display:none}
 @media print{
   body>*:not(#printRoot){display:none!important}
   #printRoot{display:block}
@@ -1120,9 +1127,9 @@ const LAYF = {
   hero: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], split: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], last: ['title', 'sub', 'pct', 'lbl', 'num', 'unit', 'f1'],
   note: ['title', 'sub', 'prow', 'f1', 'f2'], ring: ['title', 'sub', 'lbl', 'num', 'unit', 'f1'], ladder: ['title', 'sub', 'lbl', 'num', 'unit'],
   thermo: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], ticket: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], hours: ['title', 'sub', 'lbl', 'num', 'unit', 'prow'],
-  team: ['title', 'sub', 'lbl', 'num', 'unit', 'prow'], race: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], stamp: ['title', 'sub', 'lbl', 'num', 'f1']
+  team: ['title', 'sub', 'lbl', 'num', 'unit', 'prow'], grid10: ['title', 'sub', 'lbl', 'num', 'unit'], vs: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], quote: ['title', 'sub', 'lbl', 'unit', 'f1'], race: ['title', 'sub', 'lbl', 'num', 'unit', 'f1', 'f2'], stamp: ['title', 'sub', 'lbl', 'num', 'f1']
 };
-const PLBL = {title: 'العنوان', sub: 'السطر الصغير تحت العنوان ({date} = تاريخ النهارده، {month} = الشهر)', lbl: 'الكلام اللي فوق الرقم', num: 'الرقم (التارجت أو الباقي) — المراحل بتتحسب لوحدها', unit: 'العملة / الوحدة', pct: 'النسبة اللي اتحققت % (رقم بس)', f1: 'السطر الأول للكتابة بالقلم', f2: 'السطر التاني للكتابة بالقلم', prow: 'الصفوف (كل صف في سطر، والقيمة بعد |)', motto: 'الجملة اللي تحت', brand: 'اسم الفرع / الماركة', sign: 'التوقيع (فاضي = من غير توقيع)'};
+const PLBL = {title: 'العنوان (في تصميم الجملة الكبيرة: كل سطر لوحده)', sub: 'السطر الصغير تحت العنوان ({date} = تاريخ النهارده، {month} = الشهر)', lbl: 'الكلام اللي فوق الرقم', num: 'الرقم (التارجت أو الباقي) — المراحل بتتحسب لوحدها', unit: 'العملة / الوحدة', pct: 'النسبة اللي اتحققت % (رقم بس)', f1: 'السطر الأول للكتابة بالقلم', f2: 'السطر التاني للكتابة بالقلم', prow: 'الصفوف (كل صف في سطر، والقيمة بعد |)', motto: 'الجملة اللي تحت', brand: 'اسم الفرع / الماركة', sign: 'التوقيع (فاضي = من غير توقيع)'};
 function posterHTML(b, w, h) {
   const G = (k, d) => (b[k] != null && b[k] !== '' ? b[k] : d), E = v => esc(pDate(v));
   const n = pNum(b.num), numT = b.num ? (n ? pFmt(n) : String(b.num)) : '______', MS = [0.25, 0.5, 0.75, 1].map((p, k) => ({p: pAr(p * 100) + '٪', v: n ? pFmt(n * p) : '_____', e: ['🚀', '⭐', '🔥', '🏆'][k]}));
@@ -1177,6 +1184,14 @@ function posterHTML(b, w, h) {
     case 'stamp':
       x = `<div class="pstp"><div class="c1"><div class="c2"><em>🏆</em><b style="${tfit(title, 30, 9, 20)}">${E(title)}</b><small>${E(sub)}</small></div></div></div>
       <div class="pin2"><span>${E(lbl || '💰 بعنا:')}</span><b class="pnum" style="${big(W * 0.5, 8, 22)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>${ln(G('f1', ''))}${foot}`; break;
+    case 'grid10':
+      x = `${tt(16)}${pill}<div class="phbox"><span>${E(lbl || '🎯 التارجت:')}</span><b class="pnum" style="${big(W * 0.45, 7, 20)}">${esc(numT)}</b><span>${esc(unit.split('•')[0])}</span></div>
+      <div class="pg10">${Array.from({length: 10}, (_, k) => `<div class="${k === 9 ? 'last' : ''}"><small>${pAr((k + 1) * 10)}٪</small><b>${n ? pFmt(n * (k + 1) / 10) : '____'}</b><i></i></div>`).join('')}</div>${foot}`; break;
+    case 'vs':
+      x = `${tt(17)}${pill}<div class="pvs"><div><small>${E(lbl || '📅 أمس')}</small><div class="pnum" style="${big(W * 0.4, 11, 30)}">${esc(numT)}</div><small>${esc(unit.split('•')[0])}</small></div><em>⚔️<br><b>VS</b></em><div class="dsh"><small>${E(G('f1', '🔥 النهارده'))}</small><span></span><small>${esc(unit.split('•')[0])}</small></div></div>${ln(G('f2', '🏆 الفايز:'))}${foot}`; break;
+    case 'quote': {
+      const ql = pDate(title).split('\n'), qp = fitPt(ql, W - 4, 30, 34, PF);
+      x = `<div class="pq"><span class="qe">${esc(G('lbl', '🔥'))}</span><div class="qt" style="font-size:${qp.toFixed(1)}pt">${ql.map(esc).join('<br>')}</div>${sub ? `<div class="ppill">${E(sub)}</div>` : ''}<span class="qe">${esc(G('unit', '🔥'))}</span></div>${ln(G('f1', ''))}${foot}`; break; }
     default:
       x = `${tt(19)}${pill}<div class="pbk"><small>${E(lbl)}</small><div class="pnum" style="${big(W - 6, 13, 46)}">${esc(numT)}</div><small>${esc(unit)}</small></div>
       <div class="psm c">📈 خطوة بخطوة</div><div class="pms">${MS.map(m => `<div><em>${m.e}</em><small>${m.p}</small><b>${m.v}</b><i></i></div>`).join('')}</div>${ln(G('f1', '✅ المحقق لحد دلوقتي:'))}${ln(G('f2', '⏳ الباقي:'))}${foot}`;
@@ -1238,6 +1253,58 @@ const HYPE = [
   PV('team', 'يوم تاريخي', 'hero', {title: '🏆 خلّيه يوم تاريخي', sub: '📅 {date}', lbl: '🎯 هدف اليوم التاريخي', num: '25000', f1: '✍️ بعنا:', f2: '🏅 الأبطال:'}),
   PV('team', 'السلّم للتيم', 'ladder', {title: '🧗 نطلع سوا', sub: '{date}', lbl: '🎯 القمة:', num: '12000'})
 ];
+
+HYPE.push(
+  PV('day', 'الشبكة — ١٠ خطوات', 'grid10', {title: '🔟 عشر خطوات للتارجت', sub: '📅 {date}', num: '10000', motto: '✍️ علّم على كل خطوة توصلها'}),
+  PV('day', 'أمس ضد النهارده', 'vs', {title: '⚔️ نكسر رقم أمس', sub: '📅 {date}', num: '9850'}),
+  PV('day', 'جملة اليوم — نكسره', 'quote', {title: 'النهارده\nهنكسر التارجت', sub: '📅 {date}', lbl: '🔥', unit: '💪'}),
+  PV('day', 'جملة — كل زائر فرصة', 'quote', {title: 'كل زائر\nفرصة بيع', sub: '👓 افتح الكلام بابتسامة', lbl: '✨', unit: '😊'}),
+  PV('day', 'جملة — آخر ساعة', 'quote', {title: 'آخر ساعة\nأقوى ساعة', sub: '⏰ ما في وقت للراحة', lbl: '⚡', unit: '🔥'}),
+  PV('day', 'تارجت اليوم — صباح', 'hero', {title: '☀️ صباح التارجت', sub: '📅 {date}', lbl: '💰 هدفنا من أول اليوم', num: '11000', motto: '☕ بداية قوية = يوم قوي'}),
+  PV('day', 'الشبكة — نص اليوم', 'grid10', {title: '🕐 قبل العصر', sub: 'نوصل النص قبل الساعة ٦', lbl: '🎯 النص:', num: '6000'}),
+  PV('day', 'السباق — الليل', 'race', {title: '🌙 سباق الليل', sub: '{day}', lbl: '🏁 هدف الليل:', num: '8000', motto: '🔥 الليل لينا'}),
+  PV('day', 'دايرة الليل', 'ring', {title: '🌙 دايرة الليل', sub: '{day}', lbl: 'هدف الشيفت', num: '8500'}),
+  PV('day', 'تذكرة — فاتورة ألف', 'ticket', {title: '💎 فاتورة الألف', sub: '🎟️ تحدي الفاتورة الكبيرة', lbl: 'فاتورة فوق', num: '1000', f1: '🏅 أول واحد يعملها:', f2: '⏰ الساعة:'}),
+  PV('day', 'آخر نص ساعة', 'last', {title: '⏳ آخر نص ساعة ⏳', sub: '🔥 كل عميل دلوقتي ذهب', pct: '92', num: '950'}),
+  PV('day', 'السلّم — الشيفت', 'ladder', {title: '🧗 سلّم الشيفت', sub: '{day}', lbl: '🎯 هدف الشيفت:', num: '6000'}),
+  PV('month', 'الشهر — ١٠ خطوات', 'grid10', {title: '🗓️ الشهر في ١٠ خطوات', sub: '{month}', num: '320000'}),
+  PV('month', 'الشهر ضد اللي فات', 'vs', {title: '⚔️ نكسر الشهر اللي فات', sub: '{month}', lbl: '📅 الشهر اللي فات', num: '298000', f1: '🔥 الشهر ده'}),
+  PV('month', 'الأسبوع ضد اللي فات', 'vs', {title: '⚔️ أسبوع أقوى', sub: 'من ..... لـ .....', lbl: '📅 الأسبوع اللي فات', num: '71000', f1: '🔥 الأسبوع ده'}),
+  PV('month', 'جملة — شهر قوي', 'quote', {title: 'شهر قوي\nبيبدأ بيوم قوي', sub: '{month}', lbl: '🗓️', unit: '💪'}),
+  PV('month', 'أول الشهر', 'hero', {title: '🚀 أول الشهر', sub: '{month}', lbl: '💰 تارجت الشهر الجديد', num: '320000', f1: '✅ بعنا أول أسبوع:', f2: '⏳ الباقي:'}),
+  PV('month', 'نص الشهر', 'last', {title: '📍 نص الشهر 📍', sub: '{month}', pct: '48', num: '166000', lbl: 'باقي علينا 💪', f1: '✍️ المطلوب في اليوم:'}),
+  PV('month', 'الأسبوع — ترمومتر', 'thermo', {title: '🌡️ حرارة الأسبوع', sub: 'من ..... لـ .....', lbl: '🎯 تارجت الأسبوع', num: '75000'}),
+  PV('month', 'الأسبوع — سباق', 'race', {title: '🏎️ سباق الأسبوع', sub: 'من ..... لـ .....', num: '75000'}),
+  PV('month', 'الأسبوع — سلّم', 'ladder', {title: '🪜 سلّم الأسبوع', sub: 'من ..... لـ .....', num: '75000'}),
+  PV('month', 'الأسبوع — شريط', 'split', {title: '📅 تارجت الأسبوع', sub: 'من ..... لـ .....', lbl: '💰 المطلوب', num: '75000'}),
+  PV('month', 'آخر أسبوع', 'last', {title: '🔥 آخر أسبوع 🔥', sub: '{month}', pct: '80', num: '64000', f1: '✍️ المطلوب في اليوم:'}),
+  PV('month', 'تذكرة الشهر', 'ticket', {title: '🏆 تحدي الشهر', sub: '🎟️ {month}', lbl: 'لو قفلنا الشهر على', num: '320000', f1: '🎁 المكافأة:', f2: '🍽️ العزومة:'}),
+  PV('kpi', 'الفحوصات — ١٠ خطوات', 'grid10', {title: '👁️ عشر فحوصات', sub: '📅 {date}', lbl: '🎯 الهدف:', num: '10', unit: 'فحص'}),
+  PV('kpi', 'الطلبات — دايرة', 'ring', {title: '🛍️ عدد الطلبات', sub: '📅 {date}', lbl: 'الهدف', num: '20', unit: 'طلب • ORDERS'}),
+  PV('kpi', 'متوسط الفاتورة — أمس واليوم', 'vs', {title: '💰 متوسط الفاتورة', sub: '📅 {date}', lbl: '📅 أمس', num: '780', f1: '🔥 النهارده'}),
+  PV('kpi', 'نسبة التحويل — أمس واليوم', 'vs', {title: '🔄 نسبة التحويل', sub: '📅 {date}', lbl: '📅 أمس', num: '32', unit: '٪', f1: '🔥 النهارده'}),
+  PV('kpi', 'مؤشرات الأسبوع', 'note', {title: 'مؤشرات الأسبوع', sub: 'من ..... لـ .....', prow: 'المبيعات | ........\n*عدد الطلبات | ........\nمتوسط الفاتورة | ........\nالفحوصات | ........\nنسبة التحويل | ........', f1: 'THE OPTICAL CLUB', f2: 'كل رقم بيفرق 📈'}),
+  PV('kpi', 'تقفيلة اليوم', 'note', {title: 'تقفيلة اليوم', sub: '{date}', prow: 'Target | ........\nSales | ........\n*Orders | ........\nTraffic | ........\nATV | ........\nE.T | ........', f1: 'TBK', f2: 'END OF DAY REPORT'}),
+  PV('kpi', 'العدسات المميزة', 'hours', {title: '👓 العدسات المميزة', sub: '📅 {date}', lbl: '🎯 الهدف:', num: '6', unit: 'عدسة', prow: '💎 بروجريسيف\n🌓 فوتوكروميك\n💙 بلو كت\n🔬 هاي إندكس\n🇯🇵 كلاريفو'}),
+  PV('kpi', 'الفحص لطلب', 'race', {title: '👁️ من الفحص للطلب', sub: '📅 {date}', lbl: '🏁 الهدف:', num: '8', unit: 'طلب من الفحص', f1: '✅ حوّلنا:'}),
+  PV('kpi', 'متابعة العملاء', 'grid10', {title: '📱 متابعة العملاء', sub: '📅 {date}', lbl: '🎯 رسايل المتابعة:', num: '10', unit: 'رسالة'}),
+  PV('kpi', 'تقييمات العملاء', 'stamp', {title: '٥ نجوم', sub: '⭐ تقييمات اليوم', lbl: '⭐ العدد:', num: '', unit: '', f1: '💬 أحلى تعليق:'}),
+  PV('kpi', 'الإضافات — دايرة', 'ring', {title: '🛡️ الإضافات', sub: 'كوتنج • بلو كت • فوتو', lbl: 'الهدف', num: '10', unit: 'إضافة'}),
+  PV('kpi', 'هدف الساعة', 'ticket', {title: '⏱️ هدف الساعة', sub: '🎟️ من ..... لـ .....', lbl: 'المطلوب', num: '1500', f1: '✅ بعنا:', f2: '🏅 البطل:'}),
+  PV('team', 'حصة كل واحد — شيفتات', 'team', {title: '👥 حصة الشيفت', sub: '{day}', lbl: '🎯 تارجت الشيفت:', num: '6000', prow: 'إيهاب\nرزان'}),
+  PV('team', 'الأسماء — ١٠ خطوات', 'grid10', {title: '🤝 كل واحد يلوّن', sub: 'كل خانة باسم اللي وصّلها', lbl: '🎯 تارجت التيم:', num: '12000'}),
+  PV('team', 'جملة — سوا نوصل', 'quote', {title: 'سوا\nنوصل', sub: '🤝 فريق واحد.. هدف واحد', lbl: '🤝', unit: '🏆'}),
+  PV('team', 'جملة — إحنا قدها', 'quote', {title: 'إحنا\nقدها', sub: '💪 تيم تبوك بارك', lbl: '💪', unit: '🔥'}),
+  PV('team', 'جملة — شكرًا', 'quote', {title: 'شكرًا\nيا أبطال', sub: '🎉 {date}', lbl: '🎉', unit: '🏆'}),
+  PV('team', 'جملة — المعيار الذهبي', 'quote', {title: 'نظارة مظبوطة\n= عميل راجع', sub: '✨ المعيار الذهبي', lbl: '👓', unit: '✨'}),
+  PV('team', 'الصبح ضد الليل', 'vs', {title: '🆚 الصبح ضد الليل', sub: '{day}', lbl: '☀️ الصبح', num: '', f1: '🌙 الليل', f2: '🏆 الفايز:'}),
+  PV('team', 'ختم — يوم تاريخي', 'stamp', {title: 'يوم تاريخي', sub: '📅 {date}', lbl: '💰 بعنا:', num: '', f1: '🏆 الأبطال:'}),
+  PV('team', 'ختم — أسبوع مكسور', 'stamp', {title: 'أسبوع مكسور', sub: 'من ..... لـ .....', lbl: '💰 الأسبوع:', num: '', f1: '🎉 مبروك يا تيم'}),
+  PV('team', 'لوحة الشرف', 'note', {title: '🏅 لوحة الشرف', sub: '{date}', prow: '🥇 أعلى مبيعات | ........\n*💎 أكبر فاتورة | ........\n👁️ أكتر فحوصات | ........\n🛡️ أكتر إضافات | ........\n⭐ أحسن تقييم | ........', f1: 'THE OPTICAL CLUB', f2: 'شكرًا يا أبطال 💪'}),
+  PV('team', 'مهام الافتتاح', 'hours', {title: '🔑 قبل الافتتاح', sub: '📅 {date}', lbl: '🎯 تارجت اليوم:', num: '12000', prow: '🧹 تنظيف العرض\n🏷️ مراجعة الأسعار\n📦 جرد سريع\n🎯 كتابة التارجت\n☕ اجتماع ٥ دقايق'}),
+  PV('team', 'ماراثون الشهر للتيم', 'race', {title: '🏁 خط النهاية', sub: '{month}', lbl: '🏁 تارجت الشهر:', num: '320000', f1: '🏃 وصلنا لـ:'}),
+  PV('team', 'تذكرة العزومة', 'ticket', {title: '🍕 تذكرة العزومة', sub: '🎟️ لو كسرنا التارجت', lbl: 'لو وصلنا لـ', num: '15000', f1: '🍕 العزومة:', f2: '📅 يوم:'})
+);
 const HYPE_DIM = {colW: [28, 28, 29], headH: 11, rowH: 23, headFs: 14};
 function hypeTab() {
   const base = S.tabs.find(x => x.col !== MISC) || defTab(), t = JSON.parse(JSON.stringify(base));
@@ -1691,13 +1758,14 @@ function openPrint() {
   const sc = [['cur', `الصفحة دي بس (${tabLabel(t)})`], ['gen', `كل صفحات ${t.col} ${t.gen} (${pagesOf(t.col, t.gen).length})`], ['col', `كل صفحات ${t.col} (${S.tabs.filter(x => x.col === t.col).length})`], ['all', `كل الصفحات (${S.tabs.length})`], ['pick', 'اختيار صفحات معيّنة']];
   const m = modal(`<div class="sb"><b>طباعة 🖨️</b>
    <div class="grp" style="border:none;margin-top:6px;padding-top:0"><h4>اطبع إيه</h4>${sc.map(([k, v], i) => `<label style="display:block;padding:4px 0"><input type="radio" name="ps" value="${k}" ${i === 0 ? 'checked' : ''}> <span style="unicode-bidi:plaintext">${esc(v)}</span></label>`).join('')}<div id="pk"></div></div>
-   <div class="row" style="margin-top:6px">${IN_CLAUDE ? '' : '<button class="btn pri" id="pPr">طباعة على الطابعة 🖨️</button>'}<button class="btn ${IN_CLAUDE ? 'pri' : ''}" id="pPdf">حفظ PDF 📄</button><button class="btn" id="pX">إلغاء</button></div>
-   <p class="small" style="margin-top:10px">${IN_CLAUDE ? 'الطباعة المباشرة بتشتغل من رابط GitHub — هنا متاح حفظ PDF بس.' : 'في شاشة الطباعة اختار طابعة HP LaserJet مرة واحدة والمتصفح هيفتكرها بعد كده. خلّي الـScale على Default أو 100% مش Fit to paper عشان المقاسات تطلع مظبوطة.'}</p></div>`);
+   <div class="row" style="margin-top:6px">${IN_CLAUDE ? '' : '<button class="btn pri" id="pPr">طباعة على الطابعة 🖨️</button><button class="btn" id="pRoll">طابعة الرول 🧾</button>'}<button class="btn ${IN_CLAUDE ? 'pri' : ''}" id="pPdf">حفظ PDF 📄</button><button class="btn" id="pX">إلغاء</button></div>
+   <p class="small" style="margin-top:10px">${IN_CLAUDE ? 'الطباعة المباشرة بتشتغل من رابط GitHub — هنا متاح حفظ PDF بس.' : 'في شاشة الطباعة اختار طابعة HP LaserJet مرة واحدة والمتصفح هيفتكرها بعد كده. خلّي الـScale على Default أو 100% مش Fit to paper عشان المقاسات تطلع مظبوطة.<br>🧾 طابعة الرول (TM-T20II): بتطبع استيكرات المنوعات وحماس التارجت واحد تحت التاني بعرض 7.2 سم — اختار TM-T20II، والـ Margins خليها None.'}</p></div>`);
   const pick = () => { const v = m.querySelector('input[name=ps]:checked').value; m.querySelector('#pk').innerHTML = v === 'pick' ? `<div style="margin:6px 18px 0">${S.tabs.map((x, i) => `<label style="display:block;padding:3px 0"><input type="checkbox" value="${i}" ${i === cur ? 'checked' : ''}> <span style="direction:ltr;display:inline-block">${esc(tabLabel(x))}</span></label>`).join('')}</div>` : ''; };
   m.querySelectorAll('input[name=ps]').forEach(r => r.onchange = pick);
   const chosen = () => { const v = m.querySelector('input[name=ps]:checked').value; return v === 'cur' ? [T()] : v === 'gen' ? pagesOf(T().col, T().gen).map(i => S.tabs[i]) : v === 'col' ? S.tabs.filter(x => x.col === T().col) : v === 'all' ? S.tabs : [...m.querySelectorAll('#pk input:checked')].map(i => S.tabs[+i.value]); };
   m.querySelector('#pX').onclick = closeModal;
   m.querySelector('#pPdf').onclick = async () => { const tabs = chosen(); if (!tabs.length) return toast('اختار صفحة واحدة على الأقل'); closeModal(); await exportPdf(tabs); };
+  const rl = m.querySelector('#pRoll'); if (rl) rl.onclick = () => { const tabs = chosen(); if (!tabs.length) return toast('اختار صفحة واحدة على الأقل'); closeModal(); printRoll(tabs); };
   const pr = m.querySelector('#pPr'); if (pr) pr.onclick = () => { const tabs = chosen(); if (!tabs.length) return toast('اختار صفحة واحدة على الأقل'); closeModal(); printDirect(tabs); };
 }
 $('#bPdf').onclick = openPrint;
@@ -1765,6 +1833,17 @@ function printDirect(tabs) {
   Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))).then(() => setTimeout(() => {
     try { window.print(); } catch (e) { toast('الطباعة مش متاحة هنا — استخدم حفظ PDF'); }
   }, 60));
+}
+function printRoll(tabs) {
+  const RW = 72, keep = sel; sel = null; let h = '', n = 0;
+  tabs.forEach(t => { const L = layout(t); t.blocks.forEach((b, i) => { if (b.hidden || isGrid(b) || blkEmpty2(b)) return; const bx = L.boxes[i], sc = RW / bx.w; n++;
+    h += `<div class="rl" style="height:${(bx.h * sc).toFixed(2)}mm"><div style="position:absolute;left:0;top:0;width:${px(bx.w)};height:${px(bx.h)};transform:scale(${sc});transform-origin:0 0">${blk2HTML(t, b, {x: 0, y: 0, w: bx.w, h: bx.h}, i, false, false)}</div></div><div class="rcut">✂ - - - - - - - - - - - - - - - - - -</div>`; }); });
+  sel = keep;
+  if (!n) { toast('مفيش استيكرات منوعات أو حماس في الصفحات دي — الرول بيطبع استيكرات منوعات وحماس التارجت بس'); return; }
+  $('#pageStyle').textContent = '@page{size:80mm 297mm;margin:0}';
+  $('#printRoot').innerHTML = `<div class="roll">${h}</div>`;
+  toast(`في شاشة الطباعة اختار TM-T20II — ${n} استيكر`);
+  setTimeout(() => { try { window.print(); } catch (e) { toast('الطباعة مش متاحة هنا'); } }, 120);
 }
 const printFallback = printDirect;
 window.addEventListener('afterprint', () => { $('#printRoot').innerHTML = ''; });
