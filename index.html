@@ -128,7 +128,7 @@ body.hideqb .qb{display:none}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 .tb.hype{background:linear-gradient(135deg,#ff512f,#f09819);border-color:#ea580c;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.2)}
 .blk2.clr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.blk2 .emo{position:absolute;right:-4%;bottom:-6%;opacity:.2;line-height:1;pointer-events:none;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.blk2 .emo{position:absolute;right:-4%;bottom:-6%;opacity:.14;filter:grayscale(1);line-height:1;pointer-events:none;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .blk2 .gbar{display:flex;flex-direction:row-reverse;gap:2px;padding:2px 4px}
 .blk2 .gbar>div{flex:1;border:1.2px solid var(--bc,#000);background:rgba(255,255,255,.92);border-radius:2px;display:flex;align-items:flex-end;justify-content:center;font:700 7px Arial;color:#555;padding-bottom:1px}
 .hcard .pv{border-radius:6px}
@@ -1032,23 +1032,8 @@ function openGallery(tab, b) {
 }
 
 /* ---------- حماس التارجت ---------- */
-const PAL = {
-  fire: {bg: '#ff512f,#f09819', hc: '#7a1500', tc: '#ffffff', bc: '#7a1500'},
-  gold: {bg: '#fde68a,#f59e0b', hc: '#78350f', tc: '#451a03', bc: '#78350f'},
-  ocean: {bg: '#38bdf8,#1d4ed8', hc: '#0b2a6b', tc: '#ffffff', bc: '#0b2a6b'},
-  mint: {bg: '#6ee7b7,#059669', hc: '#064e3b', tc: '#ffffff', bc: '#064e3b'},
-  purple: {bg: '#c084fc,#6d28d9', hc: '#2e1065', tc: '#ffffff', bc: '#2e1065'},
-  pink: {bg: '#f9a8d4,#db2777', hc: '#500724', tc: '#ffffff', bc: '#500724'},
-  night: {bg: '#312e81,#0f0c3d', hc: '#facc15', htc: '#1e1b4b', tc: '#fde047', bc: '#facc15'},
-  lime: {bg: '#ecfccb,#a3e635', hc: '#365314', tc: '#1a2e05', bc: '#365314'},
-  sky: {bg: '#f0f9ff,#bae6fd', hc: '#0369a1', tc: '#0c4a6e', bc: '#0369a1'},
-  cream: {bg: '#fffbeb,#fed7aa', hc: '#ea580c', tc: '#7c2d12', bc: '#ea580c'},
-  red: {bg: '#f87171,#b91c1c', hc: '#450a0a', tc: '#ffffff', bc: '#450a0a'},
-  teal: {bg: '#5eead4,#0f766e', hc: '#042f2e', tc: '#ffffff', bc: '#042f2e'},
-  bgold: {bg: '#1f2937,#030712', hc: '#f59e0b', htc: '#111827', tc: '#fbbf24', bc: '#f59e0b'},
-  sunset: {bg: '#f43f5e,#f59e0b', hc: '#4c0519', tc: '#ffffff', bc: '#4c0519'},
-  royal: {bg: '#1e3a8a,#7c3aed', hc: '#fbbf24', htc: '#1e1b4b', tc: '#ffffff', bc: '#fbbf24'}
-};
+const BW = {bg: '#ffffff', hc: '#000000', htc: '#ffffff', tc: '#000000', bc: '#000000'}, BWG = {bg: '#ffffff,#ebebeb', hc: '#000000', htc: '#ffffff', tc: '#000000', bc: '#000000'}, BWL = {bg: '#ffffff', hc: '#d4d4d4', htc: '#000000', tc: '#000000', bc: '#000000'};
+const PAL = {fire: BW, gold: BWL, ocean: BWG, mint: BW, purple: BWG, pink: BWL, night: BW, lime: BWL, sky: BWG, cream: BWL, red: BW, teal: BWG, bgold: BW, sunset: BWG, royal: BW};
 const HCATS = [['goal', 'عدّادات التارجت 🎯'], ['num', 'أرقام ونِسَب 📊'], ['cheer', 'جمل حماس 🔥'], ['team', 'الفريق والتحديات 🏆']];
 const HYPE = [
   ['goal', 'عدّاد النار', 'goal', 'fire', 'تارجت اليوم 🎯', 'يلا نكسره 🔥', 'كل فاتورة بتقرّبنا', '🔥'],
@@ -1126,7 +1111,7 @@ function openHype(tab, b) {
     m.querySelectorAll('[data-gc]').forEach(x => x.classList.toggle('on', x.dataset.gc === hypeCat));
     m.querySelectorAll('.hcard').forEach(c => c.onclick = () => pickHype(HYPE[+c.dataset.h], tab, b));
   };
-  const m = modal(`<div class="sb"><b>حماس التارجت 🔥 <span class="small">(${HYPE.length} قالب ملوّن — مقاس 8.5 × 8 سم)</span></b><div class="small">كل الكلام والإيموجي والألوان بتتعدّل بعد ما تختار القالب. اطبعها من «طباعة على الطابعة» عشان الألوان والعربي يطلعوا صح</div><div class="kchips" style="margin-top:10px;position:sticky;top:0;background:#fff;padding:6px 0;z-index:2"><button class="kchip" data-gc="all">الكل</button>${HCATS.map(([c, n]) => `<button class="kchip" data-gc="${c}">${n}</button>`).join('')}</div><div id="gBody"></div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
+  const m = modal(`<div class="sb"><b>حماس التارجت 🔥 <span class="small">(${HYPE.length} قالب أبيض وأسود للطباعة — مقاس 8.5 × 8 سم)</span></b><div class="small">كل الكلام والإيموجي والألوان بتتعدّل بعد ما تختار القالب. اطبعها من «طباعة على الطابعة» عشان العربي والإيموجي يطلعوا صح، ولو حبيت لون غيّره من «الألوان والإيموجي»</div><div class="kchips" style="margin-top:10px;position:sticky;top:0;background:#fff;padding:6px 0;z-index:2"><button class="kchip" data-gc="all">الكل</button>${HCATS.map(([c, n]) => `<button class="kchip" data-gc="${c}">${n}</button>`).join('')}</div><div id="gBody"></div><div class="row" style="margin-top:12px"><button class="btn" id="gX">إغلاق</button></div></div>`);
   m.classList.add('wide');
   m.querySelector('#gX').onclick = closeModal;
   m.querySelectorAll('[data-gc]').forEach(x => x.onclick = () => { hypeCat = x.dataset.gc; draw(); });
