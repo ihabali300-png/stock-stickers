@@ -1900,7 +1900,7 @@ function printRoll(tabs, only) {
     h += `<div class="rl" style="height:${(bx.h * sc).toFixed(2)}mm"><div style="position:absolute;left:0;top:0;width:${px(bx.w)};height:${px(bx.h)};transform:scale(${sc});transform-origin:0 0">${blk2HTML(t, b, {x: 0, y: 0, w: bx.w, h: bx.h}, i, false, false)}</div></div><div class="rcut">✂ - - - - - - - - - - - - - - - - - -</div>`; }); });
   sel = keep;
   if (!n) { toast('مفيش استيكرات منوعات أو حماس في الصفحات دي — الرول بيطبع استيكرات منوعات وحماس التارجت بس'); return; }
-  const ph = Math.max(Math.ceil(tot + (n - 1) * 5.5 + 9), 92); /* page must be taller than 79mm wide, or Chrome turns it landscape */ $('#pageStyle').textContent = `@page{size:3.12in ${ph}mm;margin:0}`;
+  const ph = Math.max(Math.ceil(tot + (n - 1) * 5.5 + 9), 95); /* page must be taller than 79mm wide, or Chrome turns it landscape */ $('#pageStyle').textContent = `@page{size:3.12in ${ph}mm;margin:0}`;
   $('#printRoot').innerHTML = `<div class="roll">${h}</div>`;
   toast(`في شاشة الطباعة اختار TM-T20II — ${n} ${only != null ? 'تيكت' : 'استيكر'}`);
   setTimeout(() => { try { window.print(); } catch (e) { toast('الطباعة مش متاحة هنا'); } }, 120);
