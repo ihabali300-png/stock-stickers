@@ -128,9 +128,9 @@ body.hideqb .qb{display:none}
 .mbox.wide .pgal{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .tb.gal{background:#fff7ed;border-color:#fdba74;color:#9a3412}
 .blk2.pstb{border:none;background:#fff}
-.mbox.svcw{max-width:min(1000px,95vw)!important;width:min(1000px,95vw)!important;max-height:94vh}
-.svcm{font-size:17px}.svcm>b{font-size:24px!important}.svcm .fld label{font-size:17px;font-weight:800;color:#374151}.svcm input[type=text],.svcm textarea{font-size:19px;padding:12px 14px}
-.svcm .svg{font-size:19px!important;margin:8px 2px 6px!important}.svcm .svcol label,.svcm .svl label{font-size:18.5px!important;font-weight:800!important;color:#111!important;min-height:50px;padding:8px 12px!important}.svcm .svl label{flex-direction:row!important;min-height:50px}.svcm .fld{margin-bottom:8px}
+.mbox.svcw{max-width:min(1000px,95vw)!important;width:min(1000px,95vw)!important;max-height:92vh;overflow:auto}
+.svcm{font-size:17px}.svcm>b{font-size:24px!important}.svcm .fld label{font-size:17px;font-weight:800;color:#374151}.svcm input[type=text],.svcm textarea{font-size:18px;padding:9px 14px}.svcm textarea{min-height:56px!important;height:56px}
+.svcm .svg{font-size:19px!important;margin:8px 2px 6px!important}.svcm .svcol label,.svcm .svl label{font-size:17px!important;font-weight:800!important;color:#111!important;min-height:42px;padding:6px 12px!important}.svcm .svl label{flex-direction:row!important;min-height:42px}.svcm .fld{margin-bottom:8px}
 .svcm .row:last-child{position:sticky;bottom:-18px;background:#fff;padding:10px 0 12px;margin-bottom:-18px;box-shadow:0 -8px 12px -8px rgba(0,0,0,.12)}.svcm .svcol input,.svcm .svl input{width:22px!important;height:22px!important}.svcm .btn{font-size:17px;padding:13px 18px}
 body.team .sheet{font-size:16px}body.team .sheet .fld label,body.team .sheet .step{font-size:15px}body.team .sheet input,body.team .sheet textarea,body.team .sheet select{font-size:17px}body.team .sheet .kchip,body.team .sheet .btn,body.team .sheet details.fold>summary{font-size:15px}body.team .sheet .hdr b{font-size:18px}
 .svc3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:start}.svcol{display:flex;flex-direction:column;gap:5px}.svcol label{display:flex!important;align-items:center;gap:6px;padding:7px 6px!important;margin:0!important;font-weight:700;font-size:12px;line-height:1.25;color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:9px;min-height:44px}.svcol input{width:17px!important;height:17px!important;flex:none;accent-color:#0f766e}.svcol label:has(input:checked){background:#ecfdf5}.svc3 .svg{text-align:center;font-size:12.5px}
@@ -265,21 +265,21 @@ body.bkopen .stage{padding-bottom:80vh}
 body.team{--t-bg:#f4f7f6;--t-card:#fff;--t-line:#dfe6e3;--t-ink:#10231d;--t-mut:#5b6b66;--t-pri:#0f766e;--t-pri-2:#e6f4f1;--t-acc:#ea580c;--t-r:12px;background:var(--t-bg)!important;color:var(--t-ink)}
 body.team .top{background:var(--t-card);border-bottom:1px solid var(--t-line);box-shadow:none}
 body.team .tin{max-width:1320px;padding:0 24px}
-body.team .hero{padding:22px 0 4px}
-body.team .hero h1{font-size:30px;color:var(--t-ink)!important;gap:12px}
+body.team .hero{padding:14px 0 0}body.team .hero p{display:none}
+body.team .hero h1{font-size:26px;color:var(--t-ink)!important;gap:12px}
 body.team .hero p{font-size:15px;color:var(--t-mut);margin-top:4px}
 body.team .status{position:absolute;left:0;right:auto;top:26px;width:auto;font-size:13px}
-body.team .nav{padding-top:14px}
+body.team .nav{padding-top:10px}
 body.team .mrow{display:inline-flex;width:auto;background:#eaf0ee;border-radius:14px;padding:5px;gap:4px}
 body.team .mt,body.team .mt.svc,body.team .mt.misc{flex:none;min-width:230px;max-width:none;border:none;background:transparent;border-radius:10px;padding:10px 28px;flex-direction:row;justify-content:center;gap:10px;transform:none;box-shadow:none;cursor:pointer;transition:background .2s,box-shadow .2s}
 body.team .mt b{font-size:19px;color:var(--t-mut)!important}body.team .mt small{font-size:13px;color:var(--t-mut)!important;font-weight:600}
 body.team .mt:hover{background:rgba(255,255,255,.6)}
 body.team .mt.on,body.team .mt.svc.on,body.team .mt.misc.on{background:var(--t-card);box-shadow:0 1px 3px rgba(16,35,29,.14)}
 body.team .mt.on b{color:var(--t-pri)!important}
-body.team .prow{margin-top:16px;gap:8px}body.team .prow .lbl{font-size:15px;color:var(--t-mut)}
+body.team .prow{margin-top:10px;gap:8px}body.team .prow .lbl{font-size:15px;color:var(--t-mut)}
 body.team .pg{min-width:42px;height:42px;font-size:16px;border-radius:10px;border-color:var(--t-line);cursor:pointer}
 body.team .pg.on{background:var(--t-pri);border-color:var(--t-pri);color:#fff}
-body.team .bar{justify-content:center;border-top:none;margin-top:4px;padding:12px 0 18px}
+body.team .bar{justify-content:center;border-top:none;margin-top:0;padding:10px 0 12px}
 body.team .tools{width:100%;flex-wrap:wrap;justify-content:center;gap:10px;overflow:visible}
 body.team .tb{font-size:16px;padding:10px 20px;min-height:46px;border-radius:var(--t-r);border-color:var(--t-line);cursor:pointer;transition:background .2s,border-color .2s}
 body.team .tb:hover{border-color:var(--t-pri);background:var(--t-pri-2)}
@@ -288,14 +288,12 @@ body.team .tb.hype{background:var(--t-acc);border-color:var(--t-acc);color:#fff;
 body.team .tb.gal{background:#fff;color:var(--t-ink);border-color:var(--t-line)}
 body.team #hideQb,body.team label.tb.chk,body.team #bSet{display:none!important}
 body.team.tsvc #bGal,body.team.tsvc #bHype,body.team.tsvc .qb{display:none!important}
-body.team .stage{max-width:1320px;margin:0 auto;padding:28px 24px 120px}
+body.team .stage{max-width:1320px;margin:0 auto;padding:18px 24px 80px}
 body.team .pagewrap{border-radius:6px;box-shadow:0 1px 2px rgba(16,35,29,.06),0 8px 28px rgba(16,35,29,.08)}
 body.team .hint{font-size:15px;margin-top:16px}
 body.team .sheet input[type=text],body.team .sheet input[type=number],body.team .sheet textarea,body.team .sheet select,body.team .mbox input[type=text],body.team .mbox textarea{min-height:46px;border-radius:10px}
 body.team .mbox{border-radius:18px}
 body.team :focus-visible{outline:3px solid rgba(15,118,110,.45);outline-offset:2px}
-@media (min-width:1700px) and (max-width:2199px){body.team{zoom:1.12}}
-@media (min-width:2200px){body.team{zoom:1.3}}
 @media print{body.team{zoom:1!important}}
 @media (prefers-reduced-motion:reduce){body.team *{transition:none!important}}
 /* sheet */
