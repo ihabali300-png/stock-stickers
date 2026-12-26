@@ -294,7 +294,7 @@ body.shopen .stage{padding-bottom:62vh}
 table.prev{border-collapse:collapse;font-size:12px;direction:ltr;width:100%}
 table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-space:nowrap}
 #printRoot{display:none}
-#printRoot .roll{width:3.12in;padding:2mm 3.6mm 0}#printRoot .rl{position:relative;width:72mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid}#printRoot .rcut{font:9px Arial;color:#000;text-align:center;margin:1.5mm 0;letter-spacing:1px}#printRoot .rcut:last-child{display:none}
+#printRoot .roll{width:80mm;padding:2mm 4mm 0}#printRoot .rl{position:relative;width:72mm;overflow:hidden;break-inside:avoid;page-break-inside:avoid}#printRoot .rcut{font:9px Arial;color:#000;text-align:center;margin:1.5mm 0;letter-spacing:1px}#printRoot .rcut:last-child{display:none}
 @media print{
   body>*:not(#printRoot){display:none!important}
   #printRoot{display:block}
@@ -1900,7 +1900,7 @@ function printRoll(tabs, only) {
     h += `<div class="rl" style="height:${(bx.h * sc).toFixed(2)}mm"><div style="position:absolute;left:0;top:0;width:${px(bx.w)};height:${px(bx.h)};transform:scale(${sc});transform-origin:0 0">${blk2HTML(t, b, {x: 0, y: 0, w: bx.w, h: bx.h}, i, false, false)}</div></div><div class="rcut">✂ - - - - - - - - - - - - - - - - - -</div>`; }); });
   sel = keep;
   if (!n) { toast('مفيش استيكرات منوعات أو حماس في الصفحات دي — الرول بيطبع استيكرات منوعات وحماس التارجت بس'); return; }
-  const ph = Math.max(Math.ceil(tot + (n - 1) * 5.5 + 9), 95); /* page must be taller than 79mm wide, or Chrome turns it landscape */ $('#pageStyle').textContent = `@page{size:3.12in ${ph}mm;margin:0}`;
+  $('#pageStyle').textContent = '@page{size:80mm 297mm;margin:0}'; /* same as the roll driver paper (ZPrinter 80x297), so Chrome keeps it top-aligned with no headers; the driver stops after the content */
   $('#printRoot').innerHTML = `<div class="roll">${h}</div>`;
   toast(`في شاشة الطباعة اختار TM-T20II — ${n} ${only != null ? 'تيكت' : 'استيكر'}`);
   setTimeout(() => { try { window.print(); } catch (e) { toast('الطباعة مش متاحة هنا'); } }, 120);
