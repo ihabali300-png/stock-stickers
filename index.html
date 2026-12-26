@@ -264,6 +264,10 @@ body.shopen .stage{padding-bottom:62vh}
  body.shopen .top{margin-left:380px}
 }
 .sheet.open{transform:none}
+.step{font-size:13px;font-weight:900;color:#0f766e;margin:14px 0 8px;display:flex;align-items:center;gap:6px}.step:first-child{margin-top:0}.step small{color:#6b7280;font-weight:700}
+details.fold{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:0 0 8px;background:#fafafa}details.fold>summary{cursor:pointer;list-style:none;padding:11px 0;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary:after{content:'▾';color:#9ca3af;transition:transform .15s}details.fold[open]>summary:after{transform:rotate(180deg)}details.fold[open]{background:#fff;padding-bottom:10px}
+.sfoot{position:sticky;bottom:-18px;margin:14px -14px -18px;padding:10px 14px 12px;background:linear-gradient(transparent,#fff 30%);display:flex;z-index:3}.sfoot .btn{flex:1;padding:12px;font-size:15px}
+
 body.team .sheet{inset:auto;left:50%;top:50%;width:min(620px,94vw);max-height:86vh;border-radius:18px;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .18s,opacity .18s;box-shadow:0 0 0 100vmax rgba(15,23,42,.35),0 20px 60px rgba(0,0,0,.25)}
 body.team .sheet.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
 body.team.shopen .stage,body.team.shopen .top{margin-left:0!important;padding-bottom:140px}
@@ -707,6 +711,11 @@ function askText(title, val) {
     m.querySelector('#aY').onclick = () => { closeModal(); res(i.value.trim()); };
     m.querySelector('#aN').onclick = () => { closeModal(); res(null); };
   });
+}
+const GOPEN = {};
+function foldGroups(root) {
+  root.querySelectorAll('.grp').forEach(g => { const h4 = g.querySelector(':scope > h4'); if (!h4) return; const k = g.dataset.g || h4.textContent, d = document.createElement('details'); d.className = 'grp fold'; d.open = !!GOPEN[k];
+    const sm = document.createElement('summary'); sm.textContent = h4.textContent; h4.remove(); d.appendChild(sm); while (g.firstChild) d.appendChild(g.firstChild); g.replaceWith(d); d.addEventListener('toggle', () => { GOPEN[k] = d.open; }); });
 }
 function openSheet(title, html) { const keep = $('#sheet').scrollTop; $('#shT').textContent = title; $('#shB').innerHTML = html; const was = $('#sheet').classList.contains('open'); $('#sheet').classList.add('open'); document.body.classList.add('shopen'); if (was) $('#sheet').scrollTop = keep; if (!was) setTimeout(() => render(true), 210); return $('#shB'); }
 function closeSheet() { closeSheetQuiet(); sel = null; setTimeout(() => render(true), 210); }
@@ -1402,12 +1411,14 @@ function openPosterEd(tab, b) {
   let h = b.lay === 'svc' ? '' : `<button class="btn" data-a="hype" style="width:100%;margin-bottom:10px;padding:9px;background:linear-gradient(135deg,#ff512f,#f09819);color:#fff;border:none">غيّر التصميم — حماس التارجت 🔥 (${HYPE.length} تصميم)</button>`;
   if (b.lay === 'svc') h = `<button class="btn pri" data-a="roll1" style="width:100%;margin-bottom:10px;padding:10px">🧾 اطبع التيكت ده على طابعة الرول</button>`;
   h += F.map(k => k === 'chk' ? `<div class="fld"><label>${PLBL[k]}</label><div class="kchips">${SVCO.map(o => `<button class="kchip ${String(b.chk || '').split(',').includes(o) ? 'on' : ''}" data-chk="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>` : k === 'notes' ? `<div class="fld"><label>${PLBL[k]}</label><textarea dir="auto" rows="2" data-pk="${k}">${esc(b[k] || '')}</textarea></div>` : k === 'prow' ? `<div class="fld"><label>${PLBL[k]}</label><textarea dir="auto" rows="5" data-pk="${k}">${esc(b[k] || '')}</textarea></div>` : `<div class="fld"><label>${PLBL[k]}</label><input type="text" dir="auto" data-pk="${k}" value="${esc(b[k] ?? dflt[k] ?? '')}" ${k === 'num' || k === 'pct' ? 'inputmode="decimal"' : ''}></div>`).join('');
-  h += `<div class="grp"><h4>استخدمه كقالب</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn dan" data-a="unp">رجّعه استيكر عادي 🧹</button></div></div>`;
-  const body = openSheet(`${b.lay === 'svc' ? 'تيكت' : 'بوستر'} مربع ${sel.b + 1}`, h);
+  h += `<div class="grp" data-g="tpl"><h4>📑 نسخ وتكرار</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn dan" data-a="unp">رجّعه استيكر عادي 🧹</button></div></div>`;
+  h += `<div class="sfoot"><button class="btn pri" data-a="done">تم ✓</button></div>`;
+  const body = openSheet(`${b.lay === 'svc' ? 'تيكت' : 'بوستر'} مربع ${sel.b + 1}`, h); foldGroups(body);
   body.oninput = e => { const k = e.target.dataset.pk; if (!k) return; b[k] = e.target.value; changed(); };
   body.onclick = e => { const ck = e.target.closest('[data-chk]'); if (ck) { const v = ck.dataset.chk, a = String(b.chk || '').split(',').filter(Boolean); b.chk = (a.includes(v) ? a.filter(x => x !== v) : a.concat(v)).join(','); ck.classList.toggle('on'); changed(); return; }
     const btn = e.target.closest('[data-a]'); if (!btn) return; const a = btn.dataset.a, clone = () => JSON.parse(JSON.stringify(b));
     if (a === 'hype') openHype(tab, b);
+    if (a === 'done') { closeSheet(); return; }
     if (a === 'roll1') printRoll([tab], sel.b);
     if (a === 'cpNext') { const n = sel.b + 1; if (n >= tab.blocks.length) return toast('ده آخر مربع في الصفحة'); tab.blocks[n] = clone(); sel.b = n; changed(); openEditor(); toast('اتنسخ ✓'); }
     if (a === 'cpEmpty') { let n = 0; tab.blocks.forEach((x, i) => { if (i !== sel.b && blkEmpty2(x)) { tab.blocks[i] = clone(); n++; } }); changed(); toast(n ? `اتكرر في ${n} مربع ✓` : 'مفيش مربعات فاضية'); }
@@ -1417,10 +1428,10 @@ function openPosterEd(tab, b) {
 function openEditor2(tab, b) {
   if (b.kind === 'poster') return openPosterEd(tab, b);
   const kind = b.kind, hd = hdrOf(b);
-  let h = `<button class="btn pri" data-a="gal" style="width:100%;margin-bottom:12px;padding:9px">قوالب جاهزة 🎨 (${PRESETS.length} قالب)</button>` + kindChips(b);
+  let h = `<button class="btn pri" data-a="gal" style="width:100%;margin-bottom:8px;padding:10px">قوالب جاهزة 🎨 (${PRESETS.length} قالب)</button><div class="grp" data-g="kind"><h4>🔧 غيّر شكل الاستيكر يدوي</h4>${kindChips(b)}</div><div class="step">② اكتب الكلام</div>`;
   h += `<div class="fld"><label>شكل العنوان</label><div class="kchips">${[['gray', 'رمادي'], ['white', 'أبيض'], ['black', 'أسود'], ['none', 'من غير عنوان']].map(([k, n]) => `<button class="kchip ${hd === k ? 'on' : ''}" data-hdr="${k}">${n}</button>`).join('')}</div></div>`;
   if (hd !== 'none') h += `<div class="fld"><label>العنوان (الشريط اللي فوق)</label><input type="text" data-k="head" value="${esc(b.head[0] || '')}" dir="auto"></div>`;
-  if (tab.hype || b.bg) h = `<button class="btn" data-a="hype" style="width:100%;margin-bottom:8px;padding:9px;background:linear-gradient(135deg,#ff512f,#f09819);color:#fff;border:none">حماس التارجت 🔥 (${HYPE.length} قالب)</button>` + h;
+  h = `<div class="step">① اختار تصميم جاهز</div>` + (tab.hype || b.bg || TEAM ? `<button class="btn" data-a="hype" style="width:100%;margin-bottom:8px;padding:10px;background:linear-gradient(135deg,#ff512f,#f09819);color:#fff;border:none">حماس التارجت 🔥 (${HYPE.length} تصميم)</button>` : '') + h;
   const L1 = {goal: 'الجملة الكبيرة (كل سطر لوحده)', list: 'الموديلات (كل واحد في سطر)', cols2: 'الموديلات (كل واحد في سطر)', check: 'المهام (كل مهمة في سطر)', quad: 'الـ4 خانات (كل خانة في سطر)', table3: 'الصفوف (كل صف في سطر، والأعمدة بينها |)', split2: 'النص الأول', stack2: 'النص اللي فوق', numsub: 'الرقم أو الكلمة الكبيرة'};
   if (kind === 'table3') h += `<div class="fld"><label>عناوين الأعمدة (بينها |)</label><input type="text" class="ltr" data-k="cols" value="${esc(b.cols || 'MODEL | QTY | NOTE')}"></div>`;
   if (['label', 'side', 'foot', 'list', 'cols2', 'check', 'quad', 'table3', 'split2', 'stack2', 'numsub', 'goal'].includes(kind)) h += `<div class="fld"><label>${L1[kind] || 'النص الكبير (كل سطر لوحده)'}</label><textarea dir="auto" rows="${['list', 'cols2', 'check', 'table3'].includes(kind) ? 7 : 4}" data-k="body">${esc(b.body || '')}</textarea></div>`;
@@ -1429,16 +1440,17 @@ function openEditor2(tab, b) {
   if (kind === 'two') b.items.forEach((it, r) => { const im = imgTwo(tab, it); h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="opc-170034"><div class="thumb" style="width:64px;height:40px">${im ? `<img src="${im.d}">` : ''}</div><button class="btn" data-a="img2" data-r="${r}">صورة 📷</button></div></div>`; });
   if (kind === 'qrlist') b.items.forEach((it, r) => { h += `<div class="fld"><label>صف ${r + 1}</label><div class="row" style="flex-wrap:nowrap"><input type="text" class="ltr" style="flex:1" data-tr="${r}" value="${esc(it.t[0] || '')}" placeholder="رقم الموديل"><input type="text" class="ltr" style="flex:1.4" data-tq="${r}" value="${esc(it.q || '')}" placeholder="${esc(qrTwo({t: it.t}) || 'كود الـQR')}"></div></div>`; });
   if (['two', 'side', 'qrlist'].includes(kind)) h += `<div class="row"><button class="btn" data-a="addRow2">صف زيادة ➕</button><button class="btn" data-a="delRow2">صف أقل ➖</button></div>`;
-  h += `<div class="grp"><h4>الخط والستايل ✍️</h4><div class="fld"><select class="fsel" data-k="font">${FONTS.map(f => `<option value="${f[0]}" ${(b.font || 'arial') === f[0] ? 'selected' : ''} style="font-family:${f[2].replace(/"/g, "'")}">${f[1]}</option>`).join('')}</select></div>
+  h += `<div class="step">③ لمسات إضافية <small>(اختياري)</small></div><div class="grp" data-g="font"><h4>✍️ الخط والستايل</h4><div class="fld"><select class="fsel" data-k="font">${FONTS.map(f => `<option value="${f[0]}" ${(b.font || 'arial') === f[0] ? 'selected' : ''} style="font-family:${f[2].replace(/"/g, "'")}">${f[1]}</option>`).join('')}</select></div>
    <div class="fld"><label>التخانة</label><div class="kchips">${[[400, 'عادي'], [700, 'عريض'], [900, 'تقيل جدًا']].map(([v, n]) => `<button class="kchip ${(b.fw || 700) === v ? 'on' : ''}" data-fw="${v}">${n}</button>`).join('')}</div></div>
    <div class="row" style="margin-bottom:10px"><button class="tog ${b.it ? 'on' : ''}" data-tg="it" style="font-style:italic">I مايل</button><button class="tog ${b.ul ? 'on' : ''}" data-tg="ul" style="text-decoration:underline">U تحته خط</button><button class="tog ${b.up ? 'on' : ''}" data-tg="up">AA حروف كبيرة</button><button class="tog ${b.hf ? 'on' : ''}" data-tg="hf">نفس الخط للعنوان</button></div>
    <div class="fld"><label>أقصى حجم للخط (بيصغر لوحده لو النص طويل)</label><input type="number" step="1" min="6" data-k="fs" value="${b.fs || (kind === 'list' || kind === 'cols2' ? 14 : kind === 'two' || kind === 'qrlist' ? 15 : 26)}"></div></div>`;
   const g2 = String(b.bg || '').split(','), cv = (v, d) => /^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim() : d;
-  h += `<div class="grp"><h4>الألوان والإيموجي 🌈</h4><div class="colrow">${[['bg1', 'الخلفية 1', cv(g2[0], '#ffffff')], ['bg2', 'الخلفية 2', cv(g2[1] || g2[0], '#ffffff')], ['hc', 'شريط العنوان', cv(b.hc, '#cfcfcf')], ['htc', 'خط العنوان', cv(b.htc, '#000000')], ['tc', 'لون الخط', cv(b.tc, '#000000')], ['bc', 'الإطار والخطوط', cv(b.bc, '#000000')]].map(([k, n, v]) => `<label>${n}<input type="color" data-clr="${k}" value="${v}"></label>`).join('')}</div>
+  h += `<div class="grp" data-g="clr"><h4>🌈 الألوان والإيموجي</h4><div class="colrow">${[['bg1', 'الخلفية 1', cv(g2[0], '#ffffff')], ['bg2', 'الخلفية 2', cv(g2[1] || g2[0], '#ffffff')], ['hc', 'شريط العنوان', cv(b.hc, '#cfcfcf')], ['htc', 'خط العنوان', cv(b.htc, '#000000')], ['tc', 'لون الخط', cv(b.tc, '#000000')], ['bc', 'الإطار والخطوط', cv(b.bc, '#000000')]].map(([k, n, v]) => `<label>${n}<input type="color" data-clr="${k}" value="${v}"></label>`).join('')}</div>
    <div class="fld" style="margin-top:8px"><label>إيموجي كبير باهت في الخلفية (سيبه فاضي لو مش عاوزه)</label><input type="text" data-k="emo" value="${esc(b.emo || '')}" placeholder="🔥"></div>
    <div class="row"><button class="btn" data-a="noclr">شيل الألوان ⬜</button></div></div>`;
-  h += `<div class="grp"><h4>استخدمه كقالب</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn" data-a="hide">إخفاء المربع 👁️</button><button class="btn dan" data-a="clear2">تفريغ 🧹</button></div></div>`;
-  const body = openSheet(`استيكر مربع ${sel.b + 1}`, h);
+  h += `<div class="grp" data-g="tpl"><h4>📑 نسخ وتكرار</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn" data-a="hide">إخفاء المربع 👁️</button><button class="btn dan" data-a="clear2">تفريغ 🧹</button></div></div>`;
+  h += `<div class="sfoot"><button class="btn pri" data-a="done">تم ✓</button></div>`;
+  const body = openSheet(`استيكر مربع ${sel.b + 1}`, h); foldGroups(body);
   body.oninput = e => {
     const el = e.target, k = el.dataset.k;
     if (k === 'head') b.head[0] = el.value; else if (k === 'body') b.body = el.value; else if (k === 'body2') b.body2 = el.value; else if (k === 'cols') b.cols = el.value; else if (k === 'f1') b.f1 = el.value; else if (k === 'f2') b.f2 = el.value; else if (k === 'emo') b.emo = el.value.trim();
@@ -1456,6 +1468,7 @@ function openEditor2(tab, b) {
     const btn = e.target.closest('[data-a]'); if (!btn) return; const a = btn.dataset.a;
     const clone = () => JSON.parse(JSON.stringify(b));
     if (a === 'gal') openGallery(tab, b);
+    if (a === 'done') { closeSheet(); return; }
     if (a === 'hype') openHype(tab, b);
     if (a === 'noclr') { ['bg', 'hc', 'htc', 'tc', 'bc', 'emo'].forEach(k => delete b[k]); changed(); openEditor(); }
     if (a === 'img2') { img2Row = +btn.dataset.r; $('#fImg').value = ''; $('#fImg').click(); }
