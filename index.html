@@ -219,6 +219,7 @@ body.hideqb .qb{display:none}
 .colrow{display:flex;flex-wrap:wrap;gap:8px}.colrow label{display:flex;flex-direction:column;align-items:center;font-size:11px;gap:2px}.colrow input[type=color]{width:44px;height:32px;border:1px solid var(--line);border-radius:8px;padding:1px;background:#fff}
 .mt.misc{border-style:solid;background:linear-gradient(135deg,#fff7ed,#fff)}
 .mt.misc.on{background:var(--ink)}
+body.team .srch,body.team #bSort,body.team #bNew,body.team #bBulk{display:none!important}body.team .mrow{justify-content:center}body.team .mt{min-width:200px}
 .mt.svc{border:2px solid #0f766e;background:linear-gradient(135deg,#ecfdf5,#fff);transform:scale(1.06);box-shadow:0 4px 14px rgba(15,118,110,.18)}.mt.svc b{color:#0f766e}.mt.svc.on{background:#0f766e}.mt.svc.on b{color:#fff}
 .blk tr.rsel td{background:#ccfbf1}
 .blk .noqr{color:#dc2626;font-family:Cairo;font-size:13px}
@@ -340,6 +341,15 @@ table.prev td,table.prev th{border:1px solid var(--line);padding:3px 5px;white-s
 <style id="pageStyle"></style>
 
 <script>
+const TEAM = /[?&]team\b/.test(location.search);
+if (TEAM) {
+  document.body.classList.add('team');
+  document.title = 'الصيانة والمنوعات — تبوك بارك';
+  const ico = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0f766e"/><text x="32" y="45" font-size="38" text-anchor="middle">🔧</text></svg>');
+  document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(l => l.href = ico);
+  const h1 = document.querySelector('.hero h1'); h1.lastChild.textContent = 'الصيانة والمنوعات'; h1.querySelector('.logo').innerHTML = '<span style="font-size:34px;line-height:52px;display:block;text-align:center">🔧</span>';
+  document.querySelector('.hero p').textContent = 'تيكتات صيانة واستيكرات منوعات — تبوك بارك';
+}
 const K = 96/25.4, PT = 96/72, LS = 'stk_state_v1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -619,8 +629,9 @@ function pageNo(i) { const t = S.tabs[i]; return pagesOf(t.col, t.gen).indexOf(i
 function tabLabel(t) { const i = S.tabs.indexOf(t), n = pagesOf(t.col, t.gen).length; return (t.col === MISC ? MISC : `${t.col} ${t.gen}`) + (n > 1 ? ` ${pageNo(i)}` : ''); }
 function countModels(idxs) { let n = 0; idxs.forEach(i => { const t = S.tabs[i]; t.blocks.forEach(b => { if (!b.hidden) b.items.forEach(it => { if (rowModel(t, it)) n++; }); }); }); return n; }
 function renderTabs() {
-  const t = T(), pages = pagesOf(t.col, t.gen);
-  let h = '<div class="mrow">' + colList().map(c => `<button class="mt ${c === MISC ? 'misc' : ''} ${c === SVC ? 'svc' : ''} ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${c === SVC ? '🔧 ' : ''}${esc(c)}</b><small>${esc(colName(c))}</small></button>`).join('') + '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>';
+  if (TEAM && ![SVC, MISC].includes(T().col)) { const k = S.tabs.findIndex(x => x.col === SVC); if (k >= 0) cur = k; }
+  const t = T(), pages = pagesOf(t.col, t.gen), cols = TEAM ? [SVC, MISC].filter(c => S.tabs.some(x => x.col === c)) : colList();
+  let h = '<div class="mrow">' + cols.map(c => `<button class="mt ${c === MISC ? 'misc' : ''} ${c === SVC ? 'svc' : ''} ${c === t.col ? 'on' : ''}" data-col="${esc(c)}"><b>${c === SVC ? '🔧 ' : ''}${esc(c)}</b><small>${esc(TEAM ? (c === SVC ? 'تيكتات الصيانة' : 'استيكرات وحماس التارجت') : colName(c))}</small></button>`).join('') + (TEAM ? '</div>' : '') + (TEAM ? '' : '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>');
   if (t.col !== MISC && t.col !== SVC) h += '<div class="srow">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + (t.col === MISC ? '' : '<button class="st sadd" data-newgen="1">＋ نوع</button>') + '</div>';
   h += '<div class="prow"><span class="lbl">الصفحات:</span>' + pages.map((i, k) => `<button class="pg ${i === cur ? 'on' : ''}" data-i="${i}">${k + 1}</button>`).join('') + '<button class="pg add" data-add="1">＋ صفحة</button><button class="pg del" data-del="1" title="حذف الصفحة اللي مفتوحة">🗑️ حذف الصفحة</button></div>';
   $('#tabs').innerHTML = h;
