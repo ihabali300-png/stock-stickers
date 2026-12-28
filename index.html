@@ -545,7 +545,8 @@ const CASHP = [
   {f: 'sale-cash-hoto', t: 'تسليم واستلام كاش المبيعات', e: 'SALE CASH HOTO', o: 'p'},
   {f: 'safe-key-hoto', t: 'تسليم واستلام مفاتيح الخزنة', e: 'Safe Key HOTO', o: 'l'},
   {f: 'safe-key-matrix', t: 'مصفوفة مفاتيح الخزنة', e: 'Safe Key Matrix', o: 'l'}];
-function cashSrc(p) { return 'cash/' + p.f + '.png'; }
+const CASHV_VER = '3';
+function cashSrc(p) { return 'cash/' + p.f + '.png?v=' + CASHV_VER; }
 function renderCash() {
   const wrap = $('#wrap'); wrap.style.width = ''; wrap.style.height = '';
   wrap.innerHTML = `<div class="cashv"><div class="chd"><div><b>أوراق الكاش 💵</b><small>كل ورقة بتتطبع على A4 عادي — اختار الورقة واضغط اطبع</small></div><button class="tb pri" data-cashall="1">اطبع كل الأوراق 🖨️</button></div><div class="cgrid">${CASHP.map((p, k) => `<div class="ccard"><div class="cimg ${p.o}"><img src="${cashSrc(p)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cmeta"><b>${esc(p.t)}</b><small>${esc(p.e)} · A4 ${p.o === 'l' ? 'بالعرض' : 'بالطول'}</small></div><button class="tb pri" data-cashp="${k}">اطبع 🖨️</button></div>`).join('')}</div></div>`;
