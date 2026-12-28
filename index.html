@@ -463,6 +463,23 @@ body:not(.team) .mt.cash{border-color:#b45309}body:not(.team) .mt.cash.on{backgr
 .cv-spine .cmid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 16mm}
 .cv-spine .cen{font-size:40pt;font-weight:900;line-height:1.1}.cv-spine .car{font-size:24pt;font-weight:700;color:#0f766e;margin-top:6mm}
 .cv-spine .cmo{position:absolute;right:16mm;left:50mm;bottom:30mm;border-top:3px solid #111;padding-top:6mm}.cv-spine .cmen{font-size:30pt;font-weight:800}.cv-spine .cmar{font-size:20pt;font-weight:700}
+
+/* ink saver: black & white laser — black text, thin lines, only light gray fills */
+.cvr.ink,.cvr.ink *{color:#111!important}
+.cvr.ink .cst,.cvr.ink .cen,.cvr.ink .car,.cvr.ink .cmen,.cvr.ink .cmar,.cvr.ink .cmid,.cvr.ink .cmo{background:transparent!important;box-shadow:none!important}
+.cvr.ink.cv-band .cst{border-bottom:2.5mm solid #111}.cvr.ink.cv-band .cmo{border-color:#111}
+.cvr.ink.cv-bw .cst{border-top:2.5mm solid #111;border-bottom:2.5mm solid #111;padding:14mm 0}
+.cvr.ink.cv-side::before{width:5mm;background:#111}.cvr.ink.cv-side .cmo{border-color:#111}
+.cvr.ink.cv-split .cmid{background:#e8e8e8!important;border-bottom:2px solid #111}
+.cvr.ink.cv-ribbon .cmid{background:#ececec!important;border-top:2px solid #111;border-bottom:2px solid #111}
+.cvr.ink.cv-label .cmid{box-shadow:2mm 2mm 0 #bbb!important}
+.cvr.ink.cv-cal .cmen{background:#e5e5e5!important;border-bottom:2px solid #111}.cvr.ink.cv-cal .cmo::before{background:repeating-linear-gradient(90deg,transparent 0 14mm,#777 14mm 18mm)}
+.cvr.ink.cv-circle .cmo{border:2.5mm solid #111}
+.cvr.ink.cv-corner::before,.cvr.ink.cv-corner::after{background:#e0e0e0}
+.cvr.ink.cv-lines{background:repeating-linear-gradient(#fff 0 11mm,#c8c8c8 11mm 11.4mm)}.cvr.ink.cv-lines::before{background:#777}
+.cvr.ink.cv-navy{background:#fff}.cvr.ink.cv-navy .cin{border-color:#111}.cvr.ink.cv-navy .cmo{border-color:#111}
+.cvr.ink.cv-stamp .cmo{border-color:#111}
+.cvr.ink.cv-spine .cst{background:#e5e5e5!important;border-right:2px solid #111}
 #printRoot .cvpg{width:210mm;height:296mm;overflow:hidden;break-after:page;page-break-after:always}
 #printRoot .cvpg:last-child{break-after:auto;page-break-after:auto}
 #printRoot .cvr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -669,12 +686,12 @@ const CVS = [['classic', 'الأصلي'], ['band', 'شريط تيل'], ['frame',
 const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONA = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 let CV = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('stk_covers') || '{}'); } catch (e) {} const d = new Date();
-  return Object.assign({store: 'TOC  TABUK PARK', ym: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), style: 'classic', ar: true, titles: CVT.map(t => Object.assign({}, t))}, o); })();
+  return Object.assign({store: 'TOC  TABUK PARK', ym: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), style: 'classic', ar: true, ink: true, titles: CVT.map(t => Object.assign({}, t))}, o); })();
 function cvSave() { try { localStorage.setItem('stk_covers', JSON.stringify(CV)); } catch (e) {} }
 function cvMonth() { const [y, m] = (CV.ym || '').split('-').map(Number); return m ? {en: MON[m - 1] + ' ' + y, ar: MONA[m - 1] + ' ' + y} : {en: '', ar: ''}; }
 function coverHTML(t) {
   const m = cvMonth(), st = esc(CV.store), en = esc(t.en), ar = CV.ar && t.ar ? `<div class="car">${esc(t.ar)}</div>` : '', ma = CV.ar ? `<div class="cmar">${esc(m.ar)}</div>` : '';
-  return `<div class="cvr cv-${CV.style}"><div class="cin">
+  return `<div class="cvr cv-${CV.style}${CV.ink !== false ? ' ink' : ''}"><div class="cin">
     <div class="cst">${st}</div>
     <div class="cmid"><div class="cen">${en}</div>${ar}</div>
     <div class="cmo"><div class="cmen">(${esc(m.en)})</div>${ma}</div>
@@ -686,6 +703,7 @@ function coversBlock() {
     <label>اسم الفرع<input id="cvStore" value="${esc(CV.store)}"></label>
     <label>الشهر<input type="month" id="cvYm" value="${esc(CV.ym)}"></label>
     <label class="cvchk"><input type="checkbox" id="cvAr" ${CV.ar ? 'checked' : ''}> العنوان بالعربي كمان</label>
+    <label class="cvchk"><input type="checkbox" id="cvInk" ${CV.ink !== false ? 'checked' : ''}> أبيض وأسود (توفير حبر) 🖨️</label>
     <div class="cvsty">${CVS.map(([k, n]) => `<button class="tb ${CV.style === k ? 'on' : ''}" data-cvs="${k}">${n}</button>`).join('')}</div>
   </div>
   <div class="cgrid">${CV.titles.map((t, k) => `<div class="ccard"><div class="cimg p cvbox"><div class="cvsc">${coverHTML(t)}</div></div>
@@ -706,7 +724,7 @@ $('#wrap').addEventListener('input', e => {
   else if (el.id === 'cvYm') { CV.ym = el.value; cvSave(); cvRefresh(); }
   else if (el.dataset.cvt != null) { CV.titles[+el.dataset.cvt][el.dataset.f] = el.value; cvSave(); cvRefresh(); }
 });
-$('#wrap').addEventListener('change', e => { if (CASHV && e.target.id === 'cvAr') { CV.ar = e.target.checked; cvSave(); cvRefresh(); } });
+$('#wrap').addEventListener('change', e => { if (!CASHV) return; if (e.target.id === 'cvAr') { CV.ar = e.target.checked; cvSave(); cvRefresh(); } if (e.target.id === 'cvInk') { CV.ink = e.target.checked; cvSave(); cvRefresh(); } });
 function renderCash() {
   const wrap = $('#wrap'); wrap.style.width = ''; wrap.style.height = '';
   wrap.innerHTML = `<div class="cashv"><div class="chd"><div><b>أوراق الكاش 💵</b><small>كل ورقة بتتطبع على A4 عادي — اختار الورقة واضغط اطبع</small></div><button class="tb pri" data-cashall="1">اطبع كل الأوراق 🖨️</button></div><div class="cgrid">${CASHP.map((p, k) => `<div class="ccard"><div class="cimg ${p.o}"><img src="${cashSrc(p)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cmeta"><b>${esc(p.t)}</b><small>${esc(p.e)} · A4 ${p.o === 'l' ? 'بالعرض' : 'بالطول'}</small></div><button class="tb pri" data-cashp="${k}">اطبع 🖨️</button></div>`).join('')}</div><div class="cvsec2">${coversBlock()}</div></div>`;
