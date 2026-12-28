@@ -355,6 +355,54 @@ body.cashon .pagewrap{background:none!important;box-shadow:none!important;border
 .cmeta b{display:block;font-size:17px}.cmeta small{color:#6b7280;font-size:13px;direction:rtl}
 .ccard .tb{align-self:stretch;justify-content:center;font-size:16px}
 body:not(.team) .mt.cash{border-color:#b45309}body:not(.team) .mt.cash.on{background:#b45309;color:#fff;border-color:#b45309}
+/* covers */
+.cvsec{margin-bottom:28px}.chd2{margin-top:10px;border-top:1px solid #e5e7eb;padding-top:18px}
+.cvctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.cvctl label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px;color:#374151}
+.cvctl input:not([type=checkbox]){font:inherit;font-weight:600;font-size:16px;padding:8px 10px;border:1.5px solid #d1d5db;border-radius:10px;min-width:220px}
+.cvctl .cvchk{flex-direction:row;align-items:center;gap:8px;padding-bottom:8px}.cvchk input{width:18px;height:18px}
+.cvsty{display:flex;flex-wrap:wrap;gap:6px}.cvsty .tb.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.cvti{font:inherit;font-size:15px;padding:7px 10px;border:1.5px solid #e5e7eb;border-radius:9px;direction:ltr;text-align:left}.cvti[dir=rtl]{direction:rtl;text-align:right}
+.cvbox{position:relative;height:250px}.cvsc{width:210mm;height:297mm;transform:scale(.215);transform-origin:center;position:absolute;left:50%;top:50%;margin:-148.5mm 0 0 -105mm;box-shadow:0 2px 10px rgba(0,0,0,.25);background:#fff}
+.cvadd{justify-content:center;align-items:stretch;border-style:dashed}
+.cvr{width:210mm;height:297mm;background:#fff;color:#111;direction:ltr;font-family:Calibri,Carlito,'Segoe UI',Arial,sans-serif;position:relative;overflow:hidden}
+.cvr .cin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cvr .car,.cvr .cmar{direction:rtl;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+/* classic = like the store's own cover */
+.cv-classic .cin{padding:32mm 18mm 0}
+.cv-classic .cst{color:#1f5fbf;text-decoration:underline;font-size:30pt;margin-bottom:40mm}
+.cv-classic .cen{color:#1f5fbf;text-decoration:underline;font-weight:700;font-size:32pt;line-height:1.2}
+.cv-classic .car{color:#1f5fbf;font-weight:700;font-size:22pt;margin-top:5mm}
+.cv-classic .cmo{margin-top:22mm}.cv-classic .cmen{font-family:Arial,sans-serif;font-weight:700;font-size:34pt}.cv-classic .cmar{font-weight:700;font-size:20pt;margin-top:3mm}
+/* teal band */
+.cv-band .cst{width:100%;background:#00a6a2;color:#fff;font-weight:700;font-size:28pt;letter-spacing:.06em;padding:16mm 0 14mm}
+.cv-band .cmid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 20mm}
+.cv-band .cen{font-weight:800;font-size:38pt;color:#0b4f4c;line-height:1.15}.cv-band .car{font-weight:700;font-size:24pt;color:#0f766e;margin-top:6mm}
+.cv-band .cmo{margin-bottom:34mm;border:3px solid #00a6a2;border-radius:40mm;padding:6mm 18mm}.cv-band .cmen{font-weight:800;font-size:28pt;color:#0b4f4c}.cv-band .cmar{font-size:18pt;color:#0f766e;font-weight:700}
+/* frame */
+.cv-frame .cin{inset:12mm;border:3px solid #111;outline:1.2mm solid #111;outline-offset:3mm;padding:30mm 16mm;justify-content:space-between}
+.cv-frame .cst{font-size:24pt;font-weight:700;letter-spacing:.2em;border-bottom:2px solid #111;padding-bottom:4mm}
+.cv-frame .cen{font-size:36pt;font-weight:800;text-transform:uppercase;line-height:1.15}.cv-frame .car{font-size:24pt;font-weight:700;margin-top:6mm}
+.cv-frame .cmen{font-size:30pt;font-weight:700}.cv-frame .cmar{font-size:20pt;font-weight:700}
+/* big month */
+.cv-month .cin{padding:26mm 18mm;justify-content:space-between}
+.cv-month .cst{font-size:22pt;font-weight:700;color:#555;letter-spacing:.1em}
+.cv-month .cmid{order:3}.cv-month .cen{font-size:30pt;font-weight:800;border-top:4px solid #111;padding-top:8mm}.cv-month .car{font-size:22pt;font-weight:700;margin-top:4mm}
+.cv-month .cmo{order:2}.cv-month .cmen{font-size:64pt;font-weight:900;line-height:1}.cv-month .cmar{font-size:30pt;font-weight:800;margin-top:6mm;color:#0f766e}
+/* black & white */
+.cv-bw .cst{width:100%;background:#111;color:#fff;font-size:30pt;font-weight:800;padding:20mm 0}
+.cv-bw .cmid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 18mm}
+.cv-bw .cen{font-size:40pt;font-weight:900;line-height:1.1}.cv-bw .car{font-size:26pt;font-weight:800;margin-top:6mm}
+.cv-bw .cmo{width:100%;border-top:6px solid #111;padding:12mm 0 20mm}.cv-bw .cmen{font-size:32pt;font-weight:800}.cv-bw .cmar{font-size:20pt;font-weight:700}
+/* side bar */
+.cv-side .cin{align-items:flex-start;text-align:left;padding:30mm 20mm 30mm 46mm;justify-content:space-between}
+.cv-side::before{content:'';position:absolute;left:0;top:0;bottom:0;width:26mm;background:#00a6a2}
+.cv-side .cst{font-size:22pt;font-weight:700;color:#0f766e;letter-spacing:.08em}
+.cv-side .cen{font-size:40pt;font-weight:800;line-height:1.1}.cv-side .car{font-size:24pt;font-weight:700;color:#0f766e;margin-top:6mm;align-self:stretch;text-align:right}
+.cv-side .cmo{border-left:3px solid #00a6a2;padding-left:6mm}.cv-side .cmen{font-size:30pt;font-weight:800}.cv-side .cmar{font-size:20pt;font-weight:700;text-align:right}
+#printRoot .cvpg{width:210mm;height:296mm;overflow:hidden;break-after:page;page-break-after:always}
+#printRoot .cvpg:last-child{break-after:auto;page-break-after:auto}
+#printRoot .cvr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #printRoot .cpg{width:210mm;height:296mm;overflow:hidden;page:cp;break-after:page;page-break-after:always;display:flex;align-items:center;justify-content:center}
 #printRoot .cpg.l{width:297mm;height:209mm;page:cl}
 #printRoot .cpg:last-child{break-after:auto;page-break-after:auto}
@@ -547,9 +595,58 @@ const CASHP = [
   {f: 'safe-key-matrix', t: 'مصفوفة مفاتيح الخزنة', e: 'Safe Key Matrix', o: 'l'}];
 const CASHV_VER = '5';
 function cashSrc(p) { return 'cash/' + p.f + '.png?v=' + CASHV_VER; }
+const CVT = [
+  {en: 'Safe opening & closing', ar: 'سجل فتح وقفل الخزنة'},
+  {en: 'Safe key handover / takeover', ar: 'تسليم واستلام مفاتيح الخزنة'},
+  {en: 'Safe content register & cash till verification', ar: 'سجل محتوى الخزنة وفحص الكاشير (يومي)'},
+  {en: 'Cash count', ar: 'عد الكاش اليومي'},
+  {en: 'Sale cash handover / takeover', ar: 'تسليم واستلام كاش المبيعات'},
+  {en: 'Safe key matrix', ar: 'مصفوفة مفاتيح الخزنة'}];
+const CVS = [['classic', 'الأصلي'], ['band', 'شريط تيل'], ['frame', 'برواز'], ['month', 'الشهر كبير'], ['bw', 'أبيض وأسود'], ['side', 'شريط جانبي']];
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONA = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let CV = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('stk_covers') || '{}'); } catch (e) {} const d = new Date();
+  return Object.assign({store: 'TOC  TABUK PARK', ym: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), style: 'classic', ar: true, titles: CVT.map(t => Object.assign({}, t))}, o); })();
+function cvSave() { try { localStorage.setItem('stk_covers', JSON.stringify(CV)); } catch (e) {} }
+function cvMonth() { const [y, m] = (CV.ym || '').split('-').map(Number); return m ? {en: MON[m - 1] + ' ' + y, ar: MONA[m - 1] + ' ' + y} : {en: '', ar: ''}; }
+function coverHTML(t) {
+  const m = cvMonth(), st = esc(CV.store), en = esc(t.en), ar = CV.ar && t.ar ? `<div class="car">${esc(t.ar)}</div>` : '', ma = CV.ar ? `<div class="cmar">${esc(m.ar)}</div>` : '';
+  return `<div class="cvr cv-${CV.style}"><div class="cin">
+    <div class="cst">${st}</div>
+    <div class="cmid"><div class="cen">${en}</div>${ar}</div>
+    <div class="cmo"><div class="cmen">(${esc(m.en)})</div>${ma}</div>
+  </div></div>`;
+}
+function coversBlock() {
+  return `<div class="cvsec"><div class="chd"><div><b>أغلفة الملفات 📁</b><small>عدّل اسم الفرع والشهر واختار الستايل — كل غلاف A4 بالطول</small></div><button class="tb pri" data-coverall="1">اطبع كل الأغلفة 🖨️</button></div>
+  <div class="cvctl">
+    <label>اسم الفرع<input id="cvStore" value="${esc(CV.store)}"></label>
+    <label>الشهر<input type="month" id="cvYm" value="${esc(CV.ym)}"></label>
+    <label class="cvchk"><input type="checkbox" id="cvAr" ${CV.ar ? 'checked' : ''}> العنوان بالعربي كمان</label>
+    <div class="cvsty">${CVS.map(([k, n]) => `<button class="tb ${CV.style === k ? 'on' : ''}" data-cvs="${k}">${n}</button>`).join('')}</div>
+  </div>
+  <div class="cgrid">${CV.titles.map((t, k) => `<div class="ccard"><div class="cimg p cvbox"><div class="cvsc">${coverHTML(t)}</div></div>
+    <input class="cvti" data-cvt="${k}" data-f="en" value="${esc(t.en)}" placeholder="العنوان بالإنجليزي">
+    <input class="cvti" data-cvt="${k}" data-f="ar" value="${esc(t.ar)}" placeholder="العنوان بالعربي" dir="rtl">
+    <button class="tb pri" data-cover="${k}">اطبع الغلاف 🖨️</button></div>`).join('')}
+    <div class="ccard cvadd"><button class="tb" data-cvadd="1">＋ غلاف جديد</button><button class="tb" data-cvreset="1">↺ رجّع العناوين الأصلية</button></div></div></div>`;
+}
+function cvRefresh() { document.querySelectorAll('.cvsc').forEach((el, k) => { if (CV.titles[k]) el.innerHTML = coverHTML(CV.titles[k]); }); }
+function printCovers(list) {
+  $('#pageStyle').textContent = '@page{size:A4 portrait;margin:0}';
+  $('#printRoot').innerHTML = list.map(t => `<div class="cvpg">${coverHTML(t)}</div>`).join('');
+  setTimeout(() => { try { window.print(); } catch (e) { toast('الطباعة مش متاحة هنا'); } }, 150);
+}
+$('#wrap').addEventListener('input', e => {
+  if (!CASHV) return; const el = e.target;
+  if (el.id === 'cvStore') { CV.store = el.value; cvSave(); cvRefresh(); }
+  else if (el.id === 'cvYm') { CV.ym = el.value; cvSave(); cvRefresh(); }
+  else if (el.dataset.cvt != null) { CV.titles[+el.dataset.cvt][el.dataset.f] = el.value; cvSave(); cvRefresh(); }
+});
+$('#wrap').addEventListener('change', e => { if (CASHV && e.target.id === 'cvAr') { CV.ar = e.target.checked; cvSave(); cvRefresh(); } });
 function renderCash() {
   const wrap = $('#wrap'); wrap.style.width = ''; wrap.style.height = '';
-  wrap.innerHTML = `<div class="cashv"><div class="chd"><div><b>أوراق الكاش 💵</b><small>كل ورقة بتتطبع على A4 عادي — اختار الورقة واضغط اطبع</small></div><button class="tb pri" data-cashall="1">اطبع كل الأوراق 🖨️</button></div><div class="cgrid">${CASHP.map((p, k) => `<div class="ccard"><div class="cimg ${p.o}"><img src="${cashSrc(p)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cmeta"><b>${esc(p.t)}</b><small>${esc(p.e)} · A4 ${p.o === 'l' ? 'بالعرض' : 'بالطول'}</small></div><button class="tb pri" data-cashp="${k}">اطبع 🖨️</button></div>`).join('')}</div></div>`;
+  wrap.innerHTML = `<div class="cashv">${coversBlock()}<div class="chd chd2"><div><b>أوراق الكاش 💵</b><small>كل ورقة بتتطبع على A4 عادي — اختار الورقة واضغط اطبع</small></div><button class="tb pri" data-cashall="1">اطبع كل الأوراق 🖨️</button></div><div class="cgrid">${CASHP.map((p, k) => `<div class="ccard"><div class="cimg ${p.o}"><img src="${cashSrc(p)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cmeta"><b>${esc(p.t)}</b><small>${esc(p.e)} · A4 ${p.o === 'l' ? 'بالعرض' : 'بالطول'}</small></div><button class="tb pri" data-cashp="${k}">اطبع 🖨️</button></div>`).join('')}</div></div>`;
   $('#warn').style.display = 'none';
 }
 function printCash(list) {
@@ -562,6 +659,10 @@ function printCash(list) {
 $('#wrap').addEventListener('click', e => {
   if (!CASHV) return; const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.cashall) printCash(CASHP); else if (b.dataset.cashp != null) printCash([CASHP[+b.dataset.cashp]]);
+  else if (b.dataset.coverall) printCovers(CV.titles); else if (b.dataset.cover != null) printCovers([CV.titles[+b.dataset.cover]]);
+  else if (b.dataset.cvs) { CV.style = b.dataset.cvs; cvSave(); renderCash(); }
+  else if (b.dataset.cvadd) { CV.titles.push({en: 'New file', ar: 'ملف جديد'}); cvSave(); renderCash(); }
+  else if (b.dataset.cvreset) { CV.titles = CVT.map(t => Object.assign({}, t)); cvSave(); renderCash(); }
 });
 const KINDS = [['grid', 'ستوك (موديل + QR + صورة)'], ['label', 'عنوان + نص كبير'], ['numsub', 'رقم كبير + وصف'], ['split2', 'نصين جنب بعض'], ['stack2', 'نصين فوق بعض'], ['quad', '4 خانات'], ['side', 'نص + عمود جانبي'], ['foot', 'نص + تاريخ وتوقيع'], ['list', 'قائمة موديلات'], ['cols2', 'قائمة عمودين'], ['check', 'قائمة مهام ☐'], ['table3', 'جدول 3 أعمدة'], ['two', 'موديل + صورة'], ['qrlist', 'موديل + QR'], ['goal', 'عدّاد تارجت 🎯']];
 const isGrid = b => !b.kind || b.kind === 'grid';
