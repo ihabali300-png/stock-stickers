@@ -356,7 +356,7 @@ body.cashon .pagewrap{background:none!important;box-shadow:none!important;border
 .ccard .tb{align-self:stretch;justify-content:center;font-size:16px}
 body:not(.team) .mt.cash{border-color:#b45309}body:not(.team) .mt.cash.on{background:#b45309;color:#fff;border-color:#b45309}
 /* covers */
-.cvsec{margin-bottom:28px}.chd2{margin-top:10px;border-top:1px solid #e5e7eb;padding-top:18px}
+.cvsec{margin-bottom:28px}.cvsec2{margin-top:30px;border-top:1px solid #e5e7eb;padding-top:18px}.chd2{margin-top:10px;border-top:1px solid #e5e7eb;padding-top:18px}
 .cvctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .cvctl label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px;color:#374151}
 .cvctl input:not([type=checkbox]){font:inherit;font-weight:600;font-size:16px;padding:8px 10px;border:1.5px solid #d1d5db;border-radius:10px;min-width:220px}
@@ -646,7 +646,7 @@ $('#wrap').addEventListener('input', e => {
 $('#wrap').addEventListener('change', e => { if (CASHV && e.target.id === 'cvAr') { CV.ar = e.target.checked; cvSave(); cvRefresh(); } });
 function renderCash() {
   const wrap = $('#wrap'); wrap.style.width = ''; wrap.style.height = '';
-  wrap.innerHTML = `<div class="cashv">${coversBlock()}<div class="chd chd2"><div><b>أوراق الكاش 💵</b><small>كل ورقة بتتطبع على A4 عادي — اختار الورقة واضغط اطبع</small></div><button class="tb pri" data-cashall="1">اطبع كل الأوراق 🖨️</button></div><div class="cgrid">${CASHP.map((p, k) => `<div class="ccard"><div class="cimg ${p.o}"><img src="${cashSrc(p)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cmeta"><b>${esc(p.t)}</b><small>${esc(p.e)} · A4 ${p.o === 'l' ? 'بالعرض' : 'بالطول'}</small></div><button class="tb pri" data-cashp="${k}">اطبع 🖨️</button></div>`).join('')}</div></div>`;
+  wrap.innerHTML = `<div class="cashv"><div class="chd"><div><b>أوراق الكاش 💵</b><small>كل ورقة بتتطبع على A4 عادي — اختار الورقة واضغط اطبع</small></div><button class="tb pri" data-cashall="1">اطبع كل الأوراق 🖨️</button></div><div class="cgrid">${CASHP.map((p, k) => `<div class="ccard"><div class="cimg ${p.o}"><img src="${cashSrc(p)}" alt="${esc(p.t)}" loading="lazy"></div><div class="cmeta"><b>${esc(p.t)}</b><small>${esc(p.e)} · A4 ${p.o === 'l' ? 'بالعرض' : 'بالطول'}</small></div><button class="tb pri" data-cashp="${k}">اطبع 🖨️</button></div>`).join('')}</div><div class="cvsec2">${coversBlock()}</div></div>`;
   $('#warn').style.display = 'none';
 }
 function printCash(list) {
