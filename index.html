@@ -590,6 +590,7 @@ body:not(.team) .mt.cash{border-color:#b45309}body:not(.team) .mt.cash.on{backgr
   .blk tr.rsel td{background:none}
 }
 </style>
+<link rel="stylesheet" href="damage/damage.css?v=1">
 </head>
 <body>
 <div class="top"><div class="tin">
@@ -757,7 +758,7 @@ function pageHTML(tab, live) {
 }
 const COL_ORDER = ['30S', 'BLC', 'OC'], GEN_ORDER = ['UNISEX', 'MEN', 'WOMEN'];
 const MISC = 'منوعات', SVC = 'صيانة';
-let CASHV = false;
+let CASHV = false, DMGV = false;
 const CASHP = [
   {f: 'cash-count', t: 'ورقة عد الكاش', e: 'Cash Count', o: 'p'},
   {f: 'safe-content', t: 'سجل محتوى الخزنة وفحص الكاشير', e: 'Safe Content & Cash Till Verif.', o: 'l'},
@@ -999,14 +1000,15 @@ function renderTabs() {
   if (TEAM && ![SVC, MISC].includes(T().col)) { const k = S.tabs.findIndex(x => x.col === SVC); if (k >= 0) cur = k; }
   document.body.classList.toggle('tsvc', T().col === SVC);
   const t = T(), pages = pagesOf(t.col, t.gen), cols = TEAM ? [SVC, MISC].filter(c => S.tabs.some(x => x.col === c)) : colList();
-  let h = '<div class="mrow">' + cols.map(c => `<button class="mt ${c === MISC ? 'misc' : ''} ${c === SVC ? 'svc' : ''} ${c === t.col && !CASHV ? 'on' : ''}" data-col="${esc(c)}"><b>${c === SVC ? '🔧 ' : ''}${esc(c)}</b><small>${esc(TEAM ? (c === SVC ? 'تيكتات الصيانة' : 'استيكرات وحماس التارجت') : colName(c))}</small></button>`).join('') + `<button class="mt cash ${CASHV ? 'on' : ''}" data-cash="1"><b>💵 أوراق الكاش</b><small>سجلات الخزنة وعد الكاش A4</small></button>` + (TEAM ? '</div>' : '') + (TEAM ? '' : '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>');
-  document.body.classList.toggle('cashon', CASHV);
-  if (CASHV) { $('#tabs').innerHTML = h + (TEAM ? '' : ''); return; }
+  let h = '<div class="mrow">' + cols.map(c => `<button class="mt ${c === MISC ? 'misc' : ''} ${c === SVC ? 'svc' : ''} ${c === t.col && !CASHV && !DMGV ? 'on' : ''}" data-col="${esc(c)}"><b>${c === SVC ? '🔧 ' : ''}${esc(c)}</b><small>${esc(TEAM ? (c === SVC ? 'تيكتات الصيانة' : 'استيكرات وحماس التارجت') : colName(c))}</small></button>`).join('') + `<button class="mt cash ${CASHV ? 'on' : ''}" data-cash="1"><b>💵 أوراق الكاش</b><small>سجلات الخزنة وعد الكاش A4</small></button><button class="mt dmg ${DMGV ? 'on' : ''}" data-dmg="1"><b>DAMAGES &amp; RETURNS</b><small>تاج التالف والاسترجاع والاستبدال</small></button>` + (TEAM ? '</div>' : '') + (TEAM ? '' : '<button class="mt madd" data-newbrand="1"><b>＋</b><small>ماركة جديدة</small></button></div>');
+  document.body.classList.toggle('cashon', CASHV || DMGV);
+  if (CASHV || DMGV) { $('#tabs').innerHTML = h + (TEAM ? '' : ''); return; }
   if (t.col !== MISC && t.col !== SVC) h += '<div class="srow">' + genList(t.col).map(g => `<button class="st ${g === t.gen ? 'on' : ''}" data-gen="${esc(g)}">${esc(g)}<span class="cnt">${countModels(pagesOf(t.col, g))}</span></button>`).join('') + (t.col === MISC ? '' : '<button class="st sadd" data-newgen="1">＋ نوع</button>') + '</div>';
   h += '<div class="prow"><span class="lbl">الصفحات:</span>' + pages.map((i, k) => `<button class="pg ${i === cur ? 'on' : ''}" data-i="${i}">${k + 1}</button>`).join('') + '<button class="pg add" data-add="1">＋ صفحة</button><button class="pg del" data-del="1" title="حذف الصفحة اللي مفتوحة">🗑️ حذف الصفحة</button></div>';
   $('#tabs').innerHTML = h;
 }
 function renderPage() {
+  if (DMGV) { if (!$('.dmgv')) renderDmg(); return; }
   if (CASHV) { renderCash(); return; }
   const tab = T(), L = layout(tab), wrap = $('#wrap');
   const avail = Math.max(240, $('#stage').clientWidth - 16);
@@ -1086,8 +1088,9 @@ $('#shX').onclick = closeSheet;
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   let ni = null;
-  if (b.dataset.cash) { CASHV = true; sel = null; closeSheetQuiet(); render(true); return; }
-  if (b.dataset.col != null || b.dataset.gen != null) CASHV = false;
+  if (b.dataset.dmg) { DMGV = true; CASHV = false; sel = null; closeSheetQuiet(); render(true); return; }
+  if (b.dataset.cash) { CASHV = true; DMGV = false; sel = null; closeSheetQuiet(); render(true); return; }
+  if (b.dataset.col != null || b.dataset.gen != null) CASHV = DMGV = false;
   if (b.dataset.newbrand) { newBrand(); return; }
   if (b.dataset.newgen) { newGen(); return; }
   if (b.dataset.col != null) { const g = genList(b.dataset.col); ni = pagesOf(b.dataset.col, g.includes(T().gen) ? T().gen : g[0])[0]; }
@@ -2307,5 +2310,6 @@ try { if (localStorage.getItem('stk_hideqb') === '1') { document.body.classList.
 $('#hideQb').onchange = e => { document.body.classList.toggle('hideqb', e.target.checked); try { localStorage.setItem('stk_hideqb', e.target.checked ? '1' : '0'); } catch (er) {} };
 try { document.fonts.ready.then(() => S && render(true)); } catch (e) {}
 </script>
+<script src="damage/damage.js?v=1"></script>
 </body>
 </html>
