@@ -76,7 +76,7 @@ function dmCtl(k) {
   return `<span class="dno"><b>التاج ${k + 1}</b><span class="dst ${rec ? 'ok' : ''}">${rec ? 'محفوظ ✓' : dmUsed(t) ? 'مش محفوظ' : ''}</span></span>` + DM_TY.map(([v, n]) => `<button class="tb ${t.ty === v ? 'on' : ''}" data-dty="${v}" data-k="${k}">${n}</button>`).join('') +
     `<button class="tb" data-dlist="${k}">أسباب التلف ▾</button><button class="tb" data-dclear="${k}">فضّي</button>`;
 }
-function dmPaintCtl() { document.querySelectorAll('[data-dctl]').forEach(el => { el.innerHTML = dmCtl(+el.dataset.dctl); }); }
+function dmPaintCtl() { document.querySelectorAll('[data-dctl]').forEach(el => { el.innerHTML = dmCtl(+el.dataset.dctl); }); dmPaintWipe(); }
 function dmPaintTags() { const s = $('.dmgv .dsheet'); if (s) s.innerHTML = dmTag(DM[0], 0, true) + '<div class="dcut"></div>' + dmTag(DM[1], 1, true); dmPaintCtl(); }
 function dmTouch(k) { const t = DM[k]; if (t.id) t.dirty = true; dmDraft(); dmPaintCtl(); }
 function dmSet(k, o) { Object.assign(DM[k], o); if (DM[k].id) DM[k].dirty = true; }
@@ -86,7 +86,7 @@ function renderDmg() {
   const wrap = $('#wrap'); wrap.style.width = ''; wrap.style.height = '';
   wrap.innerHTML = `<div class="dmgv">
     <div class="chd"><div><b>التالف والمرتجعات 📦 <span dir="ltr">DAMAGES &amp; RETURNS</span> 🔁</b><small>اضرب الباركود أو الصق في أي خانة، وبعدها احفظ واطبع. الورقة فيها تاجين وبينهم خط قص.</small></div>
-      <div class="dbtns"><button class="tb pri" data-dact="saveprint">احفظ واطبع 🖨️</button><button class="tb" data-dact="save">احفظ بس 💾</button><button class="tb" data-dact="print">اطبع بس</button><button class="tb" data-dact="new">ورقة جديدة ➕</button><button class="tb" data-dact="blank">اطبع قالب فاضي</button></div></div>
+      <div class="dbtns"><button class="tb pri" data-dact="saveprint">احفظ واطبع 🖨️</button><button class="tb" data-dact="save">احفظ بس 💾</button><button class="tb" data-dact="print">اطبع بس</button><button class="tb" data-dact="new" id="dmWipe">فضّي القالبين 🧹</button><button class="tb" data-dact="blank">اطبع قالب فاضي</button></div></div>
     <div class="dscan"><label for="dmScan">اضرب الباركود هنا 🔫</label><input type="text" id="dmScan" autocomplete="off" spellcheck="false" placeholder="fm40718-opc-220121-0718-51"></div>
     <div class="dctl"><div data-dctl="0"></div><div data-dctl="1"></div></div>
     <div class="dsheet"></div><datalist id="dmBy"></datalist>
@@ -146,8 +146,17 @@ function dmSave() {
     t.dirty = false;
   });
   if (!dmStore(log)) { modal('<div class="sb"><b>ما اتحفظش في السجل ⚠️</b><p>مساحة المتصفح مليانة. نزّل إكسيل، واحذف صفوف قديمة، وجرّب تاني.</p><button class="btn" onclick="closeModal()">تمام</button></div>'); return 'full'; }
-  DM = next; dmDraft(); dmPaintTags(); dmPaintLog(); toast('اتحفظ في السجل ✓'); return 'ok';
+  DM = next; dmDraft(); dmPaintTags(); dmPaintLog(); return 'ok';
 }
+/* empties both tags for the next frames; keeps the "prepared by" name */
+let dmBack = null, dmBackT = 0;
+function dmWipe(undo) {
+  dmBack = undo && DM.some(dmUsed) ? {tags: DM, at: Date.now()} : null;
+  DM = DM.map(t => dmNew(t.by)); dmDraft(); dmPaintTags();
+  clearTimeout(dmBackT); if (dmBack) dmBackT = setTimeout(() => { dmBack = null; dmPaintWipe(); }, 10000);
+  $('#dmScan').focus({preventScroll: true});
+}
+function dmPaintWipe() { if (dmBack && DM.some(dmUsed)) dmBack = null; const b = $('#dmWipe'); if (b) b.textContent = dmBack ? 'رجّع اللي اتمسح ↩️' : 'فضّي القالبين 🧹'; }
 function dmPrint(tags) {
   $('#pageStyle').textContent = '@page{size:A4 landscape;margin:0}';
   $('#printRoot').innerHTML = `<div class="dpg"><div class="dsheet">${tags.map((t, k) => t ? dmTag(t, k, false) : '<div class="dt" style="visibility:hidden"></div>').join('<div class="dcut"></div>')}</div></div>`;
@@ -216,7 +225,7 @@ function dmPaste(txt, k, key) {
 $('#wrap').addEventListener('paste', e => {
   if (!DMGV) return; const el = e.target, scan = el.id === 'dmScan'; if (!scan && !el.dataset.dk) return;
   const txt = (e.clipboardData || window.clipboardData).getData('text'), empty = DM.findIndex(t => !dmUsed(t));
-  if (scan && /[\t\n]/.test(txt.trim()) && empty < 0) { e.preventDefault(); toast('الورقة مليانة. احفظ واضغط «ورقة جديدة» الأول'); return; }
+  if (scan && /[\t\n]/.test(txt.trim()) && empty < 0) { e.preventDefault(); toast('الورقة مليانة. احفظها أو فضّي القالبين الأول'); return; }
   if (dmPaste(txt, scan ? empty < 0 ? 0 : empty : +el.closest('[data-dt]').dataset.dt, scan ? '' : el.dataset.dk)) { e.preventDefault(); dmDraft(); dmPaintTags(); }
 });
 $('#wrap').addEventListener('input', e => {
@@ -252,11 +261,15 @@ $('#wrap').addEventListener('click', e => {
     m.onclick = ev => { const q = ev.target.closest('[data-x]'); if (!q) return; m.onclick = null; if (q.dataset.x) { const pre = (String(DM[k].desc).match(DM_PRE) || [''])[0]; dmSet(k, {desc: pre + q.dataset.x}); dmDraft(); dmPaintTags(); } closeModal(); };
   }
   else if (d.dclear != null) { const k = +d.dclear, t = DM[k]; if (dmUsed(t) && (!t.id || t.dirty) && !dmSure(b)) return; DM[k] = dmNew(t.by); dmDraft(); dmPaintTags(); }
-  else if (d.dact === 'save') dmSave();
-  else if (d.dact === 'saveprint') { if (dmSave() !== 'stop') dmPrintNow(); }
+  else if (d.dact === 'save') { if (dmSave() === 'ok') { dmWipe(); toast('اتحفظ في السجل ✓ والورقة جاهزة للجديد'); } }
+  else if (d.dact === 'saveprint') { const ok = dmSave(); if (ok !== 'stop') dmPrintNow(); if (ok === 'ok') { dmWipe(); toast('اتحفظ في السجل ✓ والورقة جاهزة للجديد'); } } /* the print copy is built before the wipe; not wiped if the save failed */
   else if (d.dact === 'print') dmPrintNow();
   else if (d.dact === 'blank') dmPrint([0, 1].map(() => Object.assign(dmNew(), {date: '', qty: '', care: ''})));
-  else if (d.dact === 'new') { if (DM.some(t => dmUsed(t) && (!t.id || t.dirty)) && !dmSure(b)) return; DM = DM.map(t => dmNew(t.by)); dmDraft(); dmPaintTags(); $('#dmScan').focus(); }
+  else if (d.dact === 'new') {
+    if (dmBack && !DM.some(dmUsed)) { if (Date.now() - dmBack.at < 700) return; /* second half of a double click */ DM = dmBack.tags; dmBack = null; dmDraft(); dmPaintTags(); toast('البيانات رجعت ✓'); return; }
+    if (!DM.some(dmUsed)) { dmWipe(); return toast('القالبين فاضيين'); }
+    dmWipe(true); toast('القالبين فاضيين. لو مسحت بالغلط اضغط «رجّع اللي اتمسح»');
+  }
   else if (d.dact === 'copy') { const a = dmChosen(); copyText(a.map(r => dmRow(r).slice(0, 9).join('\t')).join('\n'), `${a.length} صف`); }
   else if (d.dact === 'xlsx') dmExcel();
   else if (d.dedit) {
