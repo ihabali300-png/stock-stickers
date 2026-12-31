@@ -2,6 +2,14 @@
 const DM_LS = 'stk_damage_v1', DM_DR = 'stk_damage_draft_v1';
 /* spelling matches the drop-downs in the "DAMAGE & inventory tracker sheet" exactly, so pasted rows pass its validation */
 const DM_LIST = ['MISSING SCEW OF THE LENS', 'DAMAGED TIP', 'NO TIGHTENING BALL', 'SCREW GONE OUT OF FRAME', 'FRAME SCRATCH AND SCREW', 'SREW GONE FROM DISPLAY', 'FRAME SCRATCH AND CRACKS', 'BROKEN', 'FRAME HAS DEFECT', 'BROKEN LENS', 'CRACKED LENS', 'DAMAGED - CUSTOMER RETURN', 'NO LENS', 'BROKEN TEMPLE', 'OPEN BOX', 'DAMAGED FRAME', 'DEFECTIVE LENS COLOR', 'MISSING LENS/LOOSE TEMPLE', 'RUSTED TEMPLE', 'SCRATCH LENS', 'BROKEN FRAME', 'OTHRES', 'BROKEN HINGE', 'MISSING NOSE PAD', 'BROKEN SCREW', 'WITH POWER', 'SCRATCH FRAME', 'MISSING LENS', '1 BOX MISSING', 'MISSING SCREW/SCRATCH LENS'];
+/* how the reasons are grouped on screen; every DM_LIST value must be here. MANUFACTURING DEFECT is ours, the tracker has no such option, so it is logged as OTHRES + remark */
+const DM_GROUPS = [
+  ['🏭 عيوب تصنيع', [['MANUFACTURING DEFECT', 'عيب تصنيع'], ['FRAME HAS DEFECT', 'عيب في الفريم'], ['DEFECTIVE LENS COLOR', 'عيب في لون العدسة']]],
+  ['👓 الفريم والدراع', [['BROKEN', 'مكسورة'], ['BROKEN FRAME', 'فريم مكسور'], ['DAMAGED FRAME', 'فريم تالف'], ['SCRATCH FRAME', 'خدش في الفريم'], ['FRAME SCRATCH AND CRACKS', 'خدوش وشروخ في الفريم'], ['BROKEN TEMPLE', 'دراع مكسور'], ['RUSTED TEMPLE', 'دراع مصدّي'], ['BROKEN HINGE', 'مفصلة مكسورة'], ['DAMAGED TIP', 'طرف الدراع تالف'], ['MISSING NOSE PAD', 'مسند الأنف ناقص']]],
+  ['🔍 العدسة', [['BROKEN LENS', 'عدسة مكسورة'], ['CRACKED LENS', 'عدسة مشروخة'], ['SCRATCH LENS', 'خدش في العدسة'], ['NO LENS', 'من غير عدسات'], ['MISSING LENS', 'عدسة ناقصة'], ['MISSING LENS/LOOSE TEMPLE', 'عدسة ناقصة ودراع سايب'], ['WITH POWER', 'فيها مقاس نظر']]],
+  ['🔩 المسامير', [['MISSING SCEW OF THE LENS', 'مسمار العدسة ناقص'], ['SCREW GONE OUT OF FRAME', 'مسمار خرج من الفريم'], ['SREW GONE FROM DISPLAY', 'مسمار ضاع من العرض'], ['BROKEN SCREW', 'مسمار مكسور'], ['FRAME SCRATCH AND SCREW', 'خدش في الفريم ومسمار'], ['MISSING SCREW/SCRATCH LENS', 'مسمار ناقص وخدش في العدسة'], ['NO TIGHTENING BALL', 'كرة التثبيت ناقصة']]],
+  ['📦 العلبة وغيره', [['OPEN BOX', 'علبة مفتوحة'], ['1 BOX MISSING', 'علبة ناقصة'], ['DAMAGED - CUSTOMER RETURN', 'تالف راجع من عميل'], ['OTHRES', 'سبب تاني']]]];
+const DM_PRE = /^(return|exchange)\s*-\s*/i;
 const DM_MON = ['JANUARY', 'FEBRUARY', 'March', 'April', 'MAY', 'June', 'July', 'August', 'september', 'october', 'November', 'December'];
 const DM_COLS = ['DATE', 'STORE CODE', 'SKU', 'ITEM NAME', 'QTY.', 'DAMAGED DESCRIPTION', 'MONTH OF DAMAGED', 'EYEWACARE (YES/NO)', 'REMARKS', 'RETAIL PRICE', 'TOTAL VALUE', 'AM APPROVAL', 'OPS APPROVAL'];
 const DM_CODE = 'OSCTBK', DM_STORE = 'the optical club - tabuk park';
@@ -37,10 +45,10 @@ function dmSku(s) {
   s = s.toLowerCase();
   return typeof S !== 'undefined' && S && S.skus && Object.prototype.hasOwnProperty.call(S.skus, s) ? S.skus[s] : s;
 }
-function dmListed(d) { d = dmOne(d).toUpperCase(); return DM_LIST.find(x => x === d) || ''; }
+function dmListed(d) { d = dmOne(d).replace(DM_PRE, '').toUpperCase(); return DM_LIST.find(x => x === d) || ''; }
 function dmRow(r) {
   const q = parseFloat(r.qty), p = parseFloat(r.price), listed = dmListed(r.desc);
-  return [dmOne(r.date), DM_CODE, dmOne(r.sku), dmOne(r.name), dmOne(r.qty), r.ld || listed || 'OTHRES', dmMonthOf(r), r.care || '', dmOne(r.rem != null ? r.rem : listed ? '' : r.desc), r.price ? dmOne(r.price) : '', isFinite(q) && isFinite(p) ? String(+(q * p).toFixed(2)) : '', '', ''];
+  return [dmOne(r.date), DM_CODE, dmOne(r.sku), dmOne(r.name), dmOne(r.qty), r.ld || listed || 'OTHRES', dmMonthOf(r), r.care || '', dmOne(r.rem != null ? r.rem : listed && !DM_PRE.test(r.desc) ? '' : r.desc), r.price ? dmOne(r.price) : '', isFinite(q) && isFinite(p) ? String(+(q * p).toFixed(2)) : '', '', ''];
 }
 
 /* ---------- tag ---------- */
@@ -235,8 +243,13 @@ $('#wrap').addEventListener('change', e => {
 $('#wrap').addEventListener('click', e => {
   if (!DMGV) return; const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.care) { const k = +b.closest('[data-dt]').dataset.dt; dmSet(k, {care: d.care}); dmDraft(); dmPaintTags(); }
-  else if (d.dty) { const k = +d.k, t = DM[k], bare = String(t.desc).replace(/^(return|exchange)\s*-\s*/i, ''); dmSet(k, {ty: d.dty, desc: d.dty === 'damage' ? bare : (d.dty === 'return' ? 'Return - ' : 'Exchange - ') + bare}); dmDraft(); dmPaintTags(); const el = $(`[data-dt="${k}"] [data-dk="desc"]`); el.focus({preventScroll: true}); el.setSelectionRange(el.value.length, el.value.length); }
-  else if (d.dlist != null) { const k = +d.dlist, m = modal(`<div class="sb"><b>اختار سبب التلف</b><div style="display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin:12px 0">${DM_LIST.map(x => `<button class="tb" data-x="${esc(x)}">${esc(x)}</button>`).join('')}</div><button class="btn" data-x="">إغلاق</button></div>`); m.onclick = ev => { const q = ev.target.closest('[data-x]'); if (!q) return; m.onclick = null; if (q.dataset.x) { dmSet(k, {ty: 'damage', desc: q.dataset.x}); dmDraft(); dmPaintTags(); } closeModal(); }; }
+  else if (d.dty) { const k = +d.k, t = DM[k], bare = String(t.desc).replace(DM_PRE, ''); dmSet(k, {ty: d.dty, desc: d.dty === 'damage' ? bare : (d.dty === 'return' ? 'Return - ' : 'Exchange - ') + bare}); dmDraft(); dmPaintTags(); const el = $(`[data-dt="${k}"] [data-dk="desc"]`); el.focus({preventScroll: true}); el.setSelectionRange(el.value.length, el.value.length); }
+  else if (d.dlist != null) {
+    const k = +d.dlist, now = dmOne(DM[k].desc).replace(DM_PRE, '').toUpperCase();
+    const m = modal(`<div class="dwhy"><div class="dwh"><b>سبب التلف للتاج ${k + 1}</b><button class="tb" data-x="">إغلاق ✕</button></div>${DM_GROUPS.map(([g, a]) => `<section><h3>${g}</h3><div>${a.map(([x, ar]) => `<button data-x="${esc(x)}" class="${x === now ? 'on' : ''}"><b dir="ltr">${esc(x)}</b><span>${ar}</span></button>`).join('')}</div></section>`).join('')}</div>`);
+    m.classList.add('dwide');
+    m.onclick = ev => { const q = ev.target.closest('[data-x]'); if (!q) return; m.onclick = null; if (q.dataset.x) { const pre = (String(DM[k].desc).match(DM_PRE) || [''])[0]; dmSet(k, {desc: pre + q.dataset.x}); dmDraft(); dmPaintTags(); } closeModal(); };
+  }
   else if (d.dclear != null) { const k = +d.dclear, t = DM[k]; if (dmUsed(t) && (!t.id || t.dirty) && !dmSure(b)) return; DM[k] = dmNew(t.by); dmDraft(); dmPaintTags(); }
   else if (d.dact === 'save') dmSave();
   else if (d.dact === 'saveprint') { if (dmSave() !== 'stop') dmPrintNow(); }
