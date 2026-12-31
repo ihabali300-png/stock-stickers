@@ -9,11 +9,12 @@ const DM_GROUPS = [
   ['🔍 العدسة', [['BROKEN LENS', 'عدسة مكسورة'], ['CRACKED LENS', 'عدسة مشروخة'], ['SCRATCH LENS', 'خدش في العدسة'], ['NO LENS', 'من غير عدسات'], ['MISSING LENS', 'عدسة ناقصة'], ['MISSING LENS/LOOSE TEMPLE', 'عدسة ناقصة ودراع سايب'], ['WITH POWER', 'فيها مقاس نظر']]],
   ['🔩 المسامير', [['MISSING SCEW OF THE LENS', 'مسمار العدسة ناقص'], ['SCREW GONE OUT OF FRAME', 'مسمار خرج من الفريم'], ['SREW GONE FROM DISPLAY', 'مسمار ضاع من العرض'], ['BROKEN SCREW', 'مسمار مكسور'], ['FRAME SCRATCH AND SCREW', 'خدش في الفريم ومسمار'], ['MISSING SCREW/SCRATCH LENS', 'مسمار ناقص وخدش في العدسة'], ['NO TIGHTENING BALL', 'كرة التثبيت ناقصة']]],
   ['📦 العلبة وغيره', [['OPEN BOX', 'علبة مفتوحة'], ['1 BOX MISSING', 'علبة ناقصة'], ['DAMAGED - CUSTOMER RETURN', 'تالف راجع من عميل'], ['OTHRES', 'سبب تاني']]]];
-const DM_PRE = /^(return|exchange)\s*-\s*/i;
+const DM_PRE = /^(return|exchange|warranty)\s*-\s*/i;
 const DM_MON = ['JANUARY', 'FEBRUARY', 'March', 'April', 'MAY', 'June', 'July', 'August', 'september', 'october', 'November', 'December'];
 const DM_COLS = ['DATE', 'STORE CODE', 'SKU', 'ITEM NAME', 'QTY.', 'DAMAGED DESCRIPTION', 'MONTH OF DAMAGED', 'EYEWACARE (YES/NO)', 'REMARKS', 'RETAIL PRICE', 'TOTAL VALUE', 'AM APPROVAL', 'OPS APPROVAL'];
 const DM_CODE = 'OSCTBK', DM_STORE = 'the optical club - tabuk park';
-const DM_TY = [['damage', 'تالف'], ['return', 'استرجاع'], ['exchange', 'استبدال']];
+const DM_TY = [['damage', 'تالف'], ['return', 'استرجاع'], ['exchange', 'استبدال'], ['warranty', 'WARRANTY']];
+const DM_PFX = {return: 'Return - ', exchange: 'Exchange - ', warranty: 'Warranty - '};
 const DM_ROWS = [
   {ttl: 1, h: 10}, {k: 'date', l: 'DATE:', h: 9, c: 'b c'}, {bar: 1, h: 3},
   {k: 'store', l: 'STORE:', h: 10, c: 'b'}, {k: 'sku', l: 'ITEM SKU:', h: 10}, {k: 'name', l: 'ITEM NAME:', h: 13, ta: 1}, {k: 'qty', l: 'QUANTITY:', h: 9}, {k: 'desc', l: 'DAMAGE DESCRIPTION:', h: 14, ta: 1}, {k: 'by', l: 'PREPARED BY:', h: 10},
@@ -72,8 +73,8 @@ function dmTag(t, k, live) {
 }
 function dmCtl(k) {
   const t = DM[k], rec = t.id && !t.dirty;
-  return `<b class="dno">التاج ${k + 1}</b>` + DM_TY.map(([v, n]) => `<button class="tb ${t.ty === v ? 'on' : ''}" data-dty="${v}" data-k="${k}">${n}</button>`).join('') +
-    `<button class="tb" data-dlist="${k}">أسباب التلف ▾</button><button class="tb" data-dclear="${k}">فضّي</button><span class="dst ${rec ? 'ok' : ''}">${rec ? 'محفوظ ✓' : dmUsed(t) ? 'لسه ما اتحفظش' : ''}</span>`;
+  return `<span class="dno"><b>التاج ${k + 1}</b><span class="dst ${rec ? 'ok' : ''}">${rec ? 'محفوظ ✓' : dmUsed(t) ? 'مش محفوظ' : ''}</span></span>` + DM_TY.map(([v, n]) => `<button class="tb ${t.ty === v ? 'on' : ''}" data-dty="${v}" data-k="${k}">${n}</button>`).join('') +
+    `<button class="tb" data-dlist="${k}">أسباب التلف ▾</button><button class="tb" data-dclear="${k}">فضّي</button>`;
 }
 function dmPaintCtl() { document.querySelectorAll('[data-dctl]').forEach(el => { el.innerHTML = dmCtl(+el.dataset.dctl); }); }
 function dmPaintTags() { const s = $('.dmgv .dsheet'); if (s) s.innerHTML = dmTag(DM[0], 0, true) + '<div class="dcut"></div>' + dmTag(DM[1], 1, true); dmPaintCtl(); }
@@ -243,7 +244,7 @@ $('#wrap').addEventListener('change', e => {
 $('#wrap').addEventListener('click', e => {
   if (!DMGV) return; const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.care) { const k = +b.closest('[data-dt]').dataset.dt; dmSet(k, {care: d.care}); dmDraft(); dmPaintTags(); }
-  else if (d.dty) { const k = +d.k, t = DM[k], bare = String(t.desc).replace(DM_PRE, ''); dmSet(k, {ty: d.dty, desc: d.dty === 'damage' ? bare : (d.dty === 'return' ? 'Return - ' : 'Exchange - ') + bare}); dmDraft(); dmPaintTags(); const el = $(`[data-dt="${k}"] [data-dk="desc"]`); el.focus({preventScroll: true}); el.setSelectionRange(el.value.length, el.value.length); }
+  else if (d.dty) { const k = +d.k, t = DM[k], bare = String(t.desc).replace(DM_PRE, ''); dmSet(k, {ty: d.dty, desc: (DM_PFX[d.dty] || '') + bare}); dmDraft(); dmPaintTags(); const el = $(`[data-dt="${k}"] [data-dk="desc"]`); el.focus({preventScroll: true}); el.setSelectionRange(el.value.length, el.value.length); }
   else if (d.dlist != null) {
     const k = +d.dlist, now = dmOne(DM[k].desc).replace(DM_PRE, '').toUpperCase();
     const m = modal(`<div class="dwhy"><div class="dwh"><b>سبب التلف للتاج ${k + 1}</b><button class="tb" data-x="">إغلاق ✕</button></div>${DM_GROUPS.map(([g, a]) => `<section><h3>${g}</h3><div>${a.map(([x, ar]) => `<button data-x="${esc(x)}" class="${x === now ? 'on' : ''}"><b dir="ltr">${esc(x)}</b><span>${ar}</span></button>`).join('')}</div></section>`).join('')}</div>`);
