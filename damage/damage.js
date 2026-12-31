@@ -54,6 +54,15 @@ function dmRow(r) {
 
 /* ---------- tag ---------- */
 function dmFit(txt, wMm, hMm, pt, bold) { const f = {css: 'Arial, Helvetica, sans-serif', fw: bold ? 700 : 400}; for (; pt > 6; pt -= 0.5) { const n = Math.ceil(textW(txt, pt, f) * 1.08 / wMm); if (n * pt * 0.3528 * 1.15 <= hMm) break; } return pt; }
+/* one-line boxes (code, invoice, names): shrink to a single line first, wrap only when that would be too small to read */
+function dmFitLine(txt, wMm, hMm, pt, bold) { const f = {css: 'Arial, Helvetica, sans-serif', fw: bold ? 700 : 400}; for (let p = pt; p >= 7; p -= 0.5) if (textW(txt, p, f) * 1.03 <= wMm) return p; return dmFit(txt, wMm, hMm, pt, bold); }
+/* same on screen: a long text makes its own box use a smaller font until all of it shows */
+function dmFitBox(el) {
+  el.style.removeProperty('font-size');
+  const over = () => el.tagName === 'TEXTAREA' ? el.scrollHeight > el.clientHeight + 1 : el.scrollWidth > el.clientWidth;
+  for (let p = parseFloat(getComputedStyle(el).fontSize) - 0.5; p >= 6 && over(); p -= 0.5) el.style.setProperty('font-size', p + 'px', 'important');
+}
+function dmFitAll() { document.querySelectorAll('.dmgv .dsheet [data-dk]').forEach(dmFitBox); }
 function dmTag(t, k, live) {
   return `<div class="dt" data-dt="${k}">` + DM_ROWS.map(r => {
     const st = `style="--h:${r.h}"`;
@@ -67,7 +76,7 @@ function dmTag(t, k, live) {
     else if (r.k && live) {
       const a = `data-dk="${r.k}" aria-label="${r.l}" autocomplete="off" spellcheck="false"`;
       v = r.ta ? `<textarea ${a}>${esc(t[r.k])}</textarea>` : `<input type="text" ${a} ${r.k === 'by' ? 'list="dmBy"' : ''} value="${esc(t[r.k])}">`;
-    } else if (r.k) { const x = dmOne(t[r.k]), b = /\bb\b/.test(r.c || ''); v = `<div class="t" style="font-size:${dmFit(x, 82, r.h - 1.5, b ? 12.5 : 11, b)}pt">${esc(x)}</div>`; }
+    } else if (r.k) { const x = dmOne(t[r.k]), b = /\bb\b/.test(r.c || ''); v = `<div class="t" style="font-size:${(r.ta ? dmFit : dmFitLine)(x, 82, r.h - 1.5, b ? 12.5 : 11, b)}pt">${esc(x)}</div>`; }
     return `<div class="dr ${r.c || ''}" ${st}><div class="l">${r.l}</div><div class="v">${v}</div></div>`;
   }).join('') + '</div>';
 }
@@ -77,7 +86,7 @@ function dmCtl(k) {
     `<button class="tb" data-dlist="${k}">أسباب التلف ▾</button><button class="tb" data-dclear="${k}">فضّي</button>`;
 }
 function dmPaintCtl() { document.querySelectorAll('[data-dctl]').forEach(el => { el.innerHTML = dmCtl(+el.dataset.dctl); }); dmPaintWipe(); }
-function dmPaintTags() { const s = $('.dmgv .dsheet'); if (s) s.innerHTML = dmTag(DM[0], 0, true) + '<div class="dcut"></div>' + dmTag(DM[1], 1, true); dmPaintCtl(); }
+function dmPaintTags() { const s = $('.dmgv .dsheet'); if (s) s.innerHTML = dmTag(DM[0], 0, true) + '<div class="dcut"></div>' + dmTag(DM[1], 1, true); dmFitAll(); dmPaintCtl(); }
 function dmTouch(k) { const t = DM[k]; if (t.id) t.dirty = true; dmDraft(); dmPaintCtl(); }
 function dmSet(k, o) { Object.assign(DM[k], o); if (DM[k].id) DM[k].dirty = true; }
 
@@ -249,7 +258,7 @@ $('#wrap').addEventListener('paste', e => {
 });
 $('#wrap').addEventListener('input', e => {
   if (!DMGV || !e.target.dataset.dk) return;
-  const k = +e.target.closest('[data-dt]').dataset.dt; DM[k][e.target.dataset.dk] = e.target.value; dmTouch(k);
+  const k = +e.target.closest('[data-dt]').dataset.dt; DM[k][e.target.dataset.dk] = e.target.value; dmFitBox(e.target); dmTouch(k);
 });
 $('#wrap').addEventListener('focusin', e => { if (DMGV && e.target.dataset.dk) e.target._was = e.target.value; });
 $('#wrap').addEventListener('keydown', e => {
@@ -258,12 +267,12 @@ $('#wrap').addEventListener('keydown', e => {
   if (!el.dataset.dk) return; e.preventDefault();
   const k = +el.closest('[data-dt]').dataset.dt, f = el.dataset.dk;
   if (f !== 'sku' && DM_SKU.test(dmSku(el.value))) { DM[k][f] = el._was || ''; dmPaintTags(); dmScanIn(el.value); $('#dmScan').focus({preventScroll: true}); return; } /* scanned while standing in another cell */
-  if (f === 'sku') { el.value = DM[k].sku = dmSku(el.value); dmTouch(k); }
+  if (f === 'sku') { el.value = DM[k].sku = dmSku(el.value); dmFitBox(el); dmTouch(k); }
   const nx = $(`[data-dt="${k}"] [data-dk="${DM_ORDER[DM_ORDER.indexOf(f) + 1]}"]`); if (nx) { nx.focus(); nx.select(); }
 });
 $('#wrap').addEventListener('change', e => {
   if (!DMGV) return; const el = e.target;
-  if (el.dataset.dk === 'sku') { const k = +el.closest('[data-dt]').dataset.dt; el.value = DM[k].sku = dmSku(el.value); dmDraft(); return; }
+  if (el.dataset.dk === 'sku') { const k = +el.closest('[data-dt]').dataset.dt; el.value = DM[k].sku = dmSku(el.value); dmFitBox(el); dmDraft(); return; }
   if (el.id === 'dmMon') { dmMonth = el.value; dmPick.clear(); dmPaintLog(); return; }
   const tr = el.closest('tr[data-id]'); if (!tr) return;
   if (el.dataset.dpick) { el.checked ? dmPick.add(tr.dataset.id) : dmPick.delete(tr.dataset.id); return; }
@@ -300,4 +309,5 @@ $('#wrap').addEventListener('click', e => {
   }
   else if (d.ddel) { if (!dmSure(b)) return; const id = b.closest('tr').dataset.id; if (!dmStore(dmLog().filter(r => r.id !== id))) return toast('ما اتحذفش، جرّب تاني'); dmPick.delete(id); DM.forEach(t => { if (t.id === id) { delete t.id; delete t.edit; } }); dmDraft(); dmPaintCtl(); dmPaintLog(); toast('اتحذف ✓'); }
 });
+window.addEventListener('resize', () => { if (DMGV) dmFitAll(); });
 window.addEventListener('storage', e => { if (DMGV && e.key === DM_LS) dmPaintLog(); });
