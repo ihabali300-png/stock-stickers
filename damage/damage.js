@@ -1,5 +1,5 @@
 /* DAMAGES & RETURNS tab. Entries hold customer data, so they stay in this browser only and are never put in data/state.json. */
-const DM_LS = 'stk_damage_v1', DM_DR = 'stk_damage_draft_v1';
+const DM_LS = 'stk_damage_v1', DM_DR = 'stk_damage_draft_v1', DM_LP = 'stk_damage_lastprint_v1';
 /* spelling matches the drop-downs in the "DAMAGE & inventory tracker sheet" exactly, so pasted rows pass its validation */
 const DM_LIST = ['MISSING SCEW OF THE LENS', 'DAMAGED TIP', 'NO TIGHTENING BALL', 'SCREW GONE OUT OF FRAME', 'FRAME SCRATCH AND SCREW', 'SREW GONE FROM DISPLAY', 'FRAME SCRATCH AND CRACKS', 'BROKEN', 'FRAME HAS DEFECT', 'BROKEN LENS', 'CRACKED LENS', 'DAMAGED - CUSTOMER RETURN', 'NO LENS', 'BROKEN TEMPLE', 'OPEN BOX', 'DAMAGED FRAME', 'DEFECTIVE LENS COLOR', 'MISSING LENS/LOOSE TEMPLE', 'RUSTED TEMPLE', 'SCRATCH LENS', 'BROKEN FRAME', 'OTHRES', 'BROKEN HINGE', 'MISSING NOSE PAD', 'BROKEN SCREW', 'WITH POWER', 'SCRATCH FRAME', 'MISSING LENS', '1 BOX MISSING', 'MISSING SCREW/SCRATCH LENS'];
 /* how the reasons are grouped on screen; every DM_LIST value must be here. MANUFACTURING DEFECT is ours, the tracker has no such option, so it is logged as OTHRES + remark */
@@ -91,7 +91,7 @@ function renderDmg() {
     <div class="dctl"><div data-dctl="0"></div><div data-dctl="1"></div></div>
     <div class="dsheet"></div><datalist id="dmBy"></datalist>
     <div class="dlog"><div class="chd"><div><b>سجل التالف والمرتجعات 📋</b><small>نفس أعمدة شيت الدامج. علّم على صفوف معينة، أو سيبها من غير علامة وياخد كل اللي ظاهر.</small></div>
-      <div class="dbtns"><select class="fl" id="dmMon" aria-label="الشهر"></select><button class="tb pri" data-dact="copy">انسخ الصفوف للشيت 📋</button><button class="tb" data-dact="xlsx">نزّل إكسيل ⬇️</button></div></div>
+      <div class="dbtns"><button class="tb" data-dact="last">رجّع آخر طباعة ↩️</button><select class="fl" id="dmMon" aria-label="الشهر"></select><button class="tb pri" data-dact="copy">انسخ الصفوف للشيت 📋</button><button class="tb" data-dact="xlsx">نزّل إكسيل ⬇️</button></div></div>
       <div class="dscr"><table class="dtab"></table></div>
       <div class="dnote">السجل محفوظ على المتصفح ده بس عشان فيه بيانات عملاء والموقع مفتوح للكل. نزّل إكسيل كل فترة كنسخة احتياطية.</div></div></div>`;
   $('#warn').style.display = 'none';
@@ -142,7 +142,7 @@ function dmSave() {
     if (i >= 0 && !t.edit && log[i].sku !== t.sku) i = -1; /* another frame typed over a saved tag is a new entry */
     const rec = {}; ['ty', 'date', 'store', 'sku', 'name', 'qty', 'desc', 'by', 'rdate', 'inv', 'care', 'cust', 'tel', 'appr'].forEach(f => { rec[f] = f === 'sku' ? t.sku : dmOne(t[f]); });
     if (i >= 0) { const old = log[i]; if (old.desc !== rec.desc) { delete old.ld; delete old.rem; } log[i] = Object.assign({}, old, rec); }
-    else { t.id = uid() + uid(); log.push(Object.assign({id: t.id, at: Date.now()}, rec)); }
+    else { t.id = uid() + uid(); log.push(Object.assign({id: t.id, at: Date.now()}, t.pid ? {pid: t.pid} : {}, rec)); }
     t.dirty = false;
   });
   if (!dmStore(log)) { modal('<div class="sb"><b>ما اتحفظش في السجل ⚠️</b><p>مساحة المتصفح مليانة. نزّل إكسيل، واحذف صفوف قديمة، وجرّب تاني.</p><button class="btn" onclick="closeModal()">تمام</button></div>'); return 'full'; }
@@ -162,7 +162,26 @@ function dmPrint(tags) {
   $('#printRoot').innerHTML = `<div class="dpg"><div class="dsheet">${tags.map((t, k) => t ? dmTag(t, k, false) : '<div class="dt" style="visibility:hidden"></div>').join('<div class="dcut"></div>')}</div></div>`;
   setTimeout(() => { try { window.print(); } catch (e) { toast('الطباعة مش متاحة هنا'); } }, 120);
 }
-function dmPrintNow() { if (!DM.some(dmUsed)) return toast('الورقة فاضية. لو عاوزها فاضية اضغط «اطبع قالب فاضي»'); dmPrint(DM.map(t => dmUsed(t) ? t : null)); }
+function dmPrintNow() { if (!DM.some(dmUsed)) return toast('الورقة فاضية. لو عاوزها فاضية اضغط «اطبع قالب فاضي»'); DM.forEach(t => { if (dmUsed(t)) t.pid = uid() + uid(); }); dmDraft();
+  dmLast = DM.map(t => dmUsed(t) ? Object.assign({}, t) : null); try { localStorage.setItem(DM_LP, JSON.stringify(dmLast)); } catch (e) {}
+  dmPrint(dmLast);
+}
+/* puts the last printed sheet back in the two tags. pid links a sheet printed before it was saved to its later log row, so saving again never duplicates it */
+let dmLast = dmRead(DM_LP, null);
+function dmLastBack(b) {
+  if (!Array.isArray(dmLast) || !dmLast.some(Boolean)) return toast('لسه مفيش ورقة متطبوعة أرجّعها');
+  if (DM.some(t => dmUsed(t) && (!t.id || t.dirty)) && !b.dataset.sure) toast('الورقة فيها بيانات ما اتحفظتش وهتتمسح');
+  if (DM.some(t => dmUsed(t) && (!t.id || t.dirty)) && !dmSure(b)) return;
+  const log = dmLog(), by = (DM.find(t => t.by) || {}).by;
+  DM = [0, 1].map(k => {
+    const t = dmLast[k]; if (!t) return dmNew(by);
+    const rec = log.find(x => x.sku === dmSku(t.sku) && (x.id === t.id || (x.pid && x.pid === t.pid)));
+    const n = Object.assign(dmNew(), rec || t); ['ld', 'rem', 'price', 'at'].forEach(f => delete n[f]);
+    n.dirty = false; if (rec) n.edit = true; else { delete n.id; delete n.edit; }
+    return n;
+  });
+  dmBack = null; dmDraft(); dmPaintTags(); $('.dmgv').scrollIntoView({behavior: 'smooth'}); toast('رجعت آخر ورقة. اضغط «اطبع بس» عشان تطبعها تاني');
+}
 function dmSure(b) { if (b.dataset.sure) return true; const o = b.textContent; b.dataset.sure = '1'; b.classList.add('sure'); b.textContent = 'متأكد؟ اضغط تاني'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.classList.remove('sure'); b.textContent = o; } }, 3000); return false; }
 async function dmExcel() {
   const rows = dmChosen(); if (!rows.length) return toast('السجل فاضي');
@@ -271,6 +290,7 @@ $('#wrap').addEventListener('click', e => {
     dmWipe(true); toast('القالبين فاضيين. لو مسحت بالغلط اضغط «رجّع اللي اتمسح»');
   }
   else if (d.dact === 'copy') { const a = dmChosen(); copyText(a.map(r => dmRow(r).slice(0, 9).join('\t')).join('\n'), `${a.length} صف`); }
+  else if (d.dact === 'last') dmLastBack(b);
   else if (d.dact === 'xlsx') dmExcel();
   else if (d.dedit) {
     const r = dmLog().find(x => x.id === b.closest('tr').dataset.id); if (!r) return;
