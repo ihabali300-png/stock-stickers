@@ -94,9 +94,8 @@ function dmSet(k, o) { Object.assign(DM[k], o); if (DM[k].id) DM[k].dirty = true
 function renderDmg() {
   const wrap = $('#wrap'); wrap.style.width = ''; wrap.style.height = '';
   wrap.innerHTML = `<div class="dmgv">
-    <div class="chd"><div><b>التالف والمرتجعات 📦 <span dir="ltr">DAMAGES &amp; RETURNS</span> 🔁</b><small>اضرب الباركود أو الصق في أي خانة، وبعدها احفظ واطبع. الورقة فيها تاجين وبينهم خط قص.</small></div>
+    <div class="chd"><div><b>التالف والمرتجعات 📦 <span dir="ltr">DAMAGES &amp; RETURNS</span> 🔁</b><small>اكتب أو الصق الكود في خانة التاج، وبعدها احفظ واطبع. الورقة فيها تاجين وبينهم خط قص.</small></div>
       <div class="dbtns"><button class="tb pri" data-dact="saveprint">احفظ واطبع 🖨️</button><button class="tb" data-dact="save">احفظ بس 💾</button><button class="tb" data-dact="print">اطبع بس</button><button class="tb" data-dact="new" id="dmWipe">فضّي القالبين 🧹</button><button class="tb" data-dact="blank">اطبع قالب فاضي</button></div></div>
-    <div class="dscan"><label for="dmScan">اضرب الباركود هنا 🔫</label><input type="text" id="dmScan" autocomplete="off" spellcheck="false" placeholder="fm40718-opc-220121-0718-51"></div>
     <div class="dctl"><div data-dctl="0"></div><div data-dctl="1"></div></div>
     <div class="dsheet"></div><datalist id="dmBy"></datalist>
     <div class="dlog"><div class="chd"><div><b>سجل التالف والمرتجعات 📋</b><small>نفس أعمدة شيت الدامج. علّم على صفوف معينة، أو سيبها من غير علامة وياخد كل اللي ظاهر.</small></div>
@@ -105,7 +104,6 @@ function renderDmg() {
       <div class="dnote">السجل محفوظ على المتصفح ده بس عشان فيه بيانات عملاء والموقع مفتوح للكل. نزّل إكسيل كل فترة كنسخة احتياطية.</div></div></div>`;
   $('#warn').style.display = 'none';
   dmPaintTags(); dmPaintLog();
-  if (window.innerWidth > 900) $('#dmScan').focus({preventScroll: true});
 }
 function dmShown() { return dmLog().filter(r => !dmMonth || dmYm(r) === dmMonth); }
 function dmChosen() { const a = dmShown(), p = a.filter(r => dmPick.has(r.id)); return p.length ? p : a; }
@@ -138,7 +136,7 @@ function dmScanIn(raw) {
 /* returns 'ok' | 'stop' | 'full' */
 function dmSave() {
   const use = DM.filter(dmUsed);
-  if (!use.length) { toast('الورقة فاضية. اضرب الباركود الأول'); return 'stop'; }
+  if (!use.length) { toast('الورقة فاضية. اكتب الكود الأول'); return 'stop'; }
   const bad = DM.findIndex(t => dmUsed(t) && !String(t.sku).trim());
   if (bad >= 0) { toast(`ناقص كود النظارة في التاج ${bad + 1}`); const el = $(`[data-dt="${bad}"] [data-dk="sku"]`); if (el) el.focus(); return 'stop'; }
   const nd = DM.findIndex(t => dmUsed(t) && !dmParts(t.date));
@@ -163,7 +161,7 @@ function dmWipe(undo) {
   dmBack = undo && DM.some(dmUsed) ? {tags: DM, at: Date.now()} : null;
   DM = DM.map(t => dmNew(t.by)); dmDraft(); dmPaintTags();
   clearTimeout(dmBackT); if (dmBack) dmBackT = setTimeout(() => { dmBack = null; dmPaintWipe(); }, 10000);
-  $('#dmScan').focus({preventScroll: true});
+  
 }
 function dmPaintWipe() { if (dmBack && DM.some(dmUsed)) dmBack = null; const b = $('#dmWipe'); if (b) b.textContent = dmBack ? 'رجّع اللي اتمسح ↩️' : 'فضّي القالبين 🧹'; }
 function dmPrint(tags) {
@@ -266,7 +264,7 @@ $('#wrap').addEventListener('keydown', e => {
   if (el.id === 'dmScan') { e.preventDefault(); dmScanIn(el.value); el.value = ''; return; }
   if (!el.dataset.dk) return; e.preventDefault();
   const k = +el.closest('[data-dt]').dataset.dt, f = el.dataset.dk;
-  if (f !== 'sku' && DM_SKU.test(dmSku(el.value))) { DM[k][f] = el._was || ''; dmPaintTags(); dmScanIn(el.value); $('#dmScan').focus({preventScroll: true}); return; } /* scanned while standing in another cell */
+  if (f !== 'sku' && DM_SKU.test(dmSku(el.value))) { DM[k][f] = el._was || ''; dmPaintTags(); dmScanIn(el.value);  return; } /* scanned while standing in another cell */
   if (f === 'sku') { el.value = DM[k].sku = dmSku(el.value); dmFitBox(el); dmTouch(k); }
   const nx = $(`[data-dt="${k}"] [data-dk="${DM_ORDER[DM_ORDER.indexOf(f) + 1]}"]`); if (nx) { nx.focus(); nx.select(); }
 });
