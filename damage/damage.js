@@ -99,7 +99,7 @@ function renderDmg() {
     <div class="dctl"><div data-dctl="0"></div><div data-dctl="1"></div></div>
     <div class="dsheet"></div><datalist id="dmBy"></datalist>
     <div class="dlog"><div class="chd"><div><b>سجل التالف والمرتجعات 📋</b><small>نفس أعمدة شيت الدامج. علّم على صفوف معينة، أو سيبها من غير علامة وياخد كل اللي ظاهر.</small></div>
-      <div class="dbtns"><button class="tb" data-dact="last">رجّع آخر طباعة ↩️</button><select class="fl" id="dmMon" aria-label="الشهر"></select><button class="tb pri" data-dact="copy">انسخ الصفوف للشيت 📋</button><button class="tb" data-dact="xlsx">نزّل إكسيل ⬇️</button></div></div>
+      <div class="dbtns"><button class="tb pri" data-dact="mail">📧 الإيميل</button><button class="tb" data-dact="last">رجّع آخر طباعة ↩️</button><select class="fl" id="dmMon" aria-label="الشهر"></select><button class="tb pri" data-dact="copy">انسخ الصفوف للشيت 📋</button><button class="tb" data-dact="xlsx">نزّل إكسيل ⬇️</button></div></div>
       <div class="dscr"><table class="dtab"></table></div>
       <div class="dnote">السجل محفوظ على المتصفح ده بس عشان فيه بيانات عملاء والموقع مفتوح للكل. نزّل إكسيل كل فترة كنسخة احتياطية.</div></div></div>`;
   $('#warn').style.display = 'none';
@@ -298,6 +298,7 @@ $('#wrap').addEventListener('click', e => {
   }
   else if (d.dact === 'copy') { const a = dmChosen(); copyText(a.map(r => dmRow(r).slice(0, 9).join('\t')).join('\n'), `${a.length} صف`); }
   else if (d.dact === 'last') dmLastBack(b);
+  else if (d.dact === 'mail') dmMail();
   else if (d.dact === 'xlsx') dmExcel();
   else if (d.dedit) {
     const r = dmLog().find(x => x.id === b.closest('tr').dataset.id); if (!r) return;
@@ -309,3 +310,58 @@ $('#wrap').addEventListener('click', e => {
 });
 window.addEventListener('resize', () => { if (DMGV) dmFitAll(); });
 window.addEventListener('storage', e => { if (DMGV && e.key === DM_LS) dmPaintLog(); });
+
+
+/* ---------- TO request e-mail ---------- */
+const DMM_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let DMMAIL = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('stk_dm_mail') || '{}'); } catch (e) {} return Object.assign({kind: 'req', mode: 'one', a: '', b: ''}, o); })();
+function dmMailSave() { try { localStorage.setItem('stk_dm_mail', JSON.stringify(DMMAIL)); } catch (e) {} }
+function dmIso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function dmP(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? {y: +m[1], m: +m[2], d: +m[3]} : null; }
+function dmDash(iso) { const p = dmP(iso); return p ? `${p.d}-${p.m}-${p.y}` : '____'; }
+function dmLong(iso) { const p = dmP(iso); return p ? `${p.d} ${DMM_EN[p.m - 1]} ${p.y}` : '____'; }
+function dmLogRange() {
+  const ds = dmShown().map(r => { const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(r.date || '').trim()); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; }).filter(Boolean).sort((x, y) => x - y);
+  return ds.length ? [dmIso(ds[0]), dmIso(ds[ds.length - 1])] : null;
+}
+function dmMailText() {
+  const M = DMMAIL, one = M.mode === 'one' || !M.b || M.a === M.b;
+  const subj = M.kind === 'fu' ? 'Follow-up: Request to open Transfer Order (TO) for Damaged Items — OC TBK' : 'Request to open Transfer Order (TO) for Damaged Items — OC TBK';
+  const sign = '\n\nThanks and best regards,\nOPTICAL CLUB – TABUK PARK';
+  let body;
+  if (M.kind === 'fu') body = `Hi Team,\n\nJust following up on the below request regarding the damaged items recorded ${one ? 'on ' + dmLong(M.a) : 'from ' + dmLong(M.a) + ' to ' + dmLong(M.b)}. Kindly provide the TO number once available.` + sign;
+  else body = `Dear Team,\n\nPlease open a Transfer Order (TO) for the damaged items listed in the attached "Damage Inventory Tracker" from [OC TBK]. The attachment includes SKU codes and quantities.\n\nPlease note that all frames dated ${one ? dmDash(M.a) : 'from ' + dmDash(M.a) + ' to ' + dmDash(M.b)} are included in this TO request as per the attached tracker.\n\nKindly confirm receipt and provide the TO number or any further instructions.` + sign;
+  return {subj, body};
+}
+function dmMail() {
+  if (!DMMAIL.a) DMMAIL.a = dmIso(new Date());
+  const M = DMMAIL, seg = (k, opts) => opts.map(([v, t]) => `<button class="btn ${M[k] === v ? 'pri' : ''}" data-mk="${k}" data-mv="${v}">${t}</button>`).join('');
+  const m = modal(`<div class="sb dmmail"><b style="font-size:19px">📧 إيميل طلب TO للتالف</b>
+    <div class="dmrow"><span>نوع الإيميل</span><div class="row">${seg('kind', [['req', 'طلب فتح TO'], ['fu', 'متابعة (Follow-up)']])}</div></div>
+    <div class="dmrow"><span>التاريخ</span><div class="row">${seg('mode', [['one', 'يوم واحد'], ['range', 'من تاريخ لتاريخ']])}</div></div>
+    <div class="dmrow"><span>${M.mode === 'one' ? 'اليوم' : 'من'}</span><input type="date" id="dmA" value="${esc(M.a)}">${M.mode === 'range' ? `<span>إلى</span><input type="date" id="dmB" value="${esc(M.b)}">` : ''}</div>
+    <div class="dmrow"><span>بسرعة</span><div class="row"><button class="btn" data-mq="today">النهارده</button><button class="btn" data-mq="month">الشهر ده كله</button><button class="btn" data-mq="prev">الشهر اللي فات</button><button class="btn" data-mq="log">من السجل (الشهر المختار)</button></div></div>
+    <label class="dml">الموضوع</label><input type="text" id="dmSubj" class="ltr" readonly>
+    <label class="dml">الرسالة</label><textarea id="dmBody" class="ltr" rows="11" readonly></textarea>
+    <div class="row dmact"><button class="btn pri" data-ma="cs">انسخ الموضوع 📋</button><button class="btn pri" data-ma="cb">انسخ الرسالة 📋</button><button class="btn" data-ma="gm">افتح في Gmail ✉️</button><button class="btn" data-ma="xl">نزّل الإكسيل للمرفق ⬇️</button><button class="btn" data-ma="x">إغلاق</button></div>
+    <small class="dmhint">الإيميل مش بيتبعت لوحده: انسخه أو افتحه في Gmail، وضيف المرفق والناس وابعته إنت.</small></div>`);
+  m.classList.add('dmmw');
+  const paint = () => { const t = dmMailText(); m.querySelector('#dmSubj').value = t.subj; m.querySelector('#dmBody').value = t.body; };
+  paint();
+  m.oninput = e => { if (e.target.id === 'dmA') M.a = e.target.value; if (e.target.id === 'dmB') M.b = e.target.value; dmMailSave(); paint(); };
+  m.onclick = e => {
+    const k = e.target.closest('[data-mk]'); if (k) { M[k.dataset.mk] = k.dataset.mv; if (M.mode === 'range' && !M.b) M.b = M.a; dmMailSave(); dmMail(); return; }
+    const q = e.target.closest('[data-mq]');
+    if (q) { const n = new Date(), v = q.dataset.mq;
+      if (v === 'today') { M.mode = 'one'; M.a = dmIso(n); }
+      if (v === 'month' || v === 'prev') { const y = n.getFullYear(), mo = n.getMonth() - (v === 'prev' ? 1 : 0); M.mode = 'range'; M.a = dmIso(new Date(y, mo, 1)); M.b = dmIso(v === 'prev' ? new Date(y, mo + 1, 0) : n); }
+      if (v === 'log') { const r = dmLogRange(); if (!r) { toast('السجل فاضي في الشهر المختار'); return; } M.a = r[0]; M.b = r[1]; M.mode = r[0] === r[1] ? 'one' : 'range'; }
+      dmMailSave(); dmMail(); return; }
+    const a = e.target.closest('[data-ma]'); if (!a) return; const t = dmMailText();
+    if (a.dataset.ma === 'cs') copyText(t.subj, 'الموضوع');
+    if (a.dataset.ma === 'cb') copyText(t.body, 'الرسالة');
+    if (a.dataset.ma === 'gm') window.open('https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(t.subj) + '&body=' + encodeURIComponent(t.body), '_blank');
+    if (a.dataset.ma === 'xl') dmExcel();
+    if (a.dataset.ma === 'x') closeModal();
+  };
+}
