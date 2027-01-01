@@ -90,3 +90,9 @@ body:not(.team) .mt.dmg{border-color:#111827}.mt.dmg b{font-size:17px}
 .dmmail #dmBody{line-height:1.55;resize:vertical}
 .dmmail .dmact{margin-top:12px;flex-wrap:wrap;gap:8px}
 .dmmail .dmhint{display:block;color:#6b7280;margin-top:8px}
+
+.darch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.darch small{color:#6b7280}
+.darch .tb[disabled]{opacity:.5;cursor:default}
+.darchon{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff7e6;border:1.5px solid #f0c36d;border-radius:12px;padding:10px 12px;width:100%}
+.darchon b{font-size:16px}

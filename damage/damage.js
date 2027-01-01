@@ -31,7 +31,7 @@ function dmStore(a) { try { localStorage.setItem(DM_LS, JSON.stringify(a)); retu
 function dmToday() { const d = new Date(); return `${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}`; }
 function dmNew(by) { return {ty: 'damage', date: dmToday(), store: DM_STORE, sku: '', name: '', qty: '1', desc: '', by: by || '', rdate: '', inv: '', care: 'NO', cust: '', tel: '', appr: ''}; }
 let DM = (() => { const d = dmRead(DM_DR, null); return Array.isArray(d) && d.length === 2 ? d.map(t => Object.assign(dmNew(), t)) : [dmNew(), dmNew()]; })();
-let dmMonth = '', dmPick = new Set();
+let dmMonth = '', dmPick = new Set(), dmArchV = '';
 function dmDraft() { try { localStorage.setItem(DM_DR, JSON.stringify(DM)); } catch (e) {} }
 const dmUsed = t => ['sku', 'name', 'desc', 'rdate', 'inv', 'cust', 'tel', 'appr'].some(k => String(t[k] || '').trim());
 const dmOne = s => String(s ?? '').replace(/[\t\r\n]+/g, ' ').trim();
@@ -100,16 +100,26 @@ function renderDmg() {
     <div class="dsheet"></div><datalist id="dmBy"></datalist>
     <div class="dlog"><div class="chd"><div><b>سجل التالف والمرتجعات 📋</b><small>نفس أعمدة شيت الدامج. علّم على صفوف معينة، أو سيبها من غير علامة وياخد كل اللي ظاهر.</small></div>
       <div class="dbtns"><button class="tb pri" data-dact="mail">📧 الإيميل</button><button class="tb" data-dact="last">رجّع آخر طباعة ↩️</button><select class="fl" id="dmMon" aria-label="الشهر"></select><button class="tb pri" data-dact="copy">انسخ الصفوف للشيت 📋</button><button class="tb" data-dact="xlsx">نزّل إكسيل ⬇️</button></div></div>
+      <div class="darch" id="dmArchBar"></div>
       <div class="dscr"><table class="dtab"></table></div>
       <div class="dnote">السجل محفوظ على المتصفح ده بس عشان فيه بيانات عملاء والموقع مفتوح للكل. نزّل إكسيل كل فترة كنسخة احتياطية.</div></div></div>`;
   $('#warn').style.display = 'none';
   dmPaintTags(); dmPaintLog();
 }
-function dmShown() { return dmLog().filter(r => !dmMonth || dmYm(r) === dmMonth); }
+function dmView() { return dmLog().filter(r => dmArchV ? (r.arch && (dmArchV === 'all' || r.arch === dmArchV)) : !r.arch); }
+function dmBatches() { const m = new Map(); dmLog().forEach(r => { if (r.arch) m.set(r.arch, (m.get(r.arch) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[0].localeCompare(a[0])); }
+function dmBLabel(iso) { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleDateString('ar-EG', {day: 'numeric', month: 'long', year: 'numeric'}) + ' — ' + d.toLocaleTimeString('ar-EG', {hour: 'numeric', minute: '2-digit'}); }
+function dmPaintArch() {
+  const el = $('#dmArchBar'); if (!el) return; const bs = dmBatches();
+  el.innerHTML = dmArchV ? `<div class="darchon"><b>🗂️ السجلات القديمة</b><select class="fl" id="dmArch"><option value="all" ${dmArchV === 'all' ? 'selected' : ''}>كل اللي اتنزل قبل كده (${bs.reduce((a, b) => a + b[1], 0)} صف)</option>${bs.map(([k, n]) => `<option value="${esc(k)}" ${k === dmArchV ? 'selected' : ''}>اتنزل يوم ${esc(dmBLabel(k))} — ${n} صف</option>`).join('')}</select>${dmArchV !== 'all' ? '<button class="tb" data-dact="restore">رجّع الدفعة دي للسجل الحالي ↩️</button>' : ''}<button class="tb pri" data-dact="archback">رجوع للسجل الحالي</button></div>`
+    : `<button class="tb" data-dact="arch" ${bs.length ? '' : 'disabled'}>🗂️ السجلات القديمة (${bs.length} دفعة)</button><small>أول ما تنزّل الإكسيل، الصفوف اللي نزلت بتتنقل هنا والسجل بيتفضى.</small>`;
+}
+function dmShown() { return dmView().filter(r => !dmMonth || dmYm(r) === dmMonth); }
 function dmChosen() { const a = dmShown(), p = a.filter(r => dmPick.has(r.id)); return p.length ? p : a; }
 function dmPaintLog() {
   if (!$('.dtab')) return;
-  const all = dmLog(), yms = [...new Set(all.map(dmYm).filter(Boolean))].sort().reverse();
+  dmPaintArch();
+  const all = dmView(), yms = [...new Set(all.map(dmYm).filter(Boolean))].sort().reverse();
   if (dmMonth && !yms.includes(dmMonth)) dmMonth = '';
   $('#dmMon').innerHTML = `<option value="">كل الشهور (${all.length})</option>` + yms.map(y => `<option value="${y}" ${y === dmMonth ? 'selected' : ''}>${MONA[+y.slice(5) - 1]} ${y.slice(0, 4)}</option>`).join('');
   $('#dmBy').innerHTML = [...new Set(all.map(r => dmOne(r.by)).filter(Boolean))].map(x => `<option value="${esc(x)}">`).join('');
@@ -122,7 +132,7 @@ function dmPaintLog() {
       if (i === 9) return `<td><input type="text" inputmode="decimal" data-dl="price" value="${esc(x)}"></td>`;
       return `<td class="${i < 3 ? 'sk' : i === 3 ? 'nm' : ''}" ${i === 10 ? 'data-tot="1"' : ''}>${esc(x)}</td>`;
     }).join('') + `<td class="ac"><button data-dedit="1">عدّل أو اطبع</button><button class="del" data-ddel="1">احذف</button></td></tr>`;
-  }).join('') : `<tr><td class="dempty" colspan="${DM_COLS.length + 2}">لسه مفيش حاجة متسجلة. أول تاج تحفظه هيظهر هنا.</td></tr>`);
+  }).join('') : `<tr><td class="dempty" colspan="${DM_COLS.length + 2}">${dmArchV ? 'مفيش صفوف في الدفعة دي.' : dmBatches().length ? 'السجل فاضي ✓ اللي نزّلته قبل كده موجود في «السجلات القديمة».' : 'لسه مفيش حاجة متسجلة. أول تاج تحفظه هيظهر هنا.'}</td></tr>`);
 }
 
 /* ---------- actions ---------- */
@@ -210,7 +220,10 @@ async function dmExcel() {
   w2['!cols'] = [11, 12, 30, 30, 10, 34, 20, 15, 24, 12, 24, 18, 16].map(wch => ({wch}));
   const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'DAMAGES & RETURNS'); X.utils.book_append_sheet(wb, w2, 'TAG DETAILS');
   const out = X.write(wb, {bookType: 'xlsx', type: 'array'});
-  await saveFile(`Damages-Returns_${dmMonth || dmToday()}.xlsx`, new Blob([out], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  const ok = await saveFile(`Damages-Returns_${dmMonth || dmToday()}.xlsx`, new Blob([out], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  if (ok && !dmArchV) { const ids = new Set(rows.map(r => r.id)), stamp = new Date().toISOString(), log = dmLog();
+    log.forEach(r => { if (ids.has(r.id)) r.arch = stamp; });
+    if (dmStore(log)) { dmPick.clear(); dmPaintLog(); toast(`نزل الإكسيل ✓ واتنقل ${ids.size} صف للسجلات القديمة`); } }
 }
 
 /* ---------- paste ---------- */
@@ -272,6 +285,7 @@ $('#wrap').addEventListener('change', e => {
   if (!DMGV) return; const el = e.target;
   if (el.dataset.dk === 'sku') { const k = +el.closest('[data-dt]').dataset.dt; el.value = DM[k].sku = dmSku(el.value); dmFitBox(el); dmDraft(); return; }
   if (el.id === 'dmMon') { dmMonth = el.value; dmPick.clear(); dmPaintLog(); return; }
+  if (el.id === 'dmArch') { dmArchV = el.value; dmMonth = ''; dmPick.clear(); dmPaintLog(); return; }
   const tr = el.closest('tr[data-id]'); if (!tr) return;
   if (el.dataset.dpick) { el.checked ? dmPick.add(tr.dataset.id) : dmPick.delete(tr.dataset.id); return; }
   if (el.dataset.dl) { const log = dmLog(), r = log.find(x => x.id === tr.dataset.id); if (!r) return; r[el.dataset.dl] = el.value.trim(); if (!dmStore(log)) toast('ما اتحفظش، مساحة المتصفح مليانة'); tr.querySelector('[data-tot]').textContent = dmRow(r)[10]; }
@@ -299,6 +313,9 @@ $('#wrap').addEventListener('click', e => {
   else if (d.dact === 'copy') { const a = dmChosen(); copyText(a.map(r => dmRow(r).slice(0, 9).join('\t')).join('\n'), `${a.length} صف`); }
   else if (d.dact === 'last') dmLastBack(b);
   else if (d.dact === 'mail') dmMail();
+  else if (d.dact === 'arch') { const bs = dmBatches(); if (!bs.length) return; dmArchV = bs[0][0]; dmMonth = ''; dmPick.clear(); dmPaintLog(); }
+  else if (d.dact === 'archback') { dmArchV = ''; dmMonth = ''; dmPick.clear(); dmPaintLog(); }
+  else if (d.dact === 'restore') { const k = dmArchV, log = dmLog(); let n = 0; log.forEach(r => { if (r.arch === k) { delete r.arch; n++; } }); if (dmStore(log)) { dmArchV = ''; dmMonth = ''; dmPick.clear(); dmPaintLog(); toast(`رجع ${n} صف للسجل الحالي ✓`); } }
   else if (d.dact === 'xlsx') dmExcel();
   else if (d.dedit) {
     const r = dmLog().find(x => x.id === b.closest('tr').dataset.id); if (!r) return;
@@ -321,7 +338,8 @@ function dmP(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); retur
 function dmDash(iso) { const p = dmP(iso); return p ? `${p.d}-${p.m}-${p.y}` : '____'; }
 function dmLong(iso) { const p = dmP(iso); return p ? `${p.d} ${DMM_EN[p.m - 1]} ${p.y}` : '____'; }
 function dmLogRange() {
-  const ds = dmShown().map(r => { const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(r.date || '').trim()); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; }).filter(Boolean).sort((x, y) => x - y);
+  let src = dmShown(); if (!src.length && !dmArchV) { const bs = dmBatches(); if (bs.length) src = dmLog().filter(r => r.arch === bs[0][0]); }
+  const ds = src.map(r => { const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(r.date || '').trim()); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; }).filter(Boolean).sort((x, y) => x - y);
   return ds.length ? [dmIso(ds[0]), dmIso(ds[ds.length - 1])] : null;
 }
 function dmMailText() {
