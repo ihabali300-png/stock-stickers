@@ -1515,12 +1515,14 @@ function openGallery(tab, b) {
 /* ---------- حماس التارجت ---------- */
 /* ---------- بوسترات حماس التارجت (أبيض وأسود) ---------- */
 const PF = {css: '"Cairo", Arial, sans-serif', fw: 900, it: false, up: false, ul: false, pdf: 'helvetica'};
-const PKEYS = ['lay', 'title', 'sub', 'lbl', 'num', 'unit', 'pct', 'motto', 'brand', 'sign', 'prow', 'f1', 'f2', 'cname', 'phone', 'chk', 'notes', 'price', 'tech', 'tno', 'due', 'chk2'];
+const PKEYS = ['lay', 'title', 'sub', 'lbl', 'num', 'unit', 'pct', 'motto', 'brand', 'sign', 'prow', 'f1', 'f2', 'cname', 'phone', 'chk', 'notes', 'price', 'tech', 'tno', 'due', 'chk2', 'dt'];
 const pNum = v => { const t = String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g, ''); const n = parseFloat(t); return isFinite(n) && n > 0 ? n : 0; };
 const pFmt = n => Math.round(n).toLocaleString('en-US');
 const pAr = n => Number(n).toLocaleString('ar-EG');
+let DT_OVR = null;
 function pDate(s) {
   s = String(s ?? ''); const d = new Date();
+  if (DT_OVR && /^\d{4}-\d{2}-\d{2}$/.test(DT_OVR)) { const [y, m, dd] = DT_OVR.split('-').map(Number); d.setFullYear(y, m - 1, dd); }
   return s.replace('{date}', d.toLocaleDateString('ar-EG', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}).replace('،', ''))
     .replace('{time}', d.toLocaleTimeString('ar-EG', {hour: 'numeric', minute: '2-digit'})).replace('{month}', d.toLocaleDateString('ar-EG', {month: 'long', year: 'numeric'})).replace('{day}', d.toLocaleDateString('ar-EG', {weekday: 'long'}));
 }
@@ -1532,6 +1534,7 @@ const LAYF = {
 };
 const PLBL = {tno: 'رقم التيكت (اختياري)', cname: 'اسم العميل (فاضي = سطر يتكتب بالقلم)', phone: 'رقم الجوال', chk: 'نوع الخدمة (علّم اللي عاوزه)', notes: 'ملاحظات / تفاصيل', due: 'موعد الاستلام', price: 'السعر', tech: 'الفني / الموظف', title: 'العنوان (في تصميم الجملة الكبيرة: كل سطر لوحده)', sub: 'السطر الصغير تحت العنوان ({date} = تاريخ النهارده، {month} = الشهر)', lbl: 'الكلام اللي فوق الرقم', num: 'الرقم (التارجت أو الباقي) — المراحل بتتحسب لوحدها', unit: 'العملة / الوحدة', pct: 'النسبة اللي اتحققت % (رقم بس)', f1: 'السطر الأول للكتابة بالقلم', f2: 'السطر التاني للكتابة بالقلم', prow: 'الصفوف (كل صف في سطر، والقيمة بعد |)', motto: 'الجملة اللي تحت', brand: 'اسم الفرع / الماركة', sign: 'التوقيع (فاضي = من غير توقيع)'};
 function posterHTML(b, w, h) {
+  DT_OVR = b.dt || null;
   const G = (k, d) => (b[k] != null && b[k] !== '' ? b[k] : d), E = v => esc(pDate(v));
   const n = pNum(b.num), numT = b.num ? (n ? pFmt(n) : String(b.num)) : '______', MS = [0.25, 0.5, 0.75, 1].map((p, k) => ({p: pAr(p * 100) + '٪', v: n ? pFmt(n * p) : '_____', e: ['🚀', '⭐', '🔥', '🏆'][k]}));
   const W = w - 2 * 1.4 - 1.5 - 5.2, big = (mw, mh, pt) => `font-size:${fitPt([numT], mw, mh, pt, PF).toFixed(1)}pt`, tfit = (t, mw, mh, pt) => `font-size:${fitPt([pDate(t)], mw, mh, pt, PF).toFixed(1)}pt`;
@@ -1754,11 +1757,13 @@ function pickHype(pr, tab, b) {
   }
   applyPreset(tab, b, pr); closeModal(); changed(); openEditor(); toast('اتحط القالب ✓');
 }
+const dtField = b => `<div class="fld dtf"><label>📅 التاريخ اللي يتكتب على القالب</label><div class="row" style="gap:8px;align-items:center"><input type="date" data-pk="dt" value="${esc(b.dt || '')}" style="flex:1"><button class="btn" data-a="dtToday">تاريخ النهارده</button></div><small style="color:#6b7280">فاضي = تاريخ يوم الطباعة تلقائي</small></div>`;
 function openSvcEd(tab, b) {
   if (b.chk && !b.chk.includes('|') && !SVCO.includes(b.chk)) { b.chk2 = b.chk; b.chk = ''; }
   const on = () => String(b.chk || '').split('|').filter(Boolean);
   const m = modal(`<div class="sb svcm"><b style="font-size:18px">🔧 تيكت صيانة</b>
-   <div class="fld" style="margin-top:12px"><label>الاسم</label><input type="text" dir="auto" data-pk="cname" value="${esc(b.cname || '')}" placeholder="فاضي = يتكتب بالقلم"></div>
+   <div style="margin-top:12px">${dtField(b)}</div>
+   <div class="fld"><label>الاسم</label><input type="text" dir="auto" data-pk="cname" value="${esc(b.cname || '')}" placeholder="فاضي = يتكتب بالقلم"></div>
    <div class="fld"><label>رقم الجوال</label><input type="text" inputmode="tel" dir="ltr" data-pk="phone" value="${esc(b.phone || '')}" placeholder="05xxxxxxxx"></div>
    <div class="fld"><label>الخدمة — علّم على كل اللي اتعمل (تتكتب في المربع)</label>${(() => { const ck = o => `<label><input type="checkbox" data-chk="${esc(o)}" ${on().includes(o) ? 'checked' : ''}><span>${esc(o.replace(/ \((هاف فريم|رملس)\)/, ''))}</span></label>`;
      return `<div class="svc3">${SVCG.slice(0, 3).map(([g, os]) => `<div><div class="svg">${g}</div><div class="svcol">${os.map(ck).join('')}</div></div>`).join('')}</div><div class="svg">${SVCG[3][0]}</div><div class="svl">${SVCG[3][1].map(ck).join('')}</div>`; })()}${[].map(([g, os]) => `<div class="svg">${g}</div><div class="svl">${os.map(o => `<label><input type="checkbox" data-chk="${esc(o)}" ${on().includes(o) ? 'checked' : ''}><span>${esc(o.replace(/ \((هاف فريم|رملس)\)/, ''))}</span></label>`).join('')}</div>`).join('')}
@@ -1769,7 +1774,8 @@ function openSvcEd(tab, b) {
   m.onchange = e => { const c = e.target.dataset.chk; if (!c) return; const a = on().filter(x => x !== c); if (e.target.checked) a.push(c); b.chk = SVCO.filter(o => a.includes(o)).join('|'); changed(); };
   m.onclick = e => { const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a;
     if (k === 'x') closeModal();
-    if (k === 'clr') { b.cname = b.phone = b.chk = b.chk2 = ''; changed(); closeModal(); openSvcEd(tab, b); }
+    if (k === 'dtToday') { delete b.dt; changed(); const i = m.querySelector('[data-pk=dt]'); if (i) i.value = ''; }
+    if (k === 'clr') { b.cname = b.phone = b.chk = b.chk2 = ''; delete b.dt; changed(); closeModal(); openSvcEd(tab, b); }
     if (k === 'roll1') { const i = sel ? sel.b : tab.blocks.indexOf(b); closeModal(); printRoll([tab], i); } };
 }
 function openPosterEd(tab, b) {
@@ -1777,6 +1783,7 @@ function openPosterEd(tab, b) {
   const F = (LAYF[b.lay] || LAYF.hero).concat(['motto', 'brand', 'sign']), dflt = {motto: b.lay === 'svc' ? 'شكرًا لزيارتك 👓 احتفظ بالتيكت' : '💪 يلا يا تيم.. إحنا قدها! 👓', brand: 'THE OPTICAL CLUB', sign: 'Ihab', unit: 'ريال • SAR'};
   let h = b.lay === 'svc' ? '' : `<button class="btn" data-a="hype" style="width:100%;margin-bottom:10px;padding:9px;background:linear-gradient(135deg,#ff512f,#f09819);color:#fff;border:none">غيّر التصميم — حماس التارجت 🔥 (${HYPE.length} تصميم)</button>`;
   if (b.lay === 'svc') h = `<button class="btn pri" data-a="roll1" style="width:100%;margin-bottom:10px;padding:10px">🧾 اطبع التيكت ده على طابعة الرول</button>`;
+  h += dtField(b);
   h += F.map(k => k === 'chk' ? `<div class="fld"><label>${PLBL[k]}</label><div class="kchips">${SVCO.map(o => `<button class="kchip ${String(b.chk || '').split(',').includes(o) ? 'on' : ''}" data-chk="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>` : k === 'notes' ? `<div class="fld"><label>${PLBL[k]}</label><textarea dir="auto" rows="2" data-pk="${k}">${esc(b[k] || '')}</textarea></div>` : k === 'prow' ? `<div class="fld"><label>${PLBL[k]}</label><textarea dir="auto" rows="5" data-pk="${k}">${esc(b[k] || '')}</textarea></div>` : `<div class="fld"><label>${PLBL[k]}</label><input type="text" dir="auto" data-pk="${k}" value="${esc(b[k] ?? dflt[k] ?? '')}" ${k === 'num' || k === 'pct' ? 'inputmode="decimal"' : ''}></div>`).join('');
   h += `<div class="grp" data-g="tpl"><h4>📑 نسخ وتكرار</h4><div class="row"><button class="btn" data-a="cpNext">نسخه للمربع اللي بعده ⏭️</button><button class="btn" data-a="cpEmpty">كرّره في كل المربعات الفاضية 📑</button><button class="btn dan" data-a="unp">رجّعه استيكر عادي 🧹</button></div></div>`;
   h += `<div class="sfoot"><button class="btn pri" data-a="done">تم ✓</button></div>`;
@@ -1784,6 +1791,7 @@ function openPosterEd(tab, b) {
   body.oninput = e => { const k = e.target.dataset.pk; if (!k) return; b[k] = e.target.value; changed(); };
   body.onclick = e => { const ck = e.target.closest('[data-chk]'); if (ck) { const v = ck.dataset.chk, a = String(b.chk || '').split(',').filter(Boolean); b.chk = (a.includes(v) ? a.filter(x => x !== v) : a.concat(v)).join(','); ck.classList.toggle('on'); changed(); return; }
     const btn = e.target.closest('[data-a]'); if (!btn) return; const a = btn.dataset.a, clone = () => JSON.parse(JSON.stringify(b));
+    if (a === 'dtToday') { delete b.dt; changed(); const i = body.querySelector('[data-pk=dt]'); if (i) i.value = ''; return; }
     if (a === 'hype') openHype(tab, b);
     if (a === 'done') { closeSheet(); return; }
     if (a === 'roll1') printRoll([tab], sel.b);
